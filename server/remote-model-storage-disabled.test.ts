@@ -23,6 +23,8 @@ test("without database configuration or tables local model lookup and generation
     });
     process.chdir(isolatedDir);
     process.env.PII_ENCRYPTION_KEY = randomBytes(32).toString("base64");
+    process.env.INITIAL_ADMIN_PASSWORD = randomBytes(24).toString("hex");
+    process.env.INITIAL_DEPARTMENT_PASSWORD = randomBytes(24).toString("hex");
     const { storage } = await import(storageUrl);
     const models = await storage.getAllLanguageModels();
     assert.ok(models.length > 0);
