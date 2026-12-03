@@ -1,0 +1,136 @@
+# Dependencies and build outputs
+node_modules
+dist
+build
+.vite
+
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# Environment files
+.env*
+!.env.template
+
+# Logs and temporary files
+*.log
+logs
+/tmp/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE files
+.vscode
+.idea
+*.sublime-*
+.project
+.classpath
+.settings
+
+# Testing and coverage
+coverage
+*.lcov
+.nyc_output
+test-results
+generated-artifacts/
+
+# Python cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.cache
+.pythonlibs
+.pytest_cache
+venv
+env
+
+# Development scripts (개발 전용)
+scripts/prepare_training_data.py
+scripts/process-training-data.ts
+tools/data/import-training-data.js
+tools/quality/measure-accuracy-ts.ts
+
+# Development data files and PII (Replit 대화 첨부 파일 전체 제외)
+attached_assets/
+# 현재 테스트 데이터 파일만 제외 (초기 스냅샷은 포함)
+data/mem_storage.json
+# 초기 스냅샷은 Docker 이미지에 포함됨
+!data/mem_storage.initial.json
+data/processed_*
+data/embedding_*
+accuracy-*.log
+accuracy-*.json
+training-*.log
+training-*.json
+ml/data/*.json
+
+# Model cache files (모델 런타임에 다운로드)
+models/*.bin
+models/*.onnx
+models/cache/
+models/downloads/
+
+# Docker files (배포용 제외)
+docker-compose.yml
+docker-compose.override.yml
+docker-compose-minimal.yml
+Dockerfile.minimal
+.dockerignore
+
+# Documentation (배포 가이드는 포함)
+DEPLOY_TO_GITHUB.md
+docs/guides/ai/EMBEDDING_TRAINING.md
+docs/guides/operations/PROCESS.md
+docs/guides/deployment/OFFLINE_PACKAGE_README.md
+
+# ML Training files (배포에 불필요)
+ml/docker/
+ml/scripts/train-*.py
+ml/notebooks/
+pyproject.toml
+uv.lock
+
+# Archive files
+*.tar.gz
+!dist.tar.gz
+*.zip
+*.rar
+*.7z
+
+# Replit / Agent specific files (빌드 컨텍스트에서 반드시 제외)
+.replit
+replit.nix
+.config
+.upm
+.breakpoints
+.agents/
+.local/
+
+# WSL specific (호스트에서 관리)
+.wslconfig
+
+# Documentation (빌드에 불필요)
+docs/
+*.md
+!README.md
+
+# 설치 스크립트 (런타임 불필요)
+install-ubuntu.sh
+setup.sh
+docs/guides/deployment/INSTALLATION.md
+docs/guides/deployment/DOCKER_INSTALL_GUIDE.md
+docs/guides/deployment/WSL_README.md
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+*.tmp

@@ -1,0 +1,44 @@
+# ML Training Requirements
+# LSTM, KoBERT 학습을 위한 Python 패키지
+# NVIDIA RTX 5070 (CUDA 12.x, Blackwell 아키텍처) 지원
+
+# 핵심 ML 프레임워크
+numpy>=1.24.0,<2.0.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+
+# 딥러닝 프레임워크 (CUDA 12.x 지원)
+# PyTorch 2.5+ with CUDA 12.4 support for RTX 50-series
+--index-url https://download.pytorch.org/whl/cu124
+torch>=2.5.0
+torchvision>=0.20.0
+torchaudio>=2.5.0
+
+# TensorFlow with CUDA 12 support
+--index-url https://pypi.org/simple
+tensorflow>=2.16.0
+
+# Transformers (Hugging Face)
+transformers>=4.40.0
+
+# Intel OpenVINO (CPU 폴백용)
+openvino>=2024.3.0
+
+# 한국어 NLP
+spacy>=3.7.0
+# kobert-transformers==0.5.1  # 선택적: 한국어 BERT
+
+# 유틸리티
+tqdm>=4.65.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# 데이터 처리
+konlpy>=0.6.0
+
+# 모델 직렬화
+joblib>=1.3.0
+
+# GPU 모니터링
+gpustat>=1.1.0
+nvidia-ml-py>=12.0.0

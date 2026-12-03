@@ -1,0 +1,7 @@
+{
+  "manifest_version": 3,
+  "name": "AICC native page zoom test",
+  "version": "1.0",
+  "permissions": ["tabs"],
+  "background": { "service_worker": "service-worker.js" }
+}

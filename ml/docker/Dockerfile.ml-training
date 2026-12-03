@@ -1,0 +1,49 @@
+# ML Training Dockerfile - GPU Support (RTX 50-series / Blackwell)
+# LSTM 및 KoBERT 학습을 위한 GPU 지원 Docker 이미지
+# NVIDIA RTX 5070 (32GB Shared Memory) 최적화
+
+FROM nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04
+
+# 환경 변수 설정
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# CUDA 메모리 최적화 설정
+ENV PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+ENV TF_GPU_ALLOCATOR=cuda_malloc_async
+ENV TF_FORCE_GPU_ALLOW_GROWTH=true
+
+# 작업 디렉토리 설정
+WORKDIR /app
+
+# 시스템 패키지 설치
+RUN apt-get update && apt-get install -y \
+    python3.11 \
+    python3-pip \
+    python3-dev \
+    git \
+    wget \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# pip 업그레이드
+RUN python3 -m pip install --upgrade pip
+
+# Python 패키지 설치 (타임아웃 증가, 재시도 활성화)
+COPY ml/docker/requirements-ml.txt .
+RUN pip3 install --no-cache-dir --timeout=300 --retries=5 -r requirements-ml.txt
+
+# 한국어 NLP 모델 다운로드
+RUN python3 -c "import spacy; spacy.cli.download('ko_core_news_sm')" || echo "SpaCy Korean model download failed - will be handled in training"
+
+# 애플리케이션 코드 복사
+COPY ml/ /app/ml/
+COPY shared/ /app/shared/
+
+# 권한 설정
+RUN chmod +x /app/ml/scripts/*.py 2>/dev/null || true
+
+# LSTM 학습 스크립트 실행을 위한 진입점
+ENTRYPOINT ["python3"]
+CMD ["-c", "print('ML Training Container Ready for RTX 5070. Run: python3 /app/ml/scripts/train-lstm.py')"]

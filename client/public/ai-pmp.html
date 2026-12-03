@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ec">
+  <meta name="description" content="A²T AI-PMP — VOC 접수부터 분류, 검토, 응답 초안과 운영 분석까지 연결하는 민원 관리 플랫폼">
+  <title>A²T AI-PMP — 민원 업무를 한 흐름으로</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f2ec;
+      --paper-deep: #e9e6dc;
+      --ink: #17253a;
+      --muted: #58677a;
+      --line: #d3d5d0;
+      --blue: #123fbd;
+      --blue-deep: #0b2d8b;
+      --cyan: #28d4d0;
+      --mint: #d6f4ed;
+      --coral: #f18466;
+      --display: system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --body: system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --max: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+    .skip { position: absolute; z-index: 20; left: 1rem; top: -4rem; padding: .8rem 1rem; background: var(--ink); color: white; }
+    .skip:focus { top: 1rem; }
+    .wrap { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+    .topbar { position: relative; height: 76px; display: flex; align-items: center; border-bottom: 1px solid rgba(23,37,58,.13); }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; text-decoration: none; gap: 13px; font-family: var(--display); font-weight: 800; letter-spacing: -.04em; }
+    .brand img { display: block; width: 62px; height: auto; mix-blend-mode: multiply; }
+    .brand-name { font-size: 15px; }
+    .brand-name span { display: block; margin-top: 3px; font-family: var(--mono); font-weight: 500; font-size: 10px; letter-spacing: .13em; color: var(--muted); }
+    .nav { display: flex; align-items: center; gap: clamp(16px, 2.8vw, 38px); }
+    .nav a { text-decoration: none; color: #3d4d62; font-size: 13px; font-weight: 650; transition: color .18s ease; }
+    .nav a:hover { color: var(--blue); }
+    .nav .nav-cta { padding: 11px 16px; color: var(--paper); background: var(--blue); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; padding: 9px 12px; color: var(--ink); }
+    .hero { position: relative; overflow: hidden; padding: clamp(70px, 10vw, 130px) 0 92px; background: var(--blue); color: var(--paper); }
+    .hero::before { content: ""; position: absolute; inset: 0 0 0 57%; background: var(--cyan); clip-path: polygon(38% 0,100% 0,100% 100%,0 100%); }
+    .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .12; background-image: radial-gradient(rgba(255,255,255,.7) .7px, transparent .7px); background-size: 16px 16px; mask-image: linear-gradient(90deg,transparent 44%,#000 100%); }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 40px; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; font: 600 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); }
+    .eyebrow::before { content: ""; width: 30px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 720px; margin: 24px 0 22px; font-family: var(--display); font-size: clamp(48px, 7vw, 86px); line-height: 1.08; letter-spacing: -.075em; font-weight: 800; }
+    h1 em { color: var(--cyan); font-style: normal; }
+    .hero-copy { max-width: 520px; margin-bottom: 34px; color: rgba(244,242,236,.78); font-size: 16px; line-height: 1.9; word-break: keep-all; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { min-height: 48px; display: inline-flex; justify-content: center; align-items: center; gap: 12px; padding: 0 18px; text-decoration: none; border: 1px solid transparent; font-size: 13px; font-weight: 750; transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--cyan); color: var(--ink); }
+    .button-outline { border-color: rgba(244,242,236,.44); color: var(--paper); }
+    .button-outline:hover { background: rgba(244,242,236,.1); }
+    .button svg { width: 16px; height: 16px; }
+    .hero-art { position: relative; min-height: 440px; display: grid; place-items: center; color: var(--ink); }
+    .orbit { position: absolute; width: min(34vw, 420px); aspect-ratio: 1; border: 1px solid rgba(11,45,139,.33); border-radius: 50%; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; inset: 12%; border: 1px solid rgba(11,45,139,.3); border-radius: 50%; }
+    .orbit::after { inset: 25%; }
+    .orbital-dot { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--coral); top: 12%; left: 19%; box-shadow: 0 0 0 8px rgba(241,132,102,.2); }
+    .product-panel { position: relative; width: min(100%, 440px); padding: 23px; background: rgba(244,242,236,.96); box-shadow: 16px 18px 0 rgba(11,45,139,.26); transform: rotate(-2deg); }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 14px; font: 700 11px var(--mono); letter-spacing: .1em; }
+    .live-dot { display: inline-flex; align-items: center; gap: 7px; color: #27796e; letter-spacing: 0; }
+    .live-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #53b89d; }
+    .case-heading { padding: 21px 0 13px; font-size: 17px; font-weight: 800; letter-spacing: -.04em; }
+    .case-copy { color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 17px 0; }
+    .tag { padding: 6px 9px; background: var(--mint); color: #20675e; font-size: 10px; font-weight: 750; }
+    .assignment { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 13px; background: #e8eaf2; font-size: 11px; }
+    .assignment small { display: block; margin-bottom: 4px; color: var(--muted); }
+    .assignment strong { font-size: 12px; }
+    .assignment b { color: var(--blue); font: 700 10px var(--mono); }
+    .panel-caption { position: absolute; right: -20px; bottom: -35px; padding: 12px 15px; background: var(--ink); color: var(--paper); font-size: 10px; letter-spacing: .04em; transform: rotate(2deg); }
+    .hero-foot { position: relative; z-index: 1; display: flex; justify-content: space-between; margin-top: 72px; padding-top: 17px; border-top: 1px solid rgba(244,242,236,.27); color: rgba(244,242,236,.62); font: 10px var(--mono); letter-spacing: .08em; }
+    .section { padding: clamp(78px, 10vw, 132px) 0; }
+    .section-head { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: start; margin-bottom: 60px; }
+    .section-index { color: var(--blue); font: 700 11px var(--mono); letter-spacing: .14em; }
+    .section h2 { max-width: 720px; margin: 16px 0; font-family: var(--display); font-size: clamp(35px, 5vw, 58px); line-height: 1.17; letter-spacing: -.065em; }
+    .section-intro { max-width: 540px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.85; word-break: keep-all; }
+    .flow-section { background: var(--paper-deep); }
+    .flow-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 8%; align-items: center; }
+    .flow-list { border-top: 1px solid #bfc2bd; }
+    .flow-item { display: grid; grid-template-columns: 58px 1fr; gap: 17px; padding: 22px 0; border-bottom: 1px solid #bfc2bd; }
+    .flow-num { color: var(--blue); font: 700 12px var(--mono); }
+    .flow-item h3 { margin: 0 0 6px; font-size: 17px; letter-spacing: -.04em; }
+    .flow-item p { max-width: 470px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .route-visual { position: relative; padding: 26px; background: var(--blue); color: var(--paper); }
+    .route-visual::before { content: ""; position: absolute; top: 0; right: 0; width: 80px; height: 80px; background: var(--cyan); clip-path: polygon(100% 0,100% 100%,0 0); }
+    .example-label { display: inline-flex; margin-bottom: 22px; padding: 7px 9px; border: 1px solid rgba(244,242,236,.45); color: var(--cyan); font: 700 9px var(--mono); letter-spacing: .13em; }
+    .route-visual blockquote { margin: 0 0 26px; font-family: var(--display); font-size: clamp(21px, 2.4vw, 28px); line-height: 1.4; letter-spacing: -.04em; }
+    .route-line { display: grid; grid-template-columns: 1fr 24px 1fr; align-items: center; gap: 7px; padding-top: 20px; border-top: 1px solid rgba(244,242,236,.3); }
+    .route-node small { display: block; margin-bottom: 7px; color: rgba(244,242,236,.56); font: 9px var(--mono); }
+    .route-node strong { font-size: 12px; }
+    .route-arrow { color: var(--cyan); text-align: center; }
+    .route-note { margin: 17px 0 0; color: rgba(244,242,236,.58); font-size: 10px; line-height: 1.6; }
+    .capabilities { padding-bottom: 112px; }
+    .cap-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+    .cap { min-height: 208px; display: grid; grid-template-columns: 72px 1fr; gap: 18px; padding: 27px 25px 27px 0; border-bottom: 1px solid var(--line); }
+    .cap:nth-child(odd) { border-right: 1px solid var(--line); }
+    .cap:nth-child(even) { padding-left: 26px; }
+    .cap-mark { color: var(--blue); font: 700 11px var(--mono); }
+    .cap h3 { margin: 0 0 10px; font-size: 19px; letter-spacing: -.045em; }
+    .cap p { max-width: 390px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; word-break: keep-all; }
+    .cap .micro { display: block; margin-top: 15px; color: var(--blue); font: 10px var(--mono); letter-spacing: .04em; }
+    .aicc { position: relative; padding: 96px 0; overflow: hidden; background: var(--mint); }
+    .aicc::after { content: "AICC"; position: absolute; right: -5px; bottom: -63px; color: rgba(18,63,189,.08); font: 900 clamp(130px, 28vw, 360px)/1 var(--display); letter-spacing: -.1em; pointer-events: none; }
+    .aicc-inner { position: relative; z-index: 1; display: grid; grid-template-columns: .9fr 1.1fr; gap: 9%; align-items: center; }
+    .aicc h2 { margin: 18px 0; font-size: clamp(36px, 5vw, 60px); }
+    .aicc p { max-width: 470px; color: #425d62; font-size: 14px; line-height: 1.9; word-break: keep-all; }
+    .chat-demo { border: 1px solid rgba(23,37,58,.2); background: var(--paper); }
+    .chat-head { display: flex; justify-content: space-between; padding: 14px 17px; border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 750; }
+    .chat-head span:last-child { color: var(--blue); font: 10px var(--mono); }
+    .chat-body { padding: 22px; }
+    .chat-row { max-width: 78%; margin-bottom: 13px; padding: 12px 14px; background: #e9e8e0; font-size: 11px; line-height: 1.7; }
+    .chat-row.agent { margin-left: auto; background: var(--blue); color: var(--paper); }
+    .chat-meta { color: var(--muted); font: 9px var(--mono); }
+    .chat-meta.right { text-align: right; }
+    .chat-foot { padding: 12px 17px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .operations { background: var(--ink); color: var(--paper); }
+    .operations .section-index { color: var(--cyan); }
+    .operations .section-intro { color: rgba(244,242,236,.65); }
+    .ops-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 9%; }
+    .ops-list { border-top: 1px solid rgba(244,242,236,.25); }
+    .ops-row { display: grid; grid-template-columns: 42px 1fr; gap: 15px; padding: 20px 0; border-bottom: 1px solid rgba(244,242,236,.25); }
+    .ops-row span { color: var(--cyan); font: 11px var(--mono); }
+    .ops-row h3 { margin: 0 0 5px; font-size: 15px; }
+    .ops-row p { margin: 0; color: rgba(244,242,236,.6); font-size: 12px; line-height: 1.7; }
+    .note-box { padding: 24px; border: 1px solid rgba(244,242,236,.25); }
+    .note-box h3 { margin: 0 0 12px; color: var(--cyan); font: 700 11px var(--mono); letter-spacing: .11em; }
+    .note-box p { margin: 0; color: rgba(244,242,236,.72); font-size: 12px; line-height: 1.9; word-break: keep-all; }
+    .boundary { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(244,242,236,.2); color: rgba(244,242,236,.55); font-size: 11px; line-height: 1.8; }
+    .consult { padding: clamp(75px, 9vw, 118px) 0; background: var(--cyan); }
+    .consult-inner { display: grid; grid-template-columns: 1fr .8fr; gap: 9%; align-items: start; }
+    .consult h2 { max-width: 620px; margin: 16px 0 20px; font-family: var(--display); font-size: clamp(42px, 6vw, 72px); line-height: 1.1; letter-spacing: -.07em; }
+    .consult-copy { max-width: 500px; color: #315456; font-size: 14px; line-height: 1.8; word-break: keep-all; }
+    .checklist { padding: 24px; background: var(--paper); }
+    .checklist h3 { margin: 0 0 5px; font-size: 16px; }
+    .checklist .small { margin: 0 0 17px; color: var(--muted); font-size: 11px; }
+    .checklist label { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.55; cursor: pointer; }
+    .checklist input { accent-color: var(--blue); width: 16px; height: 16px; margin: 0; flex: none; }
+    .check-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+    .check-actions button { min-height: 42px; padding: 0 13px; border: 1px solid var(--blue); background: var(--blue); color: white; font-size: 11px; font-weight: 750; cursor: pointer; transition: background .18s ease, color .18s ease; }
+    .check-actions button.secondary { background: transparent; color: var(--blue); }
+    .check-actions button:hover { background: var(--blue-deep); color: white; }
+    .status-message { min-height: 18px; margin: 11px 0 0; color: #315456; font-size: 11px; }
+    footer { padding: 28px 0; background: var(--ink); color: rgba(244,242,236,.6); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 10px; }
+    .footer-brand { color: var(--paper); font: 700 13px var(--display); }
+    .footer-inner a { text-decoration: none; }
+    [data-reveal] { opacity: 1; transform: none; }
+    /* Keep all product content visible in previews and without scrolling. */
+    .js-motion [data-reveal].is-visible { animation: reveal-in .6s ease both; }
+    @keyframes reveal-in { from { transform: translateY(16px); } to { transform: translateY(0); } }
+    @media (max-width: 800px) {
+      .wrap { width: min(var(--max), calc(100% - 40px)); }
+      .topbar { height: 68px; }
+      .menu-toggle { display: inline-flex; }
+      .nav { display: none; position: absolute; z-index: 10; top: 67px; left: 0; right: 0; padding: 16px 20px 20px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav.is-open { display: flex; }
+      .nav a { padding: 13px 2px; border-bottom: 1px solid var(--line); }
+      .nav .nav-cta { margin-top: 12px; text-align: center; }
+      .hero::before { inset: 53% 0 0 25%; clip-path: polygon(30% 0,100% 0,100% 100%,0 100%); }
+      .hero-inner { grid-template-columns: 1fr; gap: 15px; }
+      .hero-art { min-height: 360px; }
+      .orbit { width: min(72vw, 360px); }
+      .product-panel { width: min(90%, 430px); }
+      .hero-foot { margin-top: 46px; }
+      .section-head { grid-template-columns: 1fr; gap: 18px; margin-bottom: 38px; }
+      .flow-grid, .aicc-inner, .ops-grid, .consult-inner { grid-template-columns: 1fr; gap: 40px; }
+      .route-visual { max-width: 560px; }
+      .cap { min-height: 220px; grid-template-columns: 45px 1fr; }
+    }
+    @media (max-width: 540px) {
+      .wrap { width: calc(100% - 36px); }
+      .brand img { width: 52px; }
+      .brand-name { font-size: 13px; }
+      .hero { padding: 67px 0 45px; }
+      h1 { font-size: clamp(45px, 13vw, 64px); }
+      .hero-copy { font-size: 14px; }
+      .hero-art { min-height: 320px; }
+      .product-panel { padding: 18px; }
+      .panel-caption { right: -5px; bottom: -29px; }
+      .hero-foot { gap: 12px; font-size: 8px; }
+      .section { padding: 72px 0; }
+      .section h2 { font-size: 38px; }
+      .flow-item { grid-template-columns: 40px 1fr; gap: 10px; }
+      .route-visual { padding: 21px; }
+      .cap-grid { grid-template-columns: 1fr; }
+      .cap, .cap:nth-child(even) { min-height: auto; grid-template-columns: 42px 1fr; padding: 23px 0; border-right: 0; }
+      .cap h3 { font-size: 17px; }
+      .aicc { padding: 72px 0; }
+      .chat-body { padding: 17px; }
+      .ops-grid { gap: 28px; }
+      .consult { padding: 72px 0; }
+      .consult h2 { font-size: 48px; }
+      .checklist { padding: 20px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    @media print {
+      :root { --paper: #fff; }
+      html { scroll-behavior: auto; }
+      .topbar { position: static; }
+      .nav, .menu-toggle, .hero-actions, .check-actions, .status-message { display: none !important; }
+      .hero, .operations, footer { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .section, .aicc, .consult { break-inside: avoid; }
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#home" aria-label="A²T AI-PMP 처음으로">
+        <img id="brand-logo" src="data:image/png;base64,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" alt="A²T 로고">
+        <span class="brand-name">AI-PMP<span>VOC MANAGEMENT PLATFORM</span></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" type="button">메뉴</button>
+      <nav class="nav" id="primary-nav" aria-label="주요 메뉴">
+        <a href="#approach">업무 흐름</a>
+        <a href="#capabilities">기능</a>
+        <a href="#aicc">AICC</a>
+        <a href="#operation">운영 고려사항</a>
+        <a class="nav-cta" href="#consult">도입 검토하기 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="eyebrow">A²T · AI-PMP</div>
+          <h1 id="hero-title">민원 업무를<br><em>한 흐름으로.</em></h1>
+          <p class="hero-copy">접수된 VOC를 분류하고, 담당자를 연결하고, 응답 초안을 검토하는 일. AI-PMP는 사람의 판단이 필요한 민원 업무를 하나의 운영 흐름으로 잇습니다.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#capabilities">플랫폼 기능 살펴보기 <span aria-hidden="true">↘</span></a>
+            <a class="button button-outline" href="#consult">도입 체크리스트 <span aria-hidden="true">＋</span></a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="민원 분류 및 담당자 연결을 나타내는 제품 화면 예시">
+          <div class="orbit" aria-hidden="true"><i class="orbital-dot"></i></div>
+          <div class="product-panel">
+            <div class="panel-top"><span>CASE / 02481</span><span class="live-dot">검토 대기</span></div>
+            <div class="case-heading">접수 내용을 읽고, 다음 담당으로.</div>
+            <p class="case-copy">“서비스 이용 중 결제 내역을 확인하기 어려웠습니다. 내역 확인 방법과 처리 절차를 안내해 주세요.”</p>
+            <div class="case-tags"><span class="tag">문의</span><span class="tag">결제·환불</span><span class="tag">유사 사례 연결</span></div>
+            <div class="assignment"><div><small>분류 결과 · 예시</small><strong>고객 지원 담당 부서</strong></div><b>담당 검토 →</b></div>
+            <div class="panel-caption">사람의 검토를 중심에 둔 업무 지원</div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap hero-foot"><span>CLASSIFY / REVIEW / RESPOND</span><span>AI 지원 · 담당자 검토 · 운영 관리</span></div>
+    </section>
+
+    <section class="section flow-section" id="approach">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div><span class="section-index">01 / 업무 흐름</span></div>
+          <div><h2>자동화의 목적은<br>판단을 없애는 게 아닙니다.</h2><p class="section-intro">반복되는 분류와 탐색은 시스템이 돕고, 답변의 방향과 최종 처리는 담당자가 살핍니다. 조직의 업무 기준에 맞춰 접수부터 응답까지 이어지는 절차를 구성합니다.</p></div>
+        </div>
+        <div class="flow-grid">
+          <div class="flow-list" data-reveal>
+            <article class="flow-item"><span class="flow-num">01</span><div><h3>VOC 접수와 맥락 확인</h3><p>민원 내용을 확인하고 유형·분야에 따라 분류와 담당 연결을 지원합니다.</p></div></article>
+            <article class="flow-item"><span class="flow-num">02</span><div><h3>유사 사례와 참고 정보 탐색</h3><p>RAG 기반 검색과 유사도 탐색으로 기존 응답과 관련 자료를 살펴볼 수 있습니다.</p></div></article>
+            <article class="flow-item"><span class="flow-num">03</span><div><h3>담당자 검토와 응답 초안</h3><p>초안은 검토를 위한 출발점입니다. 담당자가 내용을 확인하고 조직의 절차에 따라 다듬습니다.</p></div></article>
+            <article class="flow-item"><span class="flow-num">04</span><div><h3>운영 결과를 다음 기준으로</h3><p>보고와 모델·학습 데이터 관리 기능으로 업무 현황과 분류 기준을 관리합니다.</p></div></article>
+          </div>
+          <aside class="route-visual" data-reveal aria-label="예시 민원 흐름">
+            <span class="example-label">예시 시나리오 · 실제 데이터 아님</span>
+            <blockquote>“결제 내역을 찾기 어렵습니다.”</blockquote>
+            <div class="route-line">
+              <div class="route-node"><small>분류 제안</small><strong>결제 문의</strong></div>
+              <div class="route-arrow" aria-hidden="true">→</div>
+              <div class="route-node"><small>담당자 검토</small><strong>응답 초안 확인</strong></div>
+            </div>
+            <p class="route-note">예시 화면과 업무 흐름은 설명을 위한 가상 사례입니다. 실제 분류 기준과 담당 체계는 도입 환경에 따라 다릅니다.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section capabilities" id="capabilities">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div><span class="section-index">02 / 플랫폼 기능</span></div>
+          <div><h2>접수함 밖의 업무까지,<br>운영에 필요한 도구를.</h2><p class="section-intro">현장의 담당자부터 플랫폼 운영자까지, 각 역할의 업무에 필요한 기능을 한 제품 안에서 살펴볼 수 있습니다.</p></div>
+        </div>
+        <div class="cap-grid">
+          <article class="cap" data-reveal><span class="cap-mark">01 — ROUTE</span><div><h3>분류와 담당 연결</h3><p>VOC의 주제와 유형을 분류하고, 조직의 담당 기준에 따른 라우팅을 지원합니다.</p><span class="micro">VOC CLASSIFICATION / ROUTING</span></div></article>
+          <article class="cap" data-reveal><span class="cap-mark">02 — REVIEW</span><div><h3>검토와 응답 초안</h3><p>담당자가 접수 내용을 검토하고 응답 초안을 확인·수정할 수 있도록 돕습니다.</p><span class="micro">STAFF REVIEW / DRAFTING</span></div></article>
+          <article class="cap" data-reveal><span class="cap-mark">03 — RETRIEVE</span><div><h3>RAG와 유사도 검색</h3><p>관련 정보와 과거 사례를 찾아 응답 검토에 참고할 수 있는 맥락을 제공합니다.</p><span class="micro">RETRIEVAL / SIMILARITY SEARCH</span></div></article>
+          <article class="cap" data-reveal><span class="cap-mark">04 — MODEL</span><div><h3>모델·학습 데이터 관리</h3><p>운영에 적용하는 모델과 학습 데이터를 관리하는 기능을 제공합니다.</p><span class="micro">MODEL / TRAINING MANAGEMENT</span></div></article>
+          <article class="cap" data-reveal><span class="cap-mark">05 — INSIGHT</span><div><h3>보고와 운영 현황</h3><p>민원 처리와 운영 현황을 확인하고 조직의 관리·보고에 활용할 수 있습니다.</p><span class="micro">REPORTING / OPERATIONS</span></div></article>
+          <article class="cap" data-reveal><span class="cap-mark">06 — CONTROL</span><div><h3>역할별 접근 제어</h3><p>사용자 역할과 권한을 구분해 업무 화면과 기능 접근을 관리합니다.</p><span class="micro">ROLE-BASED CONTROLS</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="aicc" id="aicc">
+      <div class="wrap aicc-inner">
+        <div data-reveal>
+          <span class="section-index">03 / AICC REAL-TIME CHAT</span>
+          <h2>상담 대화도<br>운영 흐름 안에.</h2>
+          <p>AICC 기능은 고객·상담원 실시간 채팅과 상담 배정을 지원합니다. 상담 내용을 확인하고 담당을 연결하는 흐름을 살펴보세요. 실제 운영 범위와 외부 서비스 연동은 환경 및 설정에 따라 달라집니다.</p>
+        </div>
+        <div class="chat-demo" data-reveal aria-label="실시간 채팅 예시 화면">
+          <div class="chat-head"><span>상담 세션 · 예시 화면</span><span>SESSION / SAMPLE</span></div>
+          <div class="chat-body">
+            <div class="chat-meta">고객 · 10:42</div>
+            <div class="chat-row">문의한 내용의 진행 상황을 확인하고 싶어요.</div>
+            <div class="chat-meta right">상담원 · 10:43</div>
+            <div class="chat-row agent">내용을 확인해 담당 부서와 함께 안내드리겠습니다.</div>
+            <div class="chat-meta">운영 흐름 · 예시</div>
+            <div class="chat-row">상담 접수 → 담당자 배정 → 대화 확인</div>
+          </div>
+          <div class="chat-foot">표시 내용은 제품 기능 설명을 위한 예시입니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section operations" id="operation">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div><span class="section-index">04 / 운영과 구성</span></div>
+          <div><h2>기술 선택은<br>실제 환경을 기준으로.</h2><p class="section-intro">LLM 제공자와 배포 방식은 조직의 인프라, 정책, 연동 요구 및 실제 설정에 따라 협의합니다. 도입 검토는 현재 환경과 운영 책임을 함께 확인하는 데서 시작합니다.</p></div>
+        </div>
+        <div class="ops-grid">
+          <div class="ops-list" data-reveal>
+            <article class="ops-row"><span>01</span><div><h3>배포 환경</h3><p>운영 위치, 네트워크 제약, 인프라 요구사항을 확인합니다.</p></div></article>
+            <article class="ops-row"><span>02</span><div><h3>모델과 제공자</h3><p>선택 가능한 LLM과 모델은 협의된 구성 및 실제 제공 환경을 기준으로 정합니다.</p></div></article>
+            <article class="ops-row"><span>03</span><div><h3>업무 기준과 권한</h3><p>조직의 분류 체계, 담당 규칙, 사용자 역할 및 검토 절차를 살펴봅니다.</p></div></article>
+            <article class="ops-row"><span>04</span><div><h3>데이터 취급</h3><p>개인정보 암호화 기능을 제공하며, 구체적인 운영 정책과 책임 범위는 도입 시 확인합니다.</p></div></article>
+          </div>
+          <aside data-reveal>
+            <div class="note-box"><h3>구성에 관한 안내</h3><p>제품 페이지는 특정 LLM 제공자, 폐쇄망 운영, 외부 연동, 인증·가용성 수준을 일괄 보장하지 않습니다. 적용 가능 여부와 범위는 조직의 요구사항 및 실제 배포 구성을 검토해 결정합니다.</p></div>
+            <p class="boundary">AI 분류·검색·응답 초안은 담당자의 검토를 위한 지원 기능입니다. 결과 품질은 데이터, 모델, 업무 설정에 따라 달라질 수 있습니다.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="consult" id="consult">
+      <div class="wrap consult-inner">
+        <div>
+          <span class="section-index">05 / 도입 검토</span>
+          <h2>우리 조직의<br>운영 조건부터.</h2>
+          <p class="consult-copy">도입 상담 전에 아래 항목을 내부에서 정리해 보세요. 선택 항목을 복사하거나 파일로 내려받을 수 있습니다. 이 페이지는 문의 내용을 전송하거나 저장하지 않습니다.</p>
+        </div>
+        <div class="checklist">
+          <h3>도입 검토 체크리스트</h3>
+          <p class="small">필요한 항목을 선택해 정리하세요.</p>
+          <label><input type="checkbox" value="민원 접수 채널과 현재 업무 흐름"><span>민원 접수 채널과 현재 업무 흐름</span></label>
+          <label><input type="checkbox" value="분류 체계와 부서·담당자 연결 기준"><span>분류 체계와 부서·담당자 연결 기준</span></label>
+          <label><input type="checkbox" value="담당자 검토와 응답 승인 절차"><span>담당자 검토와 응답 승인 절차</span></label>
+          <label><input type="checkbox" value="배포·네트워크·LLM 구성 요구사항"><span>배포·네트워크·LLM 구성 요구사항</span></label>
+          <label><input type="checkbox" value="개인정보 취급과 역할별 권한 기준"><span>개인정보 취급과 역할별 권한 기준</span></label>
+          <label><input type="checkbox" value="보고 항목과 운영 지표"><span>보고 항목과 운영 지표</span></label>
+          <div class="check-actions">
+            <button type="button" id="copy-list">선택 항목 복사</button>
+            <button type="button" class="secondary" id="download-list">체크리스트 다운로드</button>
+          </div>
+          <p class="status-message" id="check-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner"><span class="footer-brand">A²T · AI-PMP</span><span>VOC 관리 플랫폼 소개</span><a href="#home">맨 위로 ↑</a></div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.querySelector(".menu-toggle");
+      var nav = document.getElementById("primary-nav");
+      if (toggle && nav) {
+        toggle.addEventListener("click", function () {
+          var expanded = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!expanded));
+          nav.classList.toggle("is-open", !expanded);
+        });
+        nav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            nav.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      var revealItems = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("js-motion");
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach(function (item) { observer.observe(item); });
+      }
+
+      var status = document.getElementById("check-status");
+      function selectedItems() {
+        return Array.from(document.querySelectorAll(".checklist input:checked")).map(function (input) { return input.value; });
+      }
+      function checklistText() {
+        var chosen = selectedItems();
+        return "A²T AI-PMP 도입 검토 체크리스트\n\n" +
+          (chosen.length ? chosen.map(function (item) { return "□ " + item; }).join("\n") : "선택한 항목이 없습니다.") +
+          "\n\n※ 선택 항목은 이 브라우저에서만 처리됩니다.";
+      }
+      document.getElementById("copy-list").addEventListener("click", function () {
+        var text = checklistText();
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            status.textContent = "체크리스트를 클립보드에 복사했습니다.";
+          }).catch(function () {
+            status.textContent = "복사하지 못했습니다. 체크리스트 다운로드를 이용해 주세요.";
+          });
+        } else {
+          var area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          var copied = document.execCommand("copy");
+          area.remove();
+          status.textContent = copied ? "체크리스트를 클립보드에 복사했습니다." : "복사하지 못했습니다. 다운로드를 이용해 주세요.";
+        }
+      });
+      document.getElementById("download-list").addEventListener("click", function () {
+        var file = new Blob(["\ufeff" + checklistText()], { type: "text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(file);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = "A2T-AI-PMP-도입검토-체크리스트.txt";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        status.textContent = "체크리스트 파일을 다운로드했습니다.";
+      });
+    }());
+  </script>
+</body>
+</html>

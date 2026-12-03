@@ -1,0 +1,434 @@
+/* ============================================================================
+   Pretendard 웹폰트 - KRDS 공공기관 디자인 가이드 권장 폰트
+   Pretendard v1.3.9 WOFF2를 public/fonts/에서 자체 호스팅
+   ============================================================================ */
+
+/* Variable 폰트 (권장 - 단일 파일로 모든 굵기 지원) */
+@font-face {
+  font-family: 'Pretendard Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/PretendardVariable.woff2') format('woff2');
+}
+
+/* 기존 화면의 GOV 패밀리 이름을 동일한 로컬 Variable 폰트에 매핑 */
+@font-face {
+  font-family: 'Pretendard GOV Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/PretendardVariable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Pretendard GOV';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/PretendardVariable.woff2') format('woff2');
+}
+
+/* Static 폰트 (Variable 미지원 브라우저용 폴백) */
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/Pretendard-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/Pretendard-Medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/Pretendard-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/Pretendard-Bold.woff2') format('woff2');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(210 25% 7.8431%);
+  --card: hsl(180 6.6667% 97.0588%);
+  --card-foreground: hsl(210 25% 7.8431%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(210 25% 7.8431%);
+  --primary: hsl(203.8863 88.2845% 53.1373%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(210 25% 7.8431%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(240 1.9608% 90%);
+  --muted-foreground: hsl(210 25% 7.8431%);
+  --accent: hsl(211.5789 51.3514% 92.7451%);
+  --accent-foreground: hsl(203.8863 88.2845% 53.1373%);
+  --destructive: hsl(356.3033 90.5579% 54.3137%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(201.4286 30.4348% 90.9804%);
+  --input: hsl(200 23.0769% 97.4510%);
+  --ring: hsl(202.8169 89.1213% 53.1373%);
+  --chart-1: hsl(203.8863 88.2845% 53.1373%);
+  --chart-2: hsl(159.7826 100% 36.0784%);
+  --chart-3: hsl(42.0290 92.8251% 56.2745%);
+  --chart-4: hsl(147.1429 78.5047% 41.9608%);
+  --chart-5: hsl(341.4894 75.2000% 50.9804%);
+  --sidebar: hsl(180 6.6667% 97.0588%);
+  --sidebar-foreground: hsl(210 25% 7.8431%);
+  --sidebar-primary: hsl(203.8863 88.2845% 53.1373%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(211.5789 51.3514% 92.7451%);
+  --sidebar-accent-foreground: hsl(203.8863 88.2845% 53.1373%);
+  --sidebar-border: hsl(205.0000 25.0000% 90.5882%);
+  --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+  /* KRDS 공공기관 디자인 가이드 권장 폰트 스택 (Pretendard) */
+  --font-sans: 'Pretendard Variable', 'Pretendard', 
+               'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', 
+               'Noto Sans KR', -apple-system, BlinkMacSystemFont, 
+               'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
+  --radius: 1.3rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  /* KRDS Government Design System Colors */
+  --gov-primary: hsl(203.8863 88.2845% 53.1373%);
+  --gov-secondary: hsl(215 16% 47%);
+  --gov-accent: hsl(159.7826 100% 36.0784%);
+  --gov-background: hsl(210 20% 98%);
+  --gov-card: hsl(0 0% 100%);
+  --gov-border: hsl(214 32% 91%);
+  --gov-text: hsl(222 84% 5%);
+  --gov-text-light: hsl(215 16% 47%);
+  
+  /* KRDS Design Tokens */
+  --krds-radius-sm: 4px;
+  --krds-radius-md: 8px;
+  --krds-radius-lg: 12px;
+  --krds-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --krds-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --krds-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --krds-icon-size: 24px;
+  --krds-icon-stroke: 1.6px;
+  --krds-button-height: 40px;
+  --krds-button-height-sm: 32px;
+  --krds-button-height-lg: 48px;
+}
+
+.dark {
+  --background: hsl(0 0% 0%);
+  --foreground: hsl(200 6.6667% 91.1765%);
+  --card: hsl(228 9.8039% 10%);
+  --card-foreground: hsl(0 0% 85.0980%);
+  --popover: hsl(0 0% 0%);
+  --popover-foreground: hsl(200 6.6667% 91.1765%);
+  --primary: hsl(203.7736 87.6033% 52.5490%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(195.0000 15.3846% 94.9020%);
+  --secondary-foreground: hsl(210 25% 7.8431%);
+  --muted: hsl(0 0% 9.4118%);
+  --muted-foreground: hsl(210 3.3898% 46.2745%);
+  --accent: hsl(205.7143 70% 7.8431%);
+  --accent-foreground: hsl(203.7736 87.6033% 52.5490%);
+  --destructive: hsl(356.3033 90.5579% 54.3137%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(210 5.2632% 14.9020%);
+  --input: hsl(207.6923 27.6596% 18.4314%);
+  --ring: hsl(202.8169 89.1213% 53.1373%);
+  --chart-1: hsl(203.8863 88.2845% 53.1373%);
+  --chart-2: hsl(159.7826 100% 36.0784%);
+  --chart-3: hsl(42.0290 92.8251% 56.2745%);
+  --chart-4: hsl(147.1429 78.5047% 41.9608%);
+  --chart-5: hsl(341.4894 75.2000% 50.9804%);
+  --sidebar: hsl(228 9.8039% 10%);
+  --sidebar-foreground: hsl(0 0% 85.0980%);
+  --sidebar-primary: hsl(202.8169 89.1213% 53.1373%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(205.7143 70% 7.8431%);
+  --sidebar-accent-foreground: hsl(203.7736 87.6033% 52.5490%);
+  --sidebar-border: hsl(205.7143 15.7895% 26.0784%);
+  --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+  /* KRDS 공공기관 디자인 가이드 권장 폰트 스택 (Pretendard) */
+  --font-sans: 'Pretendard Variable', 'Pretendard', 
+               'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', 
+               'Noto Sans KR', -apple-system, BlinkMacSystemFont, 
+               'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
+  --radius: 1.3rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+
+  /* KRDS Dark Mode Government Colors */
+  --gov-primary: hsl(203.7736 87.6033% 52.5490%);
+  --gov-secondary: hsl(215 16% 47%);
+  --gov-accent: hsl(159.7826 100% 36.0784%);
+  --gov-background: hsl(222 84% 5%);
+  --gov-card: hsl(228 9.8039% 10%);
+  --gov-border: hsl(210 5.2632% 14.9020%);
+  --gov-text: hsl(200 6.6667% 91.1765%);
+  --gov-text-light: hsl(215 16% 47%);
+  
+  /* KRDS Design Tokens (Dark Mode) */
+  --krds-radius-sm: 4px;
+  --krds-radius-md: 8px;
+  --krds-radius-lg: 12px;
+  --krds-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --krds-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --krds-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+  --krds-icon-size: 24px;
+  --krds-icon-stroke: 1.6px;
+  --krds-button-height: 40px;
+  --krds-button-height-sm: 32px;
+  --krds-button-height-lg: 48px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    /* KRDS 접근성 가이드: 고령자/저시력자 고려 기본 17px */
+    font-size: 17px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Government theme utility classes */
+@layer utilities {
+  .bg-gov-primary { background-color: var(--gov-primary); }
+  .bg-gov-secondary { background-color: var(--gov-secondary); }
+  .bg-gov-accent { background-color: var(--gov-accent); }
+  .bg-gov-background { background-color: var(--gov-background); }
+  .bg-gov-card { background-color: var(--gov-card); }
+  .border-gov-border { border-color: var(--gov-border); }
+  .text-gov-primary { color: var(--gov-primary); }
+  .text-gov-secondary { color: var(--gov-secondary); }
+  .text-gov-accent { color: var(--gov-accent); }
+  .text-gov-text { color: var(--gov-text); }
+  .text-gov-text-light { color: var(--gov-text-light); }
+
+  .font-korean {
+    /* KRDS 공공기관 디자인 가이드 권장 한글 폰트 스택 */
+    font-family: 'Pretendard Variable', 'Pretendard', 
+                 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', 
+                 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+/* KRDS Button Styles */
+@layer components {
+  .krds-button {
+    @apply inline-flex items-center justify-center font-medium transition-colors;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gov-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+    height: var(--krds-button-height);
+    padding: 0 16px;
+    border-radius: var(--krds-radius-md);
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  
+  .krds-button-sm {
+    @apply inline-flex items-center justify-center font-medium transition-colors;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gov-primary focus-visible:ring-offset-2;
+    height: var(--krds-button-height-sm);
+    padding: 0 12px;
+    font-size: 13px;
+    border-radius: var(--krds-radius-sm);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  
+  .krds-button-lg {
+    @apply inline-flex items-center justify-center font-medium transition-colors;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gov-primary focus-visible:ring-offset-2;
+    height: var(--krds-button-height-lg);
+    padding: 0 24px;
+    font-size: 16px;
+    border-radius: var(--krds-radius-lg);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  
+  .krds-button-primary {
+    @apply inline-flex items-center justify-center font-medium transition-colors;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gov-primary focus-visible:ring-offset-2;
+    @apply bg-gov-primary text-white;
+    height: var(--krds-button-height);
+    padding: 0 16px;
+    border-radius: var(--krds-radius-md);
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 500;
+    box-shadow: var(--krds-shadow-sm);
+  }
+  
+  .krds-button-primary:hover:not(:disabled) {
+    @apply opacity-90;
+  }
+  
+  .krds-button-secondary {
+    @apply inline-flex items-center justify-center font-medium transition-colors;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gov-primary focus-visible:ring-offset-2;
+    @apply border border-gov-border bg-white text-gov-text;
+    height: var(--krds-button-height);
+    padding: 0 16px;
+    border-radius: var(--krds-radius-md);
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  
+  .krds-button-secondary:hover:not(:disabled) {
+    @apply bg-gov-background;
+  }
+  
+  .krds-button:disabled,
+  .krds-button-primary:disabled,
+  .krds-button-secondary:disabled,
+  .krds-button-sm:disabled,
+  .krds-button-lg:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+}
+
+/* KRDS Card Styles */
+@layer components {
+  .krds-card {
+    @apply bg-gov-card border border-gov-border;
+    border-radius: var(--krds-radius-lg);
+    box-shadow: var(--krds-shadow-sm);
+    padding: 20px;
+  }
+  
+  .krds-card-compact {
+    @apply krds-card;
+    padding: 16px;
+    border-radius: var(--krds-radius-md);
+  }
+  
+  .krds-card-spacious {
+    @apply krds-card;
+    padding: 24px;
+  }
+  
+  .krds-card-elevated {
+    box-shadow: var(--krds-shadow-md);
+  }
+  
+  .krds-card-hover {
+    @apply transition-shadow duration-200;
+  }
+  
+  .krds-card-hover:hover {
+    box-shadow: var(--krds-shadow-lg);
+  }
+}
+
+/* KRDS Icon Styles */
+@layer components {
+  .krds-icon {
+    width: var(--krds-icon-size);
+    height: var(--krds-icon-size);
+    stroke-width: var(--krds-icon-stroke);
+  }
+  
+  .krds-icon-sm {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.5px;
+  }
+  
+  .krds-icon-lg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 1.8px;
+  }
+  
+  .krds-icon-xl {
+    width: 40px;
+    height: 40px;
+    stroke-width: 2px;
+  }
+}
+
+/* KRDS Accessibility Enhancements */
+@layer utilities {
+  .krds-contrast-enhanced {
+    filter: contrast(1.2);
+  }
+  
+  .krds-focus-visible {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gov-primary focus-visible:ring-offset-2;
+  }
+  
+  /* 3:1 Contrast Minimum */
+  .krds-text-contrast {
+    color: var(--gov-text);
+  }
+  
+  /* 7:1 Enhanced Contrast */
+  .krds-text-contrast-enhanced {
+    color: hsl(222 84% 5%);
+    font-weight: 500;
+  }
+  
+  .dark .krds-text-contrast-enhanced {
+    color: hsl(0 0% 100%);
+  }
+}
+
+.dept-combobox-input::placeholder {
+  color: #9CA3AF;
+}
+
+[role="combobox"][data-placeholder],
+[role="combobox"][data-placeholder] * {
+  color: #9CA3AF !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9CA3AF !important;
+}

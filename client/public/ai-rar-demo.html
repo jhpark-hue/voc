@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-PMP 민원 관리 플랫폼 Demo</title>
+  <style>
+    @font-face {
+      font-family: "Pretendard Variable";
+      font-weight: 45 920;
+      font-style: normal;
+      font-display: swap;
+      src: url("/fonts/PretendardVariable.woff2") format("woff2");
+    }
+
+    :root {
+      --blue: #2563eb;
+      --deep: #0f1e48;
+      --ink: #172033;
+      --muted: #6b7892;
+      --line: #dfe6f2;
+      --surface: #f5f8fc;
+      --green: #16a36a;
+      --violet: #7c4dff;
+      --orange: #ee8a2e;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+    body {
+      font-family: "Pretendard Variable", "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+      background: #101a38;
+      color: var(--ink);
+    }
+    .stage { width: 1280px; height: 720px; position: relative; overflow: hidden; background: var(--surface); }
+    .scene { display: none; position: absolute; inset: 0; }
+    .scene.active { display: block; }
+    .topline { height: 9px; background: linear-gradient(90deg, #245de0, #6e8fff); }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.7px; }
+    .brand-logo { width: 64px; height: auto; display: block; object-fit: contain; }
+    .brand small { display: block; color: #8794ad; font-size: 9px; letter-spacing: 1.2px; font-weight: 700; margin-top: 2px; }
+    .label { display: inline-flex; align-items: center; gap: 7px; color: var(--blue); font-size: 13px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; }
+    .label:before { content: ""; width: 7px; height: 7px; border-radius: 99px; background: #3dd88a; box-shadow: 0 0 0 4px #3dd88a20; }
+    h1, h2, h3, p { margin: 0; }
+    .kicker { color: #8ea4dc; font-size: 14px; font-weight: 700; letter-spacing: .8px; }
+    .hero h1 { font-size: 59px; line-height: 1.08; letter-spacing: -3px; color: #fff; margin: 17px 0 16px; }
+    .hero h1 span { color: #7fa5ff; }
+    .hero p { color: #c7d3f5; font-size: 18px; line-height: 1.75; max-width: 590px; }
+    .hero {
+      background:
+        radial-gradient(circle at 80% 20%, #4775e866, transparent 32%),
+        radial-gradient(circle at 63% 100%, #2141a8aa, transparent 43%),
+        linear-gradient(135deg, #0c173b, #183e9a 70%, #2b61dd);
+      color: #fff;
+    }
+    .hero .inner { position: absolute; left: 78px; top: 84px; right: 78px; bottom: 72px; display: flex; flex-direction: column; justify-content: space-between; }
+    .hero .brand { color: #fff; }
+    .metrics { display: flex; gap: 0; margin-top: 35px; }
+    .metric { min-width: 150px; padding: 0 28px; border-left: 1px solid #ffffff35; }
+    .metric:first-child { padding-left: 0; border: 0; }
+    .metric strong { display: block; font-size: 31px; color: #91b5ff; letter-spacing: -1.2px; }
+    .metric span { color: #c2d0f3; font-size: 12px; }
+    .hero-foot { display: flex; justify-content: space-between; align-items: flex-end; color: #aabbe8; font-size: 12px; }
+    .hero-foot b { color: #fff; font-size: 15px; }
+    .dashboard-shell { display: grid; grid-template-columns: 196px 1fr; height: 100%; }
+    .sidebar { background: #111e40; color: #bec9e1; padding: 27px 15px; }
+    .sidebar .brand { color: #fff; padding: 0 10px 30px; }
+    .sidebar .brand small { color: #8392b8; }
+    .nav { margin-top: 18px; display: grid; gap: 7px; }
+    .nav div { padding: 12px 14px; border-radius: 9px; font-size: 13px; display: flex; gap: 10px; align-items: center; }
+    .nav .sel { background: #2d64e9; color: #fff; box-shadow: 0 8px 18px #0a2a7655; }
+    .nav i { font-style: normal; width: 19px; text-align: center; opacity: .9; }
+    .content { background: #f7f9fd; padding: 30px 37px; }
+    .content-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+    .content-head h2 { font-size: 24px; letter-spacing: -1px; }
+    .content-head p { color: var(--muted); font-size: 12px; margin-top: 6px; }
+    .user { background: #fff; border: 1px solid var(--line); padding: 8px 12px; border-radius: 9px; font-size: 12px; color: #55627a; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 17px; box-shadow: 0 5px 15px #1c3c7a08; }
+    .card .cap { color: var(--muted); font-size: 12px; }
+    .card .num { font-size: 26px; font-weight: 800; margin-top: 12px; letter-spacing: -1px; }
+    .up { color: var(--green); font-size: 11px; margin-left: 5px; }
+    .dash-bottom { display: grid; grid-template-columns: 1.25fr .75fr; gap: 15px; margin-top: 15px; }
+    .panel-title { font-size: 14px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+    .panel-title em { font-size: 11px; color: #8792a8; font-style: normal; font-weight: 500; }
+    .bars { height: 195px; display: flex; align-items: flex-end; justify-content: space-around; padding-top: 24px; }
+    .bar-wrap { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 7px; color: #8591a6; font-size: 10px; }
+    .bar { width: 30px; border-radius: 6px 6px 2px 2px; background: linear-gradient(#73a4ff, #2b61df); }
+    .bar.hot { background: linear-gradient(#7c88ff, #6944e6); }
+    .status-list { display: grid; gap: 14px; margin-top: 18px; }
+    .status { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+    .dot { width: 8px; height: 8px; border-radius: 99px; display: inline-block; margin-right: 8px; background: #35c986; }
+    .dot.warn { background: #f2a145; }
+    .pill { border-radius: 99px; padding: 4px 8px; background: #eaf9f1; color: #14915a; font-size: 10px; font-weight: 700; }
+    .pill.warn { background: #fff4e7; color: #c8751f; }
+    .section { background: #f7f9fd; padding: 31px 39px; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+    .section-head h2 { font-size: 25px; letter-spacing: -1.3px; }
+    .section-head p { color: var(--muted); font-size: 12px; margin-top: 6px; }
+    .btn { border: 0; border-radius: 8px; padding: 11px 17px; background: var(--blue); color: #fff; font-weight: 700; font-size: 12px; box-shadow: 0 6px 14px #2563eb33; }
+    .upload { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 19px; }
+    .drop { border: 1.5px dashed #9ab5e8; border-radius: 10px; background: #f4f8ff; min-height: 265px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .drop .cloud { width: 44px; height: 44px; border-radius: 14px; background: #dbe8ff; color: #306be0; display: grid; place-items: center; font-size: 22px; margin-bottom: 12px; }
+    .drop b { font-size: 14px; }
+    .drop span { color: #8793a8; font-size: 11px; margin-top: 7px; }
+    .progress { background: #f7f9fd; border-radius: 8px; padding: 12px; margin-top: 18px; border: 1px solid #e7edf7; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 10px; }
+    .progress-head b { color: var(--blue); }
+    .track { height: 8px; background: #e3ebf8; border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; width: 74%; background: linear-gradient(90deg, #2b65e6, #75a0ff); border-radius: 99px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    th { text-align: left; color: #8a95a8; font-size: 10px; font-weight: 700; padding: 11px 8px; border-bottom: 1px solid #e6ebf3; }
+    td { padding: 14px 8px; border-bottom: 1px solid #eef2f7; }
+    td:last-child { text-align: right; }
+    .ok { color: #15945c; background: #eaf9f1; padding: 4px 7px; border-radius: 5px; font-size: 10px; font-weight: 700; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+    .ticket { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 21px; min-height: 438px; }
+    .ticket-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #edf1f6; padding-bottom: 16px; margin-bottom: 16px; }
+    .ticket-id { color: #8290a7; font-size: 11px; }
+    .ticket h3 { font-size: 17px; margin-bottom: 10px; letter-spacing: -.5px; }
+    .ticket .body { color: #4f5d74; font-size: 12px; line-height: 1.8; background: #f7f9fd; padding: 13px; border-radius: 8px; }
+    .classify { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 21px; }
+    .classify h3 { font-size: 16px; margin-bottom: 17px; }
+    .ai-result { display: grid; gap: 12px; }
+    .result-row { display: grid; grid-template-columns: 88px 1fr auto; align-items: center; gap: 10px; font-size: 11px; }
+    .result-row .key { color: #8894a9; }
+    .result-row strong { font-size: 13px; }
+    .confidence { color: #1d60db; font-size: 11px; font-weight: 800; }
+    .mini-track { height: 6px; background: #eaf0f9; border-radius: 99px; overflow: hidden; margin-top: 5px; }
+    .mini-fill { height: 100%; width: 92%; background: #376fe4; }
+    .rag { margin-top: 18px; border-top: 1px solid #edf1f6; padding-top: 17px; }
+    .rag-title { font-size: 12px; font-weight: 800; display: flex; justify-content: space-between; }
+    .rag-title span { color: var(--violet); font-size: 10px; }
+    .answer { margin-top: 10px; color: #53627a; background: #f7f4ff; border-left: 3px solid #7655e8; padding: 11px; line-height: 1.7; font-size: 11px; }
+    .accuracy-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 17px; }
+    .accuracy-card, .accuracy-chart { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 21px; }
+    .accuracy-card h3, .accuracy-chart h3 { font-size: 15px; margin-bottom: 17px; }
+    .data-row { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid #edf1f6; font-size: 12px; }
+    .data-row span { color: #8290a6; }
+    .data-row strong { color: #1e2a43; }
+    .cta { margin-top: 20px; background: linear-gradient(135deg, #eef4ff, #f4f0ff); border-radius: 10px; padding: 14px; color: #415172; font-size: 11px; line-height: 1.6; }
+    .line-chart { height: 235px; position: relative; border-left: 1px solid #dce4f1; border-bottom: 1px solid #dce4f1; margin: 10px 12px 0 22px; }
+    .line-chart:before, .line-chart:after { content: ""; position: absolute; left: 0; right: 0; border-top: 1px dashed #e6ebf4; }
+    .line-chart:before { top: 32%; } .line-chart:after { top: 67%; }
+    .line-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .line-chart polyline { fill: none; stroke: #3c73e9; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .line-chart circle { fill: #fff; stroke: #3c73e9; stroke-width: 3; }
+    .chart-note { display: flex; justify-content: space-between; font-size: 10px; color: #8b97ab; margin-top: 8px; }
+    .ops { background: linear-gradient(135deg, #101b3b, #183a90); color: #fff; }
+    .ops .topline { background: #70a0ff; }
+    .ops-inner { padding: 54px 78px; }
+    .ops h2 { font-size: 38px; letter-spacing: -2px; margin: 17px 0 13px; }
+    .ops p { color: #becdf1; font-size: 16px; line-height: 1.7; max-width: 600px; }
+    .ops-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 35px; max-width: 790px; }
+    .ops-card { border: 1px solid #ffffff27; border-radius: 12px; background: #ffffff0d; padding: 17px; }
+    .ops-card b { display: block; font-size: 14px; margin-bottom: 7px; }
+    .ops-card span { color: #becdf1; font-size: 11px; }
+    .ops-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 41px; }
+    .ops-foot .big { font-size: 21px; font-weight: 800; }
+    .ops-foot .sub { color: #aabbe8; font-size: 11px; margin-top: 5px; }
+    .secure { color: #76e1a9; font-weight: 800; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="scene hero" data-scene="1">
+      <div class="inner">
+        <div>
+          <div class="brand"><img class="brand-logo" src="/a2t-logo.png" alt="A²T 로고"><div>AI-PMP<small>INTELLIGENT PETITION MANAGEMENT</small></div></div>
+          <div style="margin-top: 92px" class="kicker">AI-POWERED · OFFLINE-FIRST · VOC</div>
+          <h1><span>AI-PMP</span><br>민원관리 시스템</h1>
+          <p>AI 자동 분류·라우팅·응답 생성으로<br>VOC 민원을 지능적으로 처리합니다.</p>
+          <div class="metrics"><div class="metric"><strong>65만+</strong><span>VOC 학습 데이터</span></div><div class="metric"><strong>25개</strong><span>부서 자동 분류</span></div><div class="metric"><strong>90%</strong><span>응답 작성 시간 단축</span></div><div class="metric"><strong>v2.0</strong><span>현재 버전</span></div></div>
+        </div>
+        <div class="hero-foot"><div><b>AI-PMP</b><br>VOC 민원관리 플랫폼</div><div>핵심 기능 데모 · 60 seconds</div></div>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="2">
+      <div class="dashboard-shell">
+        <aside class="sidebar">
+          <div class="brand"><img class="brand-logo" src="/a2t-logo.png" alt="A²T 로고"><div>AI-PMP<small>ADMIN CONSOLE</small></div></div>
+          <div class="nav"><div class="sel"><i>▦</i> 통합 대시보드</div><div><i>◎</i> 민원 관리</div><div><i>↗</i> 민원 CSV 업로드</div><div><i>✦</i> AI 학습 관리</div><div><i>◈</i> 정확도 분석</div><div><i>⚙</i> 시스템 설정</div></div>
+        </aside>
+        <main class="content">
+          <div class="content-head"><div><h2>통합 대시보드</h2><p>민원 현황과 AI 처리 상태를 한눈에 확인합니다.</p></div><div class="user">● 관리자 계정　⌄</div></div>
+          <div class="cards"><div class="card"><div class="cap">전체 민원</div><div class="num">30,000 <span class="up">+12.8%</span></div></div><div class="card"><div class="cap">AI 자동 분류</div><div class="num">28,940 <span class="up">96.5%</span></div></div><div class="card"><div class="cap">처리중</div><div class="num">1,284</div></div><div class="card"><div class="cap">평균 처리시간</div><div class="num">4.2<span style="font-size:13px;margin-left:4px">분</span> <span class="up">-38%</span></div></div></div>
+          <div class="dash-bottom"><div class="card"><div class="panel-title">일별 민원 처리 추이 <em>최근 7일</em></div><div class="bars"><div class="bar-wrap"><div class="bar" style="height:82px"></div>월</div><div class="bar-wrap"><div class="bar" style="height:112px"></div>화</div><div class="bar-wrap"><div class="bar hot" style="height:153px"></div>수</div><div class="bar-wrap"><div class="bar" style="height:124px"></div>목</div><div class="bar-wrap"><div class="bar" style="height:173px"></div>금</div><div class="bar-wrap"><div class="bar" style="height:140px"></div>토</div><div class="bar-wrap"><div class="bar" style="height:96px"></div>일</div></div></div><div class="card"><div class="panel-title">AI 서비스 상태 <em>실시간</em></div><div class="status-list"><div class="status"><span><i class="dot"></i>LLM 응답 생성</span><span class="pill">정상</span></div><div class="status"><span><i class="dot"></i>벡터 검색 · Milvus</span><span class="pill">정상</span></div><div class="status"><span><i class="dot"></i>분류 엔진</span><span class="pill">정상</span></div><div class="status"><span><i class="dot warn"></i>GPU 학습</span><span class="pill warn">대기</span></div></div></div></div>
+        </main>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="3">
+      <div class="topline"></div>
+      <main class="section">
+        <div class="section-head"><div><div class="label">Bulk import</div><h2 style="margin-top:9px">민원 CSV 업로드</h2><p>대량 민원을 한 번에 등록하고 AI 분류를 시작합니다.</p></div><button class="btn">CSV 템플릿 다운로드</button></div>
+        <div class="upload"><div><div class="drop"><div class="cloud">↥</div><b>CSV 파일을 여기에 놓으세요</b><span>UTF-8 · EUC-KR · CP949 자동 인식 / 최대 20MB</span><button class="btn" style="margin-top:17px">파일 선택</button></div><div class="progress"><div class="progress-head"><span>AI 자동 분류 진행 중</span><b>74%</b></div><div class="track"><div class="fill"></div></div><div style="font-size:10px;color:#8793a8;margin-top:8px">22,200 / 30,000건 처리 · 4개 워커 동시 실행</div></div></div><div class="card" style="padding:16px"><div class="panel-title">업로드 미리보기 <em>민원 30,000건</em></div><table><thead><tr><th>접수일자</th><th>민원 제목</th><th>AI 분류</th><th>상태</th></tr></thead><tbody><tr><td>2026.08.19</td><td>열차 지연 보상 문의</td><td>영업기획처</td><td><span class="ok">완료</span></td></tr><tr><td>2026.08.19</td><td>좌석 변경이 되지 않습니다</td><td>영업운영처</td><td><span class="ok">완료</span></td></tr><tr><td>2026.08.19</td><td>역사 내 편의시설 개선 요청</td><td>시설기술처</td><td><span class="ok">완료</span></td></tr><tr><td>2026.08.19</td><td>분실물 확인 부탁드립니다</td><td>승무처</td><td><span class="ok">완료</span></td></tr><tr><td>2026.08.19</td><td>환불 절차를 알고 싶습니다</td><td>영업기획처</td><td><span class="ok">완료</span></td></tr></tbody></table><div style="display:flex;gap:8px;margin-top:16px"><span class="pill">인코딩 감지 완료</span><span class="pill">필수 컬럼 확인</span><span class="pill">SSE 실시간 진행</span></div></div></div>
+      </main>
+    </section>
+
+    <section class="scene" data-scene="4">
+      <div class="topline"></div>
+      <main class="section">
+        <div class="section-head"><div><div class="label">AI routing + RAG response</div><h2 style="margin-top:9px">한 건의 민원이 답변까지 완성되는 과정</h2><p>내용 분석 → 부서 배정 → 유사 VOC 검색 → 답변 초안 생성</p></div><div class="pill">● 실시간 AI 처리</div></div>
+        <div class="detail-grid"><div class="ticket"><div class="ticket-top"><span class="ticket-id">VOC-2026-0819-1523</span><span class="pill warn">높은 우선순위</span></div><h3>열차 지연으로 인한 환불 및 보상 문의</h3><div class="body">열차 이용 중 40분 이상 지연되었습니다.<br>환불 기준과 보상 절차를 안내받고 싶습니다.</div><div style="display:flex;gap:8px;margin-top:18px"><span class="pill" style="background:#eef4ff;color:#2b65dc">문의</span><span class="pill" style="background:#fff1f1;color:#d45151">부정 감정</span><span class="pill" style="background:#fff6e9;color:#c57b24">긴급도 중</span></div><div style="margin-top:26px;border-top:1px solid #edf1f6;padding-top:17px;font-size:11px;color:#8390a6">접수 채널　홈페이지　　접수 시간　10:24:18</div></div><div class="classify"><h3>AI 분석 결과</h3><div class="ai-result"><div class="result-row"><span class="key">담당 부서</span><div><strong>영업기획처</strong><div class="mini-track"><div class="mini-fill"></div></div></div><span class="confidence">92%</span></div><div class="result-row"><span class="key">민원 유형</span><strong>환불·보상</strong><span class="confidence">89%</span></div><div class="result-row"><span class="key">협조 부서</span><strong>영업운영처</strong><span class="confidence">84%</span></div></div><div class="rag"><div class="rag-title">AI 답변 초안 <span>65만+ VOC 검색 완료</span></div><div class="answer">고객님, 열차 지연으로 불편을 드려 죄송합니다. 해당 열차의 지연 시간과 승차권 정보를 확인한 후, 관련 규정에 따라 환불 및 보상 절차를 안내해 드리겠습니다. …</div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn" style="padding:8px 13px">답변 검토하기</button></div></div></div></div>
+      </main>
+    </section>
+
+    <section class="scene" data-scene="5">
+      <div class="topline"></div>
+      <main class="section">
+        <div class="section-head"><div><div class="label">Learning & evaluation</div><h2 style="margin-top:9px">정답지 기반 정확도 측정과 지속 학습</h2><p>실제 처리 결과를 다시 학습 데이터로 축적해 분류 품질을 높입니다.</p></div><button class="btn">정확도 측정 시작</button></div>
+        <div class="accuracy-grid"><div class="accuracy-card"><h3>평가 데이터 현황</h3><div class="data-row"><span>평가 대상 민원</span><strong>30,000건</strong></div><div class="data-row"><span>정답지 매칭</span><strong style="color:#15945c">30,000건 완료</strong></div><div class="data-row"><span>평가 방식</span><strong>실제 AI 분류 결과 비교</strong></div><div class="data-row"><span>현재 상태</span><strong style="color:#2563eb">측정 준비 완료</strong></div><div class="cta"><b>Human-in-the-loop</b><br>담당자가 수정한 부서·답변은 자동으로 피드백 데이터에 축적됩니다.</div></div><div class="accuracy-chart"><h3>분류 품질 개선 추이 <span style="float:right;color:#8793a8;font-size:10px;font-weight:500">최근 학습 이력</span></h3><div class="line-chart"><svg viewBox="0 0 500 220" preserveAspectRatio="none" aria-hidden="true"><polyline points="18,187 145,148 270,110 395,67 480,33"></polyline><circle cx="18" cy="187" r="6"></circle><circle cx="145" cy="148" r="6"></circle><circle cx="270" cy="110" r="6"></circle><circle cx="395" cy="67" r="6"></circle><circle cx="480" cy="33" r="6"></circle></svg></div><div class="chart-note"><span>초기 모델</span><span>VOC 임포트</span><span>피드백 반영</span><span>현재 모델</span></div><div style="display:flex;gap:16px;margin-top:19px;font-size:11px;color:#66748b"><span><i class="dot" style="background:#3c73e9"></i>정확도</span><span><i class="dot" style="background:#7c4dff"></i>평가 완료 · 전체 데이터 반영</span></div></div></div>
+      </main>
+    </section>
+
+    <section class="scene ops" data-scene="6">
+      <div class="topline"></div>
+      <div class="ops-inner"><div class="brand"><img class="brand-logo" src="/a2t-logo.png" alt="A²T 로고"><div>AI-PMP<small style="color:#93a9dc">SECURE INTELLIGENT PETITION PLATFORM</small></div></div><div style="margin-top:63px" class="kicker">READY FOR SECURE OPERATIONS</div><h2>보안은 강하게,<br><span style="color:#7fa5ff">업무는 더 빠르게.</span></h2><p>폐쇄망에서도 분류·응답·학습을 독립적으로 운영하고,<br>NVIDIA GPU 환경에서는 모델 학습과 추론을 가속합니다.</p><div class="ops-grid"><div class="ops-card"><b>🔒 폐쇄망 운영</b><span>외부 인터넷 없이 완전 독립 실행</span></div><div class="ops-card"><b>⚡ 하이브리드 AI</b><span>LLM + 임베딩 + 규칙 기반 분류</span></div><div class="ops-card"><b>◈ NVIDIA CUDA</b><span>LSTM·KoBERT GPU 학습 지원</span></div></div><div class="ops-foot"><div><div class="big">민원 접수부터 결재까지, 하나의 플랫폼으로</div><div class="sub">AI-RAR · Intelligent Petition Management Platform</div></div><div class="secure">● SYSTEM READY</div></div></div>
+    </section>
+  </div>
+  <script>
+    const scene = new URLSearchParams(location.search).get("scene") || "1";
+    document.querySelectorAll(".scene").forEach((el) => {
+      if (el.dataset.scene === scene) el.classList.add("active");
+    });
+  </script>
+</body>
+</html>

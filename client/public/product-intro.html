@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-PMP 민원 관리 플랫폼 제품 소개서</title>
+<style>
+  @font-face {
+    font-family: 'Pretendard Variable';
+    font-weight: 45 920;
+    font-style: normal;
+    font-display: swap;
+    src: url('/fonts/PretendardVariable.woff2') format('woff2');
+  }
+
+  :root {
+    --primary: #246BEB;
+    --primary-dark: #1A52C4;
+    --primary-light: #EFF6FF;
+    --text: #111827;
+    --text-sub: #374151;
+    --text-muted: #6B7280;
+    --bg: #F9FAFB;
+    --white: #ffffff;
+    --border: #E5E7EB;
+    --green: #059669;
+    --orange: #D97706;
+    --red: #DC2626;
+    --slide-w: 1120px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: #1e1e2e;
+    color: var(--text);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* ─── SLIDE CONTAINER ─── */
+  .slide {
+    width: var(--slide-w);
+    min-height: 630px;
+    margin: 24px auto;
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+    position: relative;
+    page-break-after: always;
+  }
+
+  /* ─── COVER SLIDE ─── */
+  .slide-cover {
+    background: linear-gradient(135deg, #0f1b3d 0%, #1a3a8f 45%, #246BEB 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 72px 80px;
+    min-height: 630px;
+  }
+  .cover-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9);
+    margin-bottom: 32px; width: fit-content;
+  }
+  .cover-badge span { width: 8px; height: 8px; background: #4ADE80; border-radius: 50%; display: inline-block; }
+  .cover-title {
+    font-size: 52px; font-weight: 800; line-height: 1.15;
+    letter-spacing: -1.5px; margin-bottom: 20px;
+  }
+  .cover-title em { color: #60A5FA; font-style: normal; }
+  .cover-sub {
+    font-size: 18px; font-weight: 400; color: rgba(255,255,255,0.75);
+    line-height: 1.7; margin-bottom: 48px; max-width: 560px;
+  }
+  .cover-stats {
+    display: flex; gap: 40px;
+  }
+  .cover-stat-item { text-align: center; }
+  .cover-stat-num { font-size: 36px; font-weight: 800; color: #60A5FA; line-height: 1; }
+  .cover-stat-label { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; font-weight: 500; }
+  .cover-divider { width: 1px; background: rgba(255,255,255,0.2); }
+  .cover-logo {
+    position: absolute; right: 80px; bottom: 60px;
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    text-align: right;
+  }
+  .brand-logo { width: 96px; height: auto; display: block; margin: 0 auto 12px; }
+  .cover-logo strong { display: block; font-size: 16px; color: rgba(255,255,255,0.9); font-weight: 700; }
+  .cover-pattern {
+    position: absolute; right: 0; top: 0;
+    width: 400px; height: 100%; opacity: 0.06;
+    background-image: radial-gradient(circle, white 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+
+  /* ─── SLIDE HEADER ─── */
+  .slide-header {
+    background: var(--primary);
+    padding: 28px 48px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .slide-num {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: white;
+    flex-shrink: 0;
+  }
+  .slide-header h2 { font-size: 22px; font-weight: 700; color: white; }
+  .slide-header-sub { font-size: 13px; color: rgba(255,255,255,0.7); margin-left: auto; }
+
+  .slide-body { padding: 36px 48px; }
+
+  /* ─── COMPONENTS ─── */
+  .section-title {
+    font-size: 14px; font-weight: 700; color: var(--primary);
+    text-transform: uppercase; letter-spacing: 0.8px;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::before {
+    content: ''; width: 4px; height: 16px;
+    background: var(--primary); border-radius: 2px;
+  }
+
+  .card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 24px;
+  }
+  .card-blue {
+    background: var(--primary-light); border-color: #BFDBFE;
+  }
+  .card-green { background: #F0FDF4; border-color: #A7F3D0; }
+  .card-orange { background: #FFFBEB; border-color: #FDE68A; }
+  .card-dark {
+    background: #0f1b3d; color: white; border-color: #1e3a8a;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+
+  .kpi-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    text-align: center; position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--primary);
+  }
+  .kpi-num { font-size: 32px; font-weight: 800; color: var(--primary); line-height: 1; }
+  .kpi-unit { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
+  .kpi-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 100px;
+    font-size: 11px; font-weight: 600;
+  }
+  .badge-blue { background: #DBEAFE; color: #1D4ED8; }
+  .badge-green { background: #D1FAE5; color: #065F46; }
+  .badge-orange { background: #FEF3C7; color: #92400E; }
+  .badge-purple { background: #EDE9FE; color: #5B21B6; }
+  .badge-gray { background: #F3F4F6; color: #374151; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 10px 14px; background: var(--bg); color: var(--text-muted); font-weight: 600; font-size: 12px; border-bottom: 2px solid var(--border); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text-sub); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #F9FAFB; }
+
+  .process-flow {
+    display: flex; align-items: center; gap: 0;
+    overflow: hidden; border-radius: 10px;
+  }
+  .process-step {
+    flex: 1; padding: 16px 12px; text-align: center;
+    background: var(--primary-light); position: relative;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%);
+  }
+  .process-step:first-child { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); }
+  .process-step:last-child { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14px 50%); }
+  .process-step-num { font-size: 10px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .process-step-label { font-size: 12px; font-weight: 600; color: var(--text); }
+
+  .feature-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .feature-item:last-child { border-bottom: none; }
+  .feature-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--primary-light); display: flex; align-items: center;
+    justify-content: center; font-size: 16px; flex-shrink: 0; margin-top: 2px;
+  }
+  .feature-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .feature-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  .tier-card {
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  }
+  .tier-header { padding: 12px 16px; font-weight: 700; font-size: 14px; }
+  .tier-body { padding: 12px 16px; font-size: 12px; color: var(--text-sub); line-height: 1.8; }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #246BEB 0%, #1A52C4 100%);
+    border-radius: 12px; padding: 24px 28px; color: white;
+  }
+
+  .check-list { list-style: none; }
+  .check-list li {
+    padding: 8px 0; font-size: 13px; color: var(--text-sub);
+    display: flex; align-items: flex-start; gap: 8px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 0px; }
+
+  .accuracy-bar {
+    display: flex; align-items: center; gap: 12px; margin: 6px 0;
+  }
+  .accuracy-label { font-size: 12px; color: var(--text-muted); width: 140px; flex-shrink: 0; }
+  .accuracy-track {
+    flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;
+  }
+  .accuracy-fill { height: 100%; border-radius: 4px; }
+  .accuracy-value { font-size: 12px; font-weight: 700; color: var(--text); width: 40px; text-align: right; }
+
+  .footer-slide {
+    background: linear-gradient(135deg, #0f1b3d, #1a3a8f);
+    color: white; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 60px 80px; text-align: center; min-height: 630px;
+  }
+  .footer-slide h2 { font-size: 36px; font-weight: 800; margin-bottom: 16px; }
+  .footer-slide p { font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.8; margin-bottom: 40px; }
+
+  /* PRINT */
+  @media print {
+    body { background: white; }
+    .slide {
+      margin: 0; width: 100%; border-radius: 0;
+      box-shadow: none; page-break-after: always;
+      min-height: 100vh;
+    }
+  }
+
+  /* NAV */
+  .nav {
+    position: fixed; top: 20px; right: 20px; z-index: 100;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .nav-btn {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2);
+    color: white; border-radius: 8px; padding: 6px 14px;
+    font-size: 12px; cursor: pointer; backdrop-filter: blur(4px);
+    font-family: inherit; font-weight: 600;
+    transition: background 0.2s;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.25); }
+  @media print { .nav { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="nav-btn" onclick="window.print()">🖨 PDF 저장</button>
+</div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 1 — COVER
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-cover">
+    <div class="cover-pattern"></div>
+    <div class="cover-badge"><span></span> AI-powered · 오프라인 완전 독립 운영</div>
+    <div class="cover-title">
+      AI-PMP <em>민원 관리 플랫폼</em><br>민원관리 시스템
+    </div>
+    <div class="cover-sub">
+      AI 기반 자동 분류·라우팅·응답 생성으로<br>
+      AI-PMP VOC 민원을 지능적으로 처리하는<br>
+      차세대 민원관리 플랫폼
+    </div>
+    <div class="cover-stats">
+      <div class="cover-stat-item">
+        <div class="cover-stat-num">65만+</div>
+        <div class="cover-stat-label">VOC 학습 데이터</div>
+      </div>
+      <div class="cover-divider"></div>
+      <div class="cover-stat-item">
+        <div class="cover-stat-num">25개</div>
+        <div class="cover-stat-label">AI-PMP 부서 자동 분류</div>
+      </div>
+      <div class="cover-divider"></div>
+      <div class="cover-stat-item">
+        <div class="cover-stat-num">90%</div>
+        <div class="cover-stat-label">응답 작성 시간 단축</div>
+      </div>
+      <div class="cover-divider"></div>
+      <div class="cover-stat-item">
+        <div class="cover-stat-num">v2.0</div>
+        <div class="cover-stat-label">현재 버전</div>
+      </div>
+    </div>
+    <div class="cover-logo">
+      <img class="brand-logo" src="/a2t-logo.png" alt="A²T 로고">
+      <strong>AI-RAR v2.0</strong>
+      AI-PMP VOC 민원관리 시스템
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 2 — 제품 개요
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">01</div>
+    <h2>제품 개요</h2>
+    <span class="slide-header-sub">AI-RAR: AI-powered Response Automation &amp; Routing</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2" style="gap:24px; align-items:start;">
+      <div>
+        <div class="section-title">개발 목적</div>
+        <p style="font-size:14px; color:var(--text-sub); line-height:1.85; margin-bottom:20px;">
+          AI-PMP 운영팀의 고객 민원 업무를 AI 기술로 혁신하여,
+          민원 접수부터 분류·응답 생성·결재·완료까지 전 과정을 자동화하는
+          <strong>지능형 민원 처리 플랫폼</strong>입니다.
+        </p>
+
+        <div class="section-title">핵심 가치</div>
+        <ul class="check-list">
+          <li><strong>업무 효율화</strong> — 민원 분류·응답 작성 시간 90% 이상 단축</li>
+          <li><strong>정확한 부서 배정</strong> — AI가 25개 AI-PMP 부서 중 최적 부서 자동 분류</li>
+          <li><strong>일관된 응답 품질</strong> — 65만건+ VOC 데이터 기반 고품질 응답 생성</li>
+          <li><strong>보안 및 독립성</strong> — 외부 인터넷 없이 폐쇄망 완전 독립 운영</li>
+          <li><strong>지속 학습</strong> — 운영 피드백이 자동으로 AI 학습 데이터로 누적</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-title">도입 효과 (정량)</div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="kpi-card" style="text-align:left; display:flex; align-items:center; gap:16px; padding:16px 20px;">
+            <div style="font-size:28px;">⚡</div>
+            <div>
+              <div class="kpi-num" style="font-size:22px;">99% 단축</div>
+              <div class="kpi-label" style="font-size:12px; margin-top:2px;">민원 분류 시간 (5~10분 → 1~3초)</div>
+            </div>
+          </div>
+          <div class="kpi-card" style="text-align:left; display:flex; align-items:center; gap:16px; padding:16px 20px;">
+            <div style="font-size:28px;">✍️</div>
+            <div>
+              <div class="kpi-num" style="font-size:22px;">90% 단축</div>
+              <div class="kpi-label" style="font-size:12px; margin-top:2px;">응답 작성 시간 (30~60분 → 1~5분)</div>
+            </div>
+          </div>
+          <div class="kpi-card" style="text-align:left; display:flex; align-items:center; gap:16px; padding:16px 20px;">
+            <div style="font-size:28px;">📦</div>
+            <div>
+              <div class="kpi-num" style="font-size:22px;">10배+ 향상</div>
+              <div class="kpi-label" style="font-size:12px; margin-top:2px;">대량 처리량 (수동 → 자동 배치)</div>
+            </div>
+          </div>
+          <div class="kpi-card" style="text-align:left; display:flex; align-items:center; gap:16px; padding:16px 20px;">
+            <div style="font-size:28px;">🎯</div>
+            <div>
+              <div class="kpi-num" style="font-size:22px;">67~85%</div>
+              <div class="kpi-label" style="font-size:12px; margin-top:2px;">AI 부서 분류 정확도 (운영 후 향상)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 3 — 시스템 아키텍처
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">02</div>
+    <h2>시스템 아키텍처</h2>
+    <span class="slide-header-sub">V3 AI 파이프라인 · 앙상블 분류 · 오프라인 LLM</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title">V3 AI 처리 파이프라인</div>
+    <div class="process-flow" style="margin-bottom:28px;">
+      <div class="process-step"><div class="process-step-num">STEP 1</div><div class="process-step-label">질문유형<br>분류</div></div>
+      <div class="process-step"><div class="process-step-num">STEP 2</div><div class="process-step-label">캐시<br>조회</div></div>
+      <div class="process-step"><div class="process-step-num">STEP 3</div><div class="process-step-label">앙상블<br>부서분류</div></div>
+      <div class="process-step"><div class="process-step-num">STEP 4</div><div class="process-step-label">BM25+Vector<br>RAG 검색</div></div>
+      <div class="process-step"><div class="process-step-num">STEP 5</div><div class="process-step-label">LLM<br>응답생성</div></div>
+      <div class="process-step"><div class="process-step-num">STEP 6</div><div class="process-step-label">SSE<br>스트리밍</div></div>
+    </div>
+
+    <div class="grid-2" style="gap:20px;">
+      <div>
+        <div class="section-title">앙상블 분류 엔진</div>
+        <div class="card card-blue" style="margin-bottom:12px;">
+          <div style="font-size:13px; font-weight:700; color:var(--primary); margin-bottom:12px;">3개 모델 병렬 실행 → 가중 앙상블</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="badge badge-blue">키워드</span>
+              <span style="font-size:12px; color:var(--text-sub);">25개 부서 규칙 기반 키워드 매칭</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="badge badge-purple">임베딩</span>
+              <span style="font-size:12px; color:var(--text-sub);">multilingual-e5-large 벡터 유사도 검색</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="badge badge-green">ML</span>
+              <span style="font-size:12px; color:var(--text-sub);">LinearSVC — AI-PMP VOC 학습 (67.29% 정확도)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">기술 스택</div>
+        <table>
+          <tr><th>구분</th><th>기술</th></tr>
+          <tr><td>프론트엔드</td><td>React 18 + Vite 5 + Shadcn/ui</td></tr>
+          <tr><td>백엔드</td><td>Node.js 20 + Express.js + TypeScript</td></tr>
+          <tr><td>스토리지</td><td>MemStorage + JSON 스냅샷</td></tr>
+          <tr><td>벡터 DB</td><td>Milvus 2.3.3 (MinIO + etcd)</td></tr>
+          <tr><td>LLM</td><td>Ollama — Qwen2.5 / EXAONE (오프라인)</td></tr>
+          <tr><td>ML 분류</td><td>LinearSVC (AI-PMP VOC 학습)</td></tr>
+        </table>
+      </div>
+
+      <div>
+        <div class="section-title">시스템 구성도</div>
+        <div class="card card-dark" style="padding:20px 24px; font-family:monospace; font-size:11.5px; line-height:1.9; color:#94A3B8;">
+          <div style="color:#60A5FA; font-weight:700; margin-bottom:8px;">┌─ AI-PMP AI-RAR 시스템 ───────────────┐</div>
+          <div>│ <span style="color:#34D399;">웹 UI (React)</span> → <span style="color:#F472B6;">Express API</span>       │</div>
+          <div>│         │                            │</div>
+          <div>│    ┌────┼──────────────┐             │</div>
+          <div>│    ▼    ▼              ▼             │</div>
+          <div>│ <span style="color:#FBBF24;">Ollama</span>  <span style="color:#A78BFA;">임베딩</span>      <span style="color:#F87171;">LSTM</span>           │</div>
+          <div>│ <span style="color:#FBBF24;">LLM서버</span>  <span style="color:#A78BFA;">모델</span>       <span style="color:#F87171;">분류기</span>         │</div>
+          <div>│                                      │</div>
+          <div>│ <span style="color:#60A5FA;">Milvus</span>  <span style="color:#60A5FA;">MinIO</span>  <span style="color:#60A5FA;">etcd</span>  <span style="color:#34D399;">AICC</span>     │</div>
+          <div style="color:#60A5FA; font-weight:700; margin-top:8px;">└──────────────────────────────────┘</div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div class="section-title">GPU 가속 지원</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="badge badge-green">NVIDIA T600 (CUDA)</span>
+            <span class="badge badge-blue">Mixed Precision</span>
+            <span class="badge badge-purple">Ollama GPU 레이어</span>
+            <span class="badge badge-gray">CPU 폴백 지원</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 4 — 주요 기능 (1)
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">03</div>
+    <h2>주요 기능 (1) — 민원 처리 핵심</h2>
+    <span class="slide-header-sub">자동 분류 · AI 응답 생성 · 결재 워크플로우</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2" style="gap:24px;">
+      <div>
+        <div class="section-title">지능형 민원 분류 및 라우팅</div>
+        <div class="feature-item">
+          <div class="feature-icon">🎯</div>
+          <div>
+            <div class="feature-title">25개 AI-PMP 부서 자동 배정</div>
+            <div class="feature-desc">영업기획처, 고객경험처, 디지털혁신처 등 전 부서 자동 분류. 다부서 협업 시 주담당+협조부서 동시 지정</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📊</div>
+          <div>
+            <div class="feature-title">171개 코드 4단계 유형 분류</div>
+            <div class="feature-desc">민원 유형(건의/불만/칭찬/문의) → 대분류 → 중분류 → 소분류까지 자동 코드 배정</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📁</div>
+          <div>
+            <div class="feature-title">CSV 대량 일괄 처리</div>
+            <div class="feature-desc">수만 건 CSV 업로드 → AI 자동 분류. 동시 8건 처리, 실시간 SSE 진행률 표시. UTF-8/EUC-KR 자동 감지</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">✅</div>
+          <div>
+            <div class="feature-title">3단계 결재 워크플로우</div>
+            <div class="feature-desc">민원 접수 → 담당자 작성 → 1차·2차·3차 승인 → 완료. 부서별 독립 결재라인 설정</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">RAG 기반 AI 응답 자동 생성</div>
+        <div class="card card-blue" style="margin-bottom:16px;">
+          <div style="font-size:13px; font-weight:700; color:var(--primary); margin-bottom:10px;">3-Task 응답 생성 아키텍처</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="badge badge-blue" style="margin-top:1px;">Task 1</span>
+              <span style="font-size:12px; color:var(--text-sub);">공감 표현 생성 — 민원인 감정에 맞는 이해/공감 표현</span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="badge badge-purple" style="margin-top:1px;">Task 2</span>
+              <span style="font-size:12px; color:var(--text-sub);">부서/담당자 서명 생성 — 해당 부서 및 담당자 정보 포함</span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <span class="badge badge-green" style="margin-top:1px;">Task 3</span>
+              <span style="font-size:12px; color:var(--text-sub);">본문 응답 생성 — 65만건 VOC 유사 사례 참조 실질 답변</span>
+            </div>
+          </div>
+        </div>
+
+        <table>
+          <tr><th>설정 항목</th><th>옵션</th></tr>
+          <tr><td>응답 톤</td><td>공식적 / 친근한 / 전문적 / 공감적</td></tr>
+          <tr><td>응답 길이</td><td>간단(300~500자) / 보통(800~1,200자) / 상세(1,500~2,500자)</td></tr>
+          <tr><td>출력 방식</td><td>SSE 실시간 스트리밍 (생성 과정 즉시 표시)</td></tr>
+          <tr><td>캐시</td><td>LRU 500항목 / TTL 60분 (동일 민원 즉시 응답)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 5 — 주요 기능 (2)
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">04</div>
+    <h2>주요 기능 (2) — AI/ML 관리</h2>
+    <span class="slide-header-sub">모델 학습 · 정확도 측정 · 데이터 관리</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2" style="gap:24px;">
+      <div>
+        <div class="section-title">VOC 임베딩 학습 시스템</div>
+        <div class="feature-item">
+          <div class="feature-icon">🤖</div>
+          <div>
+            <div class="feature-title">임베딩 모델 자동 선택</div>
+            <div class="feature-desc">multilingual-e5-large → e5-base → MiniLM-L12-v2 우선순위로 자동 폴백</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📈</div>
+          <div>
+            <div class="feature-title">실시간 학습 대시보드</div>
+            <div class="feature-desc">WebSocket 기반 학습 진행률 실시간 표시. 이력 카드로 학습 전/후 정확도 비교</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🧮</div>
+          <div>
+            <div class="feature-title">정확도 측정 시스템</div>
+            <div class="feature-desc">전체 민원 대상 정확도 측정 (샘플 제한 없음). 초기 베이스라인 vs 학습 후 개선폭 자동 비교</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔄</div>
+          <div>
+            <div class="feature-title">자동 학습 데이터 누적</div>
+            <div class="feature-desc">담당자 부서 수정 시 auto_training_*.jsonl에 자동 기록 → 지속적 모델 개선</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">분류 정확도 로드맵</div>
+        <div style="margin-bottom:20px;">
+          <div class="accuracy-bar">
+            <div class="accuracy-label">초기 설치 (키워드만)</div>
+            <div class="accuracy-track"><div class="accuracy-fill" style="width:50%; background:#FCA5A5;"></div></div>
+            <div class="accuracy-value" style="color:#DC2626;">~50%</div>
+          </div>
+          <div class="accuracy-bar">
+            <div class="accuracy-label">LinearSVC 모델 탑재</div>
+            <div class="accuracy-track"><div class="accuracy-fill" style="width:67%; background:#FCD34D;"></div></div>
+            <div class="accuracy-value" style="color:#D97706;">67%</div>
+          </div>
+          <div class="accuracy-bar">
+            <div class="accuracy-label">+ RAG 데이터 등록</div>
+            <div class="accuracy-track"><div class="accuracy-fill" style="width:74%; background:#6EE7B7;"></div></div>
+            <div class="accuracy-value" style="color:#059669;">~74%</div>
+          </div>
+          <div class="accuracy-bar">
+            <div class="accuracy-label">+ 임베딩 재학습</div>
+            <div class="accuracy-track"><div class="accuracy-fill" style="width:80%; background:#34D399;"></div></div>
+            <div class="accuracy-value" style="color:#059669;">~80%</div>
+          </div>
+          <div class="accuracy-bar">
+            <div class="accuracy-label">+ 6개월 운영 피드백</div>
+            <div class="accuracy-track"><div class="accuracy-fill" style="width:86%; background:var(--primary);"></div></div>
+            <div class="accuracy-value" style="color:var(--primary);">~86%</div>
+          </div>
+        </div>
+
+        <div class="section-title">사용자 권한 관리</div>
+        <table>
+          <tr><th>역할</th><th>주요 권한</th></tr>
+          <tr>
+            <td><span class="badge badge-orange">관리자</span></td>
+            <td style="font-size:12px;">시스템 전체 관리, AI 모델 학습, 사용자 관리</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-purple">결재자</span></td>
+            <td style="font-size:12px;">민원 결재 승인/반려, 부서 민원 조회</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-blue">담당자</span></td>
+            <td style="font-size:12px;">담당 부서 민원 처리, 응답 작성/수정</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 6 — AI 대시보드 & AICC
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">05</div>
+    <h2>AI 분석 대시보드 &amp; AICC</h2>
+    <span class="slide-header-sub">실시간 통계 · 감성 분석 · AI 고객 상담</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2" style="gap:24px;">
+      <div>
+        <div class="section-title">AI 분석 대시보드</div>
+        <div class="grid-2" style="gap:10px; margin-bottom:16px;">
+          <div class="card" style="padding:14px 16px;">
+            <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">민원 현황</div>
+            <div style="font-size:13px; font-weight:600; color:var(--text);">접수 / 처리중 / 완료</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">실시간 상태 업데이트</div>
+          </div>
+          <div class="card" style="padding:14px 16px;">
+            <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">감성 분석</div>
+            <div style="font-size:13px; font-weight:600; color:var(--text);">긍정 / 부정 / 중립</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">AI 자동 감성 평가</div>
+          </div>
+          <div class="card" style="padding:14px 16px;">
+            <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">부서별 분포</div>
+            <div style="font-size:13px; font-weight:600; color:var(--text);">25개 부서 현황</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">부서별 처리 시간 분석</div>
+          </div>
+          <div class="card" style="padding:14px 16px;">
+            <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">추이 그래프</div>
+            <div style="font-size:13px; font-weight:600; color:var(--text);">일/주/월간 통계</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">카테고리별 분류 현황</div>
+          </div>
+        </div>
+
+        <div class="section-title">AI 분석 기능</div>
+        <ul class="check-list">
+          <li>감성 분석 (긍정/부정/중립) 자동 평가</li>
+          <li>긴급도 자동 분류 (상/중/하)</li>
+          <li>키워드 워드클라우드 자동 생성</li>
+          <li>응답 품질 평가 (관련성·완성도·VOC 유사도)</li>
+          <li>민원 연관 분석 및 패턴 탐지</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="section-title">AICC — AI Contact Center</div>
+        <div class="feature-item">
+          <div class="feature-icon">💬</div>
+          <div>
+            <div class="feature-title">실시간 고객 채팅</div>
+            <div class="feature-desc">WebSocket 기반 실시간 양방향 채팅. AI 자동 응답 + 상담원 수동 전환. 다중 고객 동시 상담 지원</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔍</div>
+          <div>
+            <div class="feature-title">RAG 문서 관리</div>
+            <div class="feature-desc">PDF 업로드 → 자동 청킹 → 벡터 임베딩 → Milvus 저장. 자연어 의미론적 검색 지원</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔔</div>
+          <div>
+            <div class="feature-title">알림 및 모니터링</div>
+            <div class="feature-desc">읽지 않은 메시지 알림. AI 모델 성능 실시간 추적. Milvus 벡터 DB 상태 모니터링</div>
+          </div>
+        </div>
+
+        <div class="card card-orange" style="margin-top:16px;">
+          <div style="font-size:13px; font-weight:700; color:#92400E; margin-bottom:8px;">📌 음성 지원 (선택 사항)</div>
+          <div style="font-size:12px; color:#78350F; line-height:1.7;">
+            STT(음성→텍스트): Vosk 한국어 모델<br>
+            TTS(텍스트→음성): Coqui TTS
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 7 — 배포 및 시스템 요구사양
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">06</div>
+    <h2>배포 및 시스템 요구사양</h2>
+    <span class="slide-header-sub">Docker · 폐쇄망 · GPU 가속 · 성능 티어</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2" style="gap:24px;">
+      <div>
+        <div class="section-title">배포 방식</div>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
+          <div class="card card-blue" style="padding:14px 18px;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <span class="badge badge-blue">온라인</span>
+              <span style="font-size:13px; font-weight:600;">Docker Compose 원클릭 배포</span>
+            </div>
+            <code style="font-size:12px; color:#1D4ED8; background:#DBEAFE; padding:4px 8px; border-radius:4px;">docker-compose up -d</code>
+          </div>
+          <div class="card" style="padding:14px 18px; border-color:#FDE68A; background:#FFFBEB;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <span class="badge badge-orange">폐쇄망</span>
+              <span style="font-size:13px; font-weight:600;">에어갭 오프라인 설치</span>
+            </div>
+            <div style="font-size:12px; color:#78350F;">USB/디스크 패키지 → 인터넷 없이 완전 독립 설치<br>Ubuntu 24.04 LTS / Windows WSL2 지원</div>
+          </div>
+          <div class="card card-green" style="padding:14px 18px;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <span class="badge badge-green">GPU</span>
+              <span style="font-size:13px; font-weight:600;">NVIDIA GPU 가속 배포</span>
+            </div>
+            <div style="font-size:12px; color:#065F46;">NVIDIA T600+ CUDA 12.4. install-ubuntu.sh --gpu로 자동 설치</div>
+          </div>
+        </div>
+
+        <div class="section-title">시스템 요구사양</div>
+        <table>
+          <tr><th>구분</th><th>최소</th><th>권장</th></tr>
+          <tr><td>CPU</td><td>2 Core</td><td>8 Core+</td></tr>
+          <tr><td>RAM</td><td>8 GB</td><td>16 GB+</td></tr>
+          <tr><td>저장소</td><td>20 GB</td><td>100 GB SSD</td></tr>
+          <tr><td>GPU</td><td>불필요</td><td>NVIDIA T600 (4GB VRAM+)</td></tr>
+          <tr><td>OS</td><td>Linux / WSL2</td><td>Ubuntu 24.04 LTS</td></tr>
+        </table>
+      </div>
+
+      <div>
+        <div class="section-title">성능 티어</div>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
+          <div class="tier-card">
+            <div class="tier-header" style="background:#0f1b3d; color:white; display:flex; align-items:center; gap:8px;">
+              <span class="badge" style="background:#F59E0B; color:white;">ULTRA</span> 8Core+ / 32GB+
+            </div>
+            <div class="tier-body">Qwen2.5:32b · 동시 8건 처리 · 최고 응답 품질</div>
+          </div>
+          <div class="tier-card">
+            <div class="tier-header" style="background:#1e3a8a; color:white; display:flex; align-items:center; gap:8px;">
+              <span class="badge" style="background:#60A5FA; color:white;">HIGH</span> 4Core+ / 16GB
+            </div>
+            <div class="tier-body">Qwen2.5:14b · 동시 6건 처리 · 고품질 응답</div>
+          </div>
+          <div class="tier-card">
+            <div class="tier-header" style="background:#1D4ED8; color:white; display:flex; align-items:center; gap:8px;">
+              <span class="badge" style="background:#93C5FD; color:#1e3a8a;">STANDARD</span> 2Core+ / 8GB
+            </div>
+            <div class="tier-body">Qwen2.5:7b · 동시 4건 처리 · 표준 품질</div>
+          </div>
+          <div class="tier-card">
+            <div class="tier-header" style="background:#4B5563; color:white; display:flex; align-items:center; gap:8px;">
+              <span class="badge badge-gray">MINIMAL</span> 2Core / 4GB
+            </div>
+            <div class="tier-body">Qwen2.5:3b · 동시 2건 처리 · 경량 운영</div>
+          </div>
+        </div>
+
+        <div class="section-title">Docker 서비스 구성</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="badge badge-blue">app (메인 서버)</span>
+          <span class="badge badge-purple">ollama (LLM)</span>
+          <span class="badge badge-green">milvus (벡터DB)</span>
+          <span class="badge badge-gray">postgres (RDBMS)</span>
+          <span class="badge badge-orange">etcd (메타DB)</span>
+          <span class="badge badge-gray">minio (객체저장)</span>
+          <span class="badge badge-green">ml-trainer (GPU)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 8 — 차별화 포인트
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">07</div>
+    <h2>차별화 포인트</h2>
+    <span class="slide-header-sub">완전 폐쇄망 · AI-PMP 최적화 · 지속 학습</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-3" style="gap:16px; margin-bottom:20px;">
+      <div class="card" style="padding:20px;">
+        <div style="font-size:28px; margin-bottom:10px;">🔒</div>
+        <div style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:8px;">완전한 폐쇄망 지원</div>
+        <div style="font-size:12px; color:var(--text-muted); line-height:1.7;">
+          인터넷 연결 없이 모든 AI 기능 운영. 로컬 LLM(Ollama) + 로컬 임베딩 모델 탑재. 공공기관·군사시설 등 보안 환경에 최적화
+        </div>
+      </div>
+      <div class="card" style="padding:20px;">
+        <div style="font-size:28px; margin-bottom:10px;">🧠</div>
+        <div style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:8px;">65만건+ VOC 기반 RAG</div>
+        <div style="font-size:12px; color:var(--text-muted); line-height:1.7;">
+          실제 AI-PMP 민원 데이터를 학습하여 현실적 응답 생성. 유사 사례 검색으로 일관된 응답 품질 보장. 지속적 데이터 축적으로 품질 향상
+        </div>
+      </div>
+      <div class="card" style="padding:20px;">
+        <div style="font-size:28px; margin-bottom:10px;">⚗️</div>
+        <div style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:8px;">3중 앙상블 AI 분류</div>
+        <div style="font-size:12px; color:var(--text-muted); line-height:1.7;">
+          임베딩 + ML + 규칙 기반의 3단계 분류로 높은 정확도. 단일 모델 의존 없이 다중 검증으로 신뢰성 확보
+        </div>
+      </div>
+      <div class="card" style="padding:20px;">
+        <div style="font-size:28px; margin-bottom:10px;">🚄</div>
+        <div style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:8px;">AI-PMP 맞춤 최적화</div>
+        <div style="font-size:12px; color:var(--text-muted); line-height:1.7;">
+          25개 AI-PMP 부서 정밀 분류 체계. 부서별 VOC 표준 카테고리. 부서별 맞춤 응답 템플릿 및 3단계 결재
+        </div>
+      </div>
+      <div class="card" style="padding:20px;">
+        <div style="font-size:28px; margin-bottom:10px;">⚡</div>
+        <div style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:8px;">GPU 가속 지원</div>
+        <div style="font-size:12px; color:var(--text-muted); line-height:1.7;">
+          NVIDIA T600 CUDA 최적화. LSTM 모델 학습 및 Ollama LLM 추론 GPU 가속. VRAM 용량별 레이어 자동 최적화
+        </div>
+      </div>
+      <div class="card" style="padding:20px;">
+        <div style="font-size:28px; margin-bottom:10px;">📈</div>
+        <div style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:8px;">지속 학습 시스템</div>
+        <div style="font-size:12px; color:var(--text-muted); line-height:1.7;">
+          실무 운영 중 피드백이 자동으로 학습 데이터 누적. 정확도 측정 → 재학습 → 개선 사이클 지원
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <div style="display:flex; gap:40px; align-items:center;">
+        <div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.7); margin-bottom:4px;">웹 접근성</div>
+          <div style="font-size:14px; font-weight:700;">KWCAG 2.2 준수</div>
+        </div>
+        <div style="width:1px; background:rgba(255,255,255,0.2); height:40px;"></div>
+        <div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.7); margin-bottom:4px;">디자인 가이드</div>
+          <div style="font-size:14px; font-weight:700;">KRDS 공공기관 기준</div>
+        </div>
+        <div style="width:1px; background:rgba(255,255,255,0.2); height:40px;"></div>
+        <div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.7); margin-bottom:4px;">폰트</div>
+          <div style="font-size:14px; font-weight:700;">Pretendard GOV Variable</div>
+        </div>
+        <div style="width:1px; background:rgba(255,255,255,0.2); height:40px;"></div>
+        <div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.7); margin-bottom:4px;">보안 인증</div>
+          <div style="font-size:14px; font-weight:700;">역할 기반 접근 제어 (RBAC)</div>
+        </div>
+        <div style="width:1px; background:rgba(255,255,255,0.2); height:40px;"></div>
+        <div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.7); margin-bottom:4px;">라이선스</div>
+          <div style="font-size:14px; font-weight:700;">키 기반 활성화 관리</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 9 — 활용 시나리오
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">08</div>
+    <h2>활용 시나리오</h2>
+    <span class="slide-header-sub">일반 민원 · 대량 처리 · AI 학습 개선</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-3" style="gap:20px;">
+      <div>
+        <div class="section-title">시나리오 1</div>
+        <div style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:12px;">일반 민원 처리 플로우</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="card card-blue" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-blue" style="flex-shrink:0; margin-top:1px;">1</span>
+            <span style="font-size:12px; color:var(--text-sub);">고객이 웹/앱에서 민원 접수</span>
+          </div>
+          <div class="card card-blue" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-blue" style="flex-shrink:0; margin-top:1px;">2</span>
+            <span style="font-size:12px; color:var(--text-sub);">AI가 민원 내용 분석 → 부서 자동 분류 (1~3초)</span>
+          </div>
+          <div class="card card-blue" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-blue" style="flex-shrink:0; margin-top:1px;">3</span>
+            <span style="font-size:12px; color:var(--text-sub);">담당 부서 담당자에게 자동 배정</span>
+          </div>
+          <div class="card card-blue" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-blue" style="flex-shrink:0; margin-top:1px;">4</span>
+            <span style="font-size:12px; color:var(--text-sub);">AI가 유사 사례 기반 응답 초안 자동 생성</span>
+          </div>
+          <div class="card card-blue" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-blue" style="flex-shrink:0; margin-top:1px;">5</span>
+            <span style="font-size:12px; color:var(--text-sub);">담당자가 응답 확인 / 수정</span>
+          </div>
+          <div class="card card-blue" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-blue" style="flex-shrink:0; margin-top:1px;">6</span>
+            <span style="font-size:12px; color:var(--text-sub);">3단계 결재 프로세스 진행</span>
+          </div>
+          <div class="card card-blue" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-blue" style="flex-shrink:0; margin-top:1px;">7</span>
+            <span style="font-size:12px; color:var(--text-sub);">고객에게 답변 발송 완료</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">시나리오 2</div>
+        <div style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:12px;">CSV 대량 민원 일괄 처리</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="card card-orange" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-orange" style="flex-shrink:0; margin-top:1px;">1</span>
+            <span style="font-size:12px; color:var(--text-sub);">관리자가 CSV 파일 업로드 (수천~수만건)</span>
+          </div>
+          <div class="card card-orange" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-orange" style="flex-shrink:0; margin-top:1px;">2</span>
+            <span style="font-size:12px; color:var(--text-sub);">AI가 자동으로 부서·유형·카테고리 분류 (동시 8건)</span>
+          </div>
+          <div class="card card-orange" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-orange" style="flex-shrink:0; margin-top:1px;">3</span>
+            <span style="font-size:12px; color:var(--text-sub);">SSE 실시간 진행 상황 모니터링 (페이지 이탈 후 재연결 가능)</span>
+          </div>
+          <div class="card card-orange" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-orange" style="flex-shrink:0; margin-top:1px;">4</span>
+            <span style="font-size:12px; color:var(--text-sub);">분류 결과 검토 및 수정</span>
+          </div>
+          <div class="card card-orange" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-orange" style="flex-shrink:0; margin-top:1px;">5</span>
+            <span style="font-size:12px; color:var(--text-sub);">부서별 자동 배정 완료</span>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; padding:12px 14px; background:#F0FDF4; border-radius:8px; border:1px solid #A7F3D0;">
+          <div style="font-size:12px; font-weight:700; color:#065F46; margin-bottom:4px;">처리 성능</div>
+          <div style="font-size:12px; color:#047857; line-height:1.7;">
+            동시 처리: 8건 · 배치 크기: 100건<br>
+            인코딩 자동 감지: UTF-8 / EUC-KR / CP949
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">시나리오 3</div>
+        <div style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:12px;">AI 모델 학습 및 개선</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="card card-green" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-green" style="flex-shrink:0; margin-top:1px;">1</span>
+            <span style="font-size:12px; color:var(--text-sub);">RAG VOC 데이터 등록 (voc_data_output.csv / 32,366건)</span>
+          </div>
+          <div class="card card-green" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-green" style="flex-shrink:0; margin-top:1px;">2</span>
+            <span style="font-size:12px; color:var(--text-sub);">초기 정확도 측정 → 베이스라인 기록</span>
+          </div>
+          <div class="card card-green" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-green" style="flex-shrink:0; margin-top:1px;">3</span>
+            <span style="font-size:12px; color:var(--text-sub);">GPU 임베딩 모델 재학습</span>
+          </div>
+          <div class="card card-green" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-green" style="flex-shrink:0; margin-top:1px;">4</span>
+            <span style="font-size:12px; color:var(--text-sub);">학습 후 정확도 측정 → 개선폭 확인</span>
+          </div>
+          <div class="card card-green" style="padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-green" style="flex-shrink:0; margin-top:1px;">5</span>
+            <span style="font-size:12px; color:var(--text-sub);">운영 중 피드백 누적 → 주기적 재학습 (반복)</span>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; padding:12px 14px; background:var(--primary-light); border-radius:8px; border:1px solid #BFDBFE;">
+          <div style="font-size:12px; font-weight:700; color:var(--primary); margin-bottom:4px;">장기 목표</div>
+          <div style="font-size:12px; color:#1D4ED8; line-height:1.7;">
+            초기 67% → 운영 6개월 후 80~88%<br>
+            피드백 기반 지속적 자동 개선
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 10 — COVER BACK
+══════════════════════════════════════ -->
+<div class="slide">
+  <div class="footer-slide">
+    <div style="font-size:48px; margin-bottom:20px;">🚄</div>
+    <h2>AI-PMP AI-RAR v2.0</h2>
+    <p>
+      AI 기반 지능형 민원관리 시스템으로<br>
+      AI-PMP의 민원 업무 혁신을 시작하세요.
+    </p>
+    <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin-bottom:40px;">
+      <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; padding:16px 24px; text-align:center; min-width:140px;">
+        <div style="font-size:24px; font-weight:800; color:#60A5FA;">65만+</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.6); margin-top:4px;">VOC 학습 데이터</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; padding:16px 24px; text-align:center; min-width:140px;">
+        <div style="font-size:24px; font-weight:800; color:#60A5FA;">25개</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.6); margin-top:4px;">AI-PMP 부서 자동 분류</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; padding:16px 24px; text-align:center; min-width:140px;">
+        <div style="font-size:24px; font-weight:800; color:#60A5FA;">99%</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.6); margin-top:4px;">분류 시간 단축</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; padding:16px 24px; text-align:center; min-width:140px;">
+        <div style="font-size:24px; font-weight:800; color:#60A5FA;">100%</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.6); margin-top:4px;">폐쇄망 독립 운영</div>
+      </div>
+    </div>
+    <div style="font-size:13px; color:rgba(255,255,255,0.4);">
+      AI-RAR v2.0 &nbsp;·&nbsp; AI-PMP VOC 민원관리 시스템 &nbsp;·&nbsp; 2026
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

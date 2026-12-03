@@ -1,0 +1,319 @@
+.aat-login-page {
+  --login-navy: #142d49;
+  --login-blue: #2563eb;
+  --login-ink: #192b40;
+  --login-muted: #718096;
+  --login-line: #e5ebf1;
+  --login-workspace: #f5f7fa;
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  min-height: 100dvh;
+  width: 100%;
+  background: var(--login-workspace);
+  color: var(--login-ink);
+  font-family: "Pretendard GOV Variable", "Pretendard GOV", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+.aat-login-rail {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 34px 30px;
+  background: var(--login-navy);
+  color: #fff;
+}
+
+.aat-login-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  white-space: nowrap;
+}
+
+.aat-login-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.07em;
+}
+
+.aat-login-wordmark sup {
+  position: relative;
+  top: -0.18em;
+  margin-left: 1px;
+  font-size: 0.53em;
+  letter-spacing: -0.03em;
+}
+
+.aat-login-brand-dot { color: #83aefb; }
+
+.aat-login-product {
+  padding-left: 13px;
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+  color: #d8e3f0;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.045em;
+}
+
+.aat-login-rail-rule {
+  width: 100%;
+  height: 1px;
+  margin-top: 32px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.aat-login-rail-caption {
+  margin: 16px 0 0;
+  color: #bdcbd9;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.aat-login-workspace {
+  display: flex;
+  min-width: 0;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 32px 20px;
+}
+
+.aat-login-mobile-brand { display: none; }
+
+.aat-login-content {
+  display: grid;
+  width: min(100%, 424px);
+  flex: 1;
+  align-content: center;
+  justify-items: stretch;
+}
+
+.aat-login-card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 34px 34px 32px;
+  border: 1px solid var(--login-line);
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(25, 43, 64, 0.035);
+}
+
+.aat-login-card-heading {
+  margin-bottom: 27px;
+}
+
+.aat-login-eyebrow {
+  color: var(--login-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+}
+
+.aat-login-card-heading h1 {
+  margin: 8px 0 6px;
+  color: var(--login-ink);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.35;
+}
+
+.aat-login-card-heading p {
+  margin: 0;
+  color: var(--login-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.aat-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.aat-login-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.aat-login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aat-login-label {
+  color: var(--login-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.aat-login-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid #cbd6e2;
+  border-radius: 5px;
+  outline: none;
+  background: #fff;
+  color: var(--login-ink);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.aat-login-input::placeholder { color: #9aa8b7; }
+
+.aat-login-input:focus {
+  border-color: var(--login-blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.aat-login-input:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.aat-login-submit {
+  display: inline-flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--login-blue);
+  border-radius: 5px;
+  background: var(--login-blue);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+
+.aat-login-submit:hover:not(:disabled) {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+}
+
+.aat-login-submit:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.28);
+  outline-offset: 2px;
+}
+
+.aat-login-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.aat-login-footer {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #8a98a8;
+  font-size: 11px;
+  letter-spacing: 0.015em;
+}
+
+.aat-login-footer-mark {
+  color: #718096;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.aat-login-skip {
+  position: absolute;
+  z-index: 20;
+  top: 10px;
+  left: 10px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.aat-login-skip:focus {
+  width: auto;
+  height: auto;
+  padding: 9px 14px;
+  overflow: visible;
+  clip: auto;
+  border: 1px solid #cbd6e2;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--login-blue);
+  box-shadow: 0 4px 14px rgba(25, 43, 64, 0.12);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .aat-login-page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .aat-login-rail { display: none; }
+
+  .aat-login-workspace {
+    min-height: 100dvh;
+    justify-content: flex-start;
+    padding: 0 20px 15px;
+  }
+
+  .aat-login-mobile-brand {
+    display: flex;
+    width: calc(100% + 40px);
+    min-height: 68px;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 12px;
+    padding: 0 21px;
+    background: var(--login-navy);
+  }
+
+  .aat-login-mobile-brand .aat-login-wordmark { font-size: 21px; }
+  .aat-login-mobile-brand .aat-login-product { font-size: 11px; }
+
+  .aat-login-content {
+    width: min(100%, 424px);
+    flex: 1;
+    align-content: center;
+    padding: 36px 0;
+  }
+
+  .aat-login-card {
+    padding: 29px 24px 26px;
+    border-radius: 9px;
+  }
+
+  .aat-login-footer { min-height: 28px; }
+}
+
+@media (max-width: 380px) {
+  .aat-login-workspace { padding-right: 15px; padding-left: 15px; }
+  .aat-login-mobile-brand { width: calc(100% + 30px); padding-right: 16px; padding-left: 16px; }
+  .aat-login-card { padding-right: 19px; padding-left: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aat-login-page *,
+  .aat-login-page *::before,
+  .aat-login-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

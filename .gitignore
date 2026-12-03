@@ -1,0 +1,191 @@
+# Dependencies
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build outputs
+dist
+build
+.vite
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.backup*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE files
+.vscode
+.idea
+*.swp
+*.swo
+
+# Logs
+*.log
+logs
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage
+*.lcov
+
+# Server files
+server/public
+vite.config.ts.*
+
+# Docker
+*.tar.gz
+docker-compose.override.yml
+
+# Database
+*.db
+*.sqlite
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env
+pip-log.txt
+pip-delete-this-directory.txt
+.tox
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git
+.mypy_cache
+.pytest_cache
+.hypothesis
+
+# Machine learning models (keep only essential ones)
+models/*.bin
+models/*.onnx
+models/cache/
+*.model
+
+# ML training artifacts
+ml/models/*.h5
+ml/models/*.pt
+ml/models/*.onnx
+ml/models/cache/
+ml/data/processed_*
+ml/data/embedding_*
+
+# Development files
+data/processed_*
+data/embedding_*
+scripts/__pycache__/
+ml/scripts/__pycache__/
+
+# Temporary files and caches
+/tmp/logs/
+.cache/
+.pythonlibs/
+uv.lock
+
+# Docker development files
+docker-compose.override.yml
+
+# Development scripts (excluded from production)
+scripts/
+!scripts/
+scripts/*
+!scripts/migrations/
+scripts/migrations/*
+!scripts/migrations/remote-language-models.sql
+!scripts/audit-unlinked-petitions.mjs
+!scripts/verify-font-assets.mjs
+!scripts/test-rocky-font-image.mjs
+!scripts/fonts.playwright.config.mjs
+!scripts/lib/
+scripts/lib/*
+!scripts/lib/font-hangul-samples.mjs
+!scripts/lib/rocky-font-image-contract.mjs
+!scripts/lib/secure-env.sh
+!scripts/lib/playwright-chromium.mjs
+!scripts/lib/font-glyph-fixtures.mjs
+!scripts/lib/aicc-audit-safety.mjs
+!scripts/tests/
+scripts/tests/*
+!scripts/tests/audit-unlinked-petitions.test.mjs
+!scripts/tests/aicc-audit-safety.test.mjs
+!scripts/tests/fixtures/
+scripts/tests/fixtures/*
+!scripts/tests/fixtures/aicc-audit-safety-runner.mjs
+!scripts/tests/secure-env.test.sh
+!scripts/tests/verify-font-assets.test.mjs
+!scripts/tests/post-merge.test.mjs
+!scripts/tests/mobile-port.test.mjs
+!scripts/tests/build-command.test.mjs
+!scripts/tests/rocky-offline-build.test.mjs
+!scripts/tests/rocky-offline-dependencies.test.mjs
+!scripts/tests/rocky-font-image.test.mjs
+!scripts/tests/font-command.test.mjs
+!scripts/tests/font-browser.spec.mjs
+!scripts/tests/font-layout.spec.mjs
+!scripts/fonts.playwright.config.mjs
+!scripts/prepare-font-browser.mjs
+!scripts/lib/playwright-chromium.mjs
+!scripts/lib/font-glyph-fixtures.mjs
+!scripts/lib/font-browser-contract.mjs
+!scripts/tests/font-browser-config.test.mjs
+!scripts/post-merge.sh
+
+# Production deployment documentation
+docs/guides/deployment/docker-deployment.md
+
+# PII and sensitive data
+data/mem_storage.json
+data/*.json
+!data/mem_storage.initial.json
+data/*.legacy-backup*
+
+# Training and accuracy logs
+accuracy-*.log
+accuracy-*.json
+training-*.log
+training-*.json
+ml/data/*.json
+
+# ML model files (large binaries)
+ml/models/*.pkl
+ml/models/*.joblib
+
+# Replit specific
+.replit
+replit.nix
+
+# Attached assets (Replit 대화 첨부 파일 전체 제외 - 배포에 불필요)
+attached_assets/
+
+# Temporary files
+cookies.txt
+*.bak
+*.backup
+/generated-artifacts/
+
+.env
+.env.*
+data/
+*.pem
+*.p8
+*.p12

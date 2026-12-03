@@ -1,0 +1,8 @@
+{
+  "extends": "../../../tsconfig.json",
+  "include": ["./*.ts", "../../../playwright.aicc.config.ts", "../../../playwright.aicc-recovery.config.ts"],
+  "exclude": [],
+  "compilerOptions": {
+    "incremental": false
+  }
+}
