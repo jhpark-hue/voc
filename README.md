@@ -24,9 +24,9 @@ A request starts in the web UI, passes through Express, and reaches the relevant
 
 ## Local development
 
-Use Git, Node.js with npm, and the [local development guide](DEVELOPMENT.md). It covers initial setup, local settings, VS Code debugging, and verification commands.
+Use Git, Node.js with npm, and the [local development guide](DEVELOPMENT.md). It covers Linux and WSL setup, workspace-specific secrets, VS Code breakpoints, a first-petition smoke check, and build and test commands.
 
-For basic web and API development with small datasets, a practical starting point is 4 logical CPU threads, 8 GB RAM, and 15 GB of free SSD space. This is a sizing estimate, not a measured minimum.
+For basic web and API development with small datasets, start with 4 logical CPU threads, 8 GB RAM, and 15 GB of free SSD space. These are planning estimates. See the [hardware table](DEVELOPMENT.md#development-machine) for browser testing and local inference.
 
 ## Contributing
 
