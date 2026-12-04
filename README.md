@@ -1,4 +1,19 @@
-# VOC
+# VOC · AI 기반 민원처리 시스템
+
+VOC는 주식회사 에이아이아테나(AI ATENA)의 민원·고객 의견 처리 프로젝트입니다. 민원 접수부터 검토·분류, 담당 부서 배정과 답변 작성·검토까지의 업무를 연결합니다.
+
+- 민원과 고객 의견의 접수·상태·처리 이력 관리
+- 민원 분류, 담당 부서 배정과 답변 초안 검토
+- 구성된 검색·모델 서비스를 활용한 RAG 및 AI 답변 작성 지원
+- AI 컨택센터(AICC) 상담과 관리자 업무 화면
+
+공개 저장소에는 애플리케이션 소스와 일부 테스트가 포함돼 있습니다. AI 기능은 연계 서비스와 모델 설정에 따라 활용할 수 있습니다.
+
+[AI ATENA 회사 홈페이지](https://www.aiatena.com/) · [공개 프로젝트 소개](https://www.aiatena.com/research/projects/) · [개발 환경 안내](DEVELOPMENT.md)
+
+이용 조건과 상업적 사용 범위는 [LICENSE](LICENSE)를 확인해 주세요.
+
+## English overview
 
 VOC is a web application for managing petitions and customer feedback. It includes staff workflows for review, routing, and preparing responses, along with AI contact center (AICC) chat features. The public repository contains application source and selected tests. Use synthetic cases when evaluating it locally.
 
