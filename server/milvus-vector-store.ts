@@ -483,6 +483,7 @@ export class MilvusVectorStore {
       return embedding;
     } catch (error) {
       console.error('[milvus-vector-store] Failed to generate embedding:', error);
+      if (process.env.MINON_MODEL) throw error;
       // Return zero vector with correct dimensions
       return new Array(this.embeddingDimension).fill(0);
     }

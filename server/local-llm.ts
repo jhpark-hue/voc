@@ -5,6 +5,7 @@ import { vllmClient, isVLLMAvailable } from "./vllm-client";
 import { generateWithRegisteredLLM } from "./remote-llm";
 import * as fs from "fs";
 import * as path from "path";
+import { MinonEmbedding } from "./minon-embedding";
 
 export class LocalLLM {
   private textGenerator: any = null;
@@ -14,6 +15,7 @@ export class LocalLLM {
   private useFallback = false;
   private useOllama = false;
   private ollamaAvailable = false;
+  private minon: MinonEmbedding | null = null;
   
   // 임베딩 모델 정보 (동적 감지)
   private embeddingDimension: number = 384; // 기본값, 모델 로딩 후 업데이트
@@ -86,7 +88,7 @@ export class LocalLLM {
       
       // 고성능 임베딩 모델 우선순위 (1024차원 → 768차원 → 384차원 폴백)
       // multilingual-e5-large: 한국어 성능 최상, 1024차원, ~2GB 메모리
-      const koreanModels = [
+      const koreanModels = process.env.MINON_MODEL ? [] : [
         "intfloat/multilingual-e5-large",           // 최고 성능 (1024차원, ~2GB)
         "intfloat/multilingual-e5-base",            // 중간 성능 (768차원, ~1GB)
         "Xenova/paraphrase-multilingual-MiniLM-L12-v2", // 경량 폴백 (384차원)
@@ -94,6 +96,14 @@ export class LocalLLM {
       ];
       
       let modelLoaded = false;
+      if (process.env.MINON_MODEL) {
+        this.minon = new MinonEmbedding();
+        await this.minon.embed(["민원 분류 연결 확인"]);
+        this.embeddingDimension = 1024;
+        this.loadedModelName = this.minon.model;
+        fallbackLLM.setEmbeddingDimension(1024);
+        modelLoaded = true;
+      }
       for (const modelName of koreanModels) {
         try {
           console.log(`[local-llm] Trying embedder model: ${modelName}`);
@@ -438,6 +448,11 @@ export class LocalLLM {
       await this.initialize();
     }
 
+    if (process.env.MINON_MODEL) {
+      // A configured model failure must not silently produce unrelated fallback vectors.
+      if (!this.minon) throw new Error("Configured MINON backend is unavailable");
+      return (await this.minon.embed([text]))[0];
+    }
     if (this.useFallback || !this.embedder) {
       return await fallbackLLM.generateEmbedding(text);
     }
@@ -468,6 +483,13 @@ export class LocalLLM {
       await this.initialize();
     }
 
+    if (process.env.MINON_MODEL) {
+      if (!this.minon) throw new Error("Configured MINON backend is unavailable");
+      const result: number[][] = [];
+      for (let i = 0; i < texts.length; i += 8)
+        result.push(...await this.minon.embed(texts.slice(i, i + 8)));
+      return result;
+    }
     if (this.useFallback || !this.embedder) {
       return Promise.all(texts.map(t => fallbackLLM.generateEmbedding(t)));
     }
