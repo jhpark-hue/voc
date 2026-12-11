@@ -1,3 +1,12 @@
+export function missingVocEvidenceReply(input: {
+  cases: Array<{ response?: string }>;
+  documents: Array<{ text: string }>;
+  templateText: string;
+}): string | null {
+  if (input.cases.some(c => c.response?.trim()) || input.documents.some(d => d.text.trim()) || input.templateText.trim()) return null;
+  return '안녕하십니까, 고객님. 문의하신 내용에 답변할 수 있는 등록 자료가 확인되지 않아 담당 부서의 추가 확인이 필요합니다. 정확한 절차, 연락처 및 처리 일정은 관련 자료와 실제 처리 상황을 확인한 후 안내드릴 수 있습니다. 감사합니다.';
+}
+
 export function buildVocGroundedPrompt(input: {
   question: string; department: string; tone: string; length: string;
   cases: Array<{ title: string; content: string; department: string; response?: string }>;

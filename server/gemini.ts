@@ -1,5 +1,5 @@
 import { localLLM } from "./local-llm";
-import { buildVocGroundedPrompt } from './voc-grounded-prompt';
+import { buildVocGroundedPrompt, missingVocEvidenceReply } from './voc-grounded-prompt';
 import { fallbackLLM } from "./local-llm-fallback";
 import { retrievePetitionGrounding, getDepartmentRecommendation } from './milvus-vector-store';
 import { storage } from "./storage";
@@ -173,7 +173,7 @@ export async function generatePetitionResponse(
       const departmentTemplates = allTemplates.filter(t => t.department === department);
       if (departmentTemplates && departmentTemplates.length > 0) {
         const relevantTemplates = departmentTemplates
-          .filter(t => t.category === category || !category)
+          .filter(t => (t.category === category || !category) && t.responseContent?.trim())
           .slice(0, 3);
         
         if (relevantTemplates.length > 0) {
@@ -188,6 +188,17 @@ export async function generatePetitionResponse(
       console.log("[gemini] 템플릿 조회 생략:", e);
     }
     
+    // No evidence must never reach a generative model or an older answer cache.
+    const missingEvidence = missingVocEvidenceReply({ ...grounding, templateText: templateContext });
+    if (missingEvidence) {
+      return { response: missingEvidence,
+        analysis: { sentiment: '중립', urgency: '보통', processingTime: '담당 부서 확인 필요', confidence: 0 },
+        explanationData: { similarCases: [],
+          departmentReasoning: { primary: department, reasons: ['등록된 답변 근거가 없어 담당 부서의 추가 확인이 필요합니다.'], confidence: 0 },
+          confidenceFactors: { vectorSimilarity: 0, patternMatch: 0, historicalAccuracy: 0, keywordRelevance: 0 },
+          keywords: extractKeywords(petitionContent), referencedRegulations: [], referencedDocuments: [] } };
+    }
+
     // Retrieval and template content participate in the key so source changes
     // cannot reuse an answer grounded in an older knowledge base.
     const cacheScope = JSON.stringify({ category, categoryHierarchy, similarContext, templateContext, models: modelsForCache });

@@ -117,8 +117,16 @@ test("empty retrieval returns no fake evidence text", async t => {
   t.mock.method(api.milvusVectorStore, "searchSimilarByDepartment", async () => []);
   t.mock.method(api.milvusVectorStore, "searchRagChunks", async () => []);
   assert.equal(await api.getSimilarPetitionContext("합성 검색어", "영업기획처"), "");
-  await api.generatePetitionResponse("합성 검색어", "영업기획처", "일반");
-  assert.match(state.prompts[0].prompt, /데이터가 없습니다/);
+  state.answer = '근거 없이 만든 1주일 처리 기한과 전화번호 010-1234-5678';
+  const result = await api.generatePetitionResponse("합성 검색어", "영업기획처", "일반");
+  assert.equal(state.prompts.length, 0);
+  assert.equal(state.fallbackCalls, 0);
+  assert.match(result.response, /추가 확인/);
+  assert.doesNotMatch(result.response, /1주일|010-1234|\[/);
+  assert.equal(result.analysis.confidence, 0);
+  assert.equal(result.analysis.processingTime, '담당 부서 확인 필요');
+  assert.deepEqual(result.explanationData.similarCases, []);
+  assert.equal(result.explanationData.departmentReasoning.confidence, 0);
 });
 
 test("RAG document filtering does not substitute unrelated department or category", async () => {
