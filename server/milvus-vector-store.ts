@@ -5,6 +5,8 @@ import { Worker } from 'worker_threads';
 import * as iconv from 'iconv-lite';
 import { parse as csvParse } from 'csv-parse/sync';
 import { splitRagChunks } from './rag-chunks';
+import { createHash } from 'node:crypto';
+import { readVocVectorSnapshot, writeVocVectorSnapshot } from './voc-vector-snapshot';
 
 export interface PetitionVector {
   id: string;
@@ -121,6 +123,7 @@ function normalizeToCanonicalDepartment(department: string): string {
 
 const FALLBACK_VECTORS_PATH = './data/korean_petition_embedding_v2.json';
 const FALLBACK_VECTORS_BINARY_PATH = './data/fallback_vectors.bin';
+const VOC_CASE_SNAPSHOT_PATH = './data/voc_case_vectors.jsonl';
 
 export class MilvusVectorStore {
   private client: MilvusClient | null = null;
@@ -136,6 +139,7 @@ export class MilvusVectorStore {
   private fallbackSaveTimeout: NodeJS.Timeout | null = null;
   private preNormedEmbeddings: Float64Array | null = null;
   private preNormedDim: number = 0;
+  private snapshotWrite: Promise<void> = Promise.resolve();
 
   constructor() {
     // Use environment variables for Milvus connection (local only)
@@ -219,7 +223,7 @@ export class MilvusVectorStore {
       // Load persisted fallback data, VOC CSV data, or sample data
       try {
         const loaded = await this.loadFallbackVectorsFromDisk();
-        if (loaded && this.vectorCount > 100) {
+        if (loaded) {
           console.log(`[milvus-vector-store] Loaded ${this.vectorCount} vectors from disk`);
         } else {
           const vocLoaded = await this.loadVocDataForFallback();
@@ -278,6 +282,14 @@ export class MilvusVectorStore {
 
   private async loadFallbackVectorsFromDisk(): Promise<boolean> {
     try {
+      if (fs.existsSync(VOC_CASE_SNAPSHOT_PATH)) {
+        this.fallbackVectors = await readVocVectorSnapshot<PetitionVector>(VOC_CASE_SNAPSHOT_PATH,
+          localLLM.getLoadedModelName(), this.embeddingDimension);
+        this.vectorCount = this.fallbackVectors.length;
+        this.buildPreNormedIndex();
+        console.log(`[milvus-vector-store] VOC snapshot restored: ${this.vectorCount} records`);
+        return true;
+      }
       if (!fs.existsSync(FALLBACK_VECTORS_PATH)) {
         return false;
       }
@@ -334,19 +346,15 @@ export class MilvusVectorStore {
         fs.mkdirSync(dataDir, { recursive: true });
       }
       
-      const data = {
-        version: 1,
-        embeddingDimension: this.embeddingDimension,
-        vectorCount: this.fallbackVectors.length,
-        savedAt: new Date().toISOString(),
-        vectors: this.fallbackVectors
-      };
-      
-      fs.writeFileSync(FALLBACK_VECTORS_PATH, JSON.stringify(data), 'utf-8');
+      const vectors = this.fallbackVectors.slice();
+      this.snapshotWrite = this.snapshotWrite.catch(() => {}).then(() =>
+        writeVocVectorSnapshot(VOC_CASE_SNAPSHOT_PATH, localLLM.getLoadedModelName(), this.embeddingDimension, vectors));
+      await this.snapshotWrite;
       this.fallbackVectorsDirty = false;
       console.log(`[milvus-vector-store] Saved ${this.fallbackVectors.length} vectors to disk`);
     } catch (error) {
       console.error('[milvus-vector-store] Failed to save fallback vectors to disk:', error);
+      throw error;
     }
   }
 
@@ -358,7 +366,7 @@ export class MilvusVectorStore {
     }
     
     this.fallbackSaveTimeout = setTimeout(() => {
-      this.saveFallbackVectorsToDisk();
+      this.saveFallbackVectorsToDisk().catch(error => console.error('[VOC snapshot]', error));
     }, 5000);
   }
 
@@ -811,7 +819,7 @@ export class MilvusVectorStore {
       response: string;
     }>,
     onProgress?: (processed: number, total: number) => void
-  ): Promise<{ success: boolean; imported: number; failed: number; error?: string }> {
+  ): Promise<{ success: boolean; imported: number; failed: number; skipped: number; error?: string }> {
     if (!this.isInitialized) {
       await this.initialize();
     }
@@ -821,6 +829,10 @@ export class MilvusVectorStore {
     const INSERT_RETRY = 2;
     let imported = 0;
     let failed = 0;
+    let skipped = 0;
+    const existingIds = new Set(this.fallbackVectors.map(v => v.id));
+    const identity = (r: typeof records[number]) => 'voc_csv_' + createHash('sha256')
+      .update(JSON.stringify([r.title,r.content,normalizeToCanonicalDepartment(r.department),r.response])).digest('hex');
     let processed = 0;
     let pendingVectors: any[] = [];
 
@@ -855,8 +867,13 @@ export class MilvusVectorStore {
     };
 
     for (let i = 0; i < records.length; i += EMBED_BATCH) {
-      const chunk = records.slice(i, i + EMBED_BATCH);
-      const texts = chunk.map(r => `제목: ${r.title}\n내용: ${r.content}`);
+      const sourceChunk = records.slice(i, i + EMBED_BATCH);
+      const chunk = sourceChunk.filter(r => {
+        const id = identity(r);
+        if (this.isFallbackMode && existingIds.has(id)) { skipped++; return false; }
+        existingIds.add(id); return true;
+      });
+      const texts = chunk.map(r => `제목: ${r.title}\n내용: ${r.content.substring(0,1000)}`);
 
       let embeddings: number[][];
       try {
@@ -864,7 +881,7 @@ export class MilvusVectorStore {
       } catch (err) {
         console.error(`[bulkImportVocData] 배치 임베딩 실패 (청크 ${i}):`, err);
         failed += chunk.length;
-        processed += chunk.length;
+        processed += sourceChunk.length;
         if (onProgress) onProgress(Math.min(processed, records.length), records.length);
         continue;
       }
@@ -879,17 +896,17 @@ export class MilvusVectorStore {
 
         const category = [rec.category_main, rec.category_sub].filter(Boolean).join(' > ') || '일반';
         const normalizedDept = normalizeToCanonicalDepartment(rec.department);
-        const id = `voc_${rec.petition_number || Date.now()}_${Math.random().toString(36).substr(2, 6)}`;
+        const id = identity(rec);
 
         if (this.isFallbackMode) {
           const vector: PetitionVector = {
             id,
             petitionNumber: rec.petition_number || `VOC-${Date.now()}`,
             title: rec.title.substring(0, 500),
-            content: rec.content.substring(0, 1000),
+            content: rec.content,
             department: normalizedDept,
             category,
-            response: rec.response.substring(0, 1000),
+            response: rec.response,
             embedding,
           };
           this.fallbackVectors.push(vector);
@@ -909,13 +926,14 @@ export class MilvusVectorStore {
         imported++;
       }
 
-      processed += chunk.length;
+      processed += sourceChunk.length;
+      this.preNormedEmbeddings = null;
 
       if (!this.isFallbackMode && pendingVectors.length >= INSERT_BATCH) {
         await flushInsert();
       }
 
-      if (this.isFallbackMode && i % (EMBED_BATCH * 10) === 0) {
+      if (this.isFallbackMode && i > 0 && i % (EMBED_BATCH * 64) === 0) {
         this.scheduleFallbackSave();
       }
 
@@ -934,11 +952,13 @@ export class MilvusVectorStore {
     }
 
     if (this.isFallbackMode) {
+      if (imported > 0) this.fallbackVectors = this.fallbackVectors.filter(v => !/^fallback_sample_[0-2]$/.test(v.id));
+      this.vectorCount = this.fallbackVectors.length;
       await this.saveFallbackVectorsToDisk();
       this.buildPreNormedIndex();
     }
 
-    return { success: true, imported, failed };
+    return { success: failed === 0, imported, failed, skipped };
   }
 
   async forceSaveFallbackVectors(): Promise<void> {
@@ -1080,13 +1100,7 @@ export class MilvusVectorStore {
       let finalResults: PetitionVector[];
       if (normalizedDept) {
         const deptMatched = allResults.filter(r => r.department === normalizedDept);
-        if (deptMatched.length >= limit) {
-          finalResults = deptMatched.slice(0, limit);
-        } else {
-          // 부서 일치 결과가 부족하면 나머지 결과로 보충
-          const others = allResults.filter(r => r.department !== normalizedDept);
-          finalResults = [...deptMatched, ...others].slice(0, limit);
-        }
+        finalResults = deptMatched.slice(0, limit);
       } else {
         finalResults = allResults.slice(0, limit);
       }
@@ -1458,6 +1472,10 @@ export class MilvusVectorStore {
 
     const scores = new Float32Array(N);
     for (let i = 0; i < N; i++) {
+      if (normalizedFilterDept && normalizeToCanonicalDepartment(this.fallbackVectors[i].department)!==normalizedFilterDept) {
+        scores[i] = -Infinity;
+        continue;
+      }
       const base = i * D;
       let dot = 0;
       for (let d = 0; d < D; d++) dot += qNormed[d] * flat[base + d];
@@ -1468,7 +1486,7 @@ export class MilvusVectorStore {
       scores[i] = dot;
     }
 
-    const indices = Array.from({ length: N }, (_, i) => i);
+    const indices = Array.from({ length: N }, (_, i) => i).filter(i=>Number.isFinite(scores[i]));
     indices.sort((a, b) => scores[b] - scores[a]);
     const topK = indices.slice(0, limit);
     return topK.map(idx => ({ idx, score: scores[idx] }));
@@ -1784,8 +1802,8 @@ export async function retrievePetitionGrounding(query: string, preferredDepartme
       context += `▪ 민원제목: ${petition.title}\n`;
       context += `▪ 민원내용: ${petition.content.substring(0, 250)}${petition.content.length > 250 ? '...' : ''}\n`;
       if (hasAnswer) {
-        const answer = petition.response.substring(0, 700);
-        context += `▪ 실제회신 (이 문장을 참고하여 답변 작성):\n${answer}${petition.response.length > 700 ? '...' : ''}\n`;
+        const answer = petition.response.substring(0, 2400);
+        context += `▪ 실제회신 (이 문장을 참고하여 답변 작성):\n${answer}${petition.response.length > 2400 ? '...' : ''}\n`;
       } else {
         context += `▪ 실제회신: (데이터 없음)\n`;
       }

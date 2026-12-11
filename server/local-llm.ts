@@ -313,7 +313,7 @@ export class LocalLLM {
       try {
         console.log('[local-llm] vLLM으로 텍스트 생성 시도...');
         const response = await vllmClient.generateText(prompt, {
-          temperature: 0.7,
+          temperature: 0.2,
           maxTokens: Math.min(maxLength, 2048)
         });
         if (response && response.length > 0) {
@@ -333,7 +333,7 @@ export class LocalLLM {
         const response = await ollamaClient.generateText(prompt, {
           temperature: 0.7,
           top_p: 0.9,
-          num_predict: Math.min(maxLength, 512)
+          num_predict: Math.min(maxLength, 2048)
         });
         
         if (response && response.length > 0) {

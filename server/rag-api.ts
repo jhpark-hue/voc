@@ -11,6 +11,7 @@ import * as path from "path";
 import * as os from "os";
 import { parse as csvParse } from "csv-parse/sync";
 import { splitRagChunks } from "./rag-chunks";
+import { parseVocReplyCsv } from './voc-csv';
 
 async function embedTexts(texts: string[]): Promise<number[][]> {
   const embeddings: number[][] = [];
@@ -509,19 +510,23 @@ export async function handleVocCsvImport(req: Request, res: Response) {
     return res.status(400).json({ success: false, message: 'CSV 파일만 업로드 가능합니다.' });
   }
 
+  let parsed: ReturnType<typeof parseVocReplyCsv>;
+  try { parsed = parseVocReplyCsv(req.file.buffer, AI_PMP_DEPTS); }
+  catch(error) { return res.status(400).json({ success: false, message: error instanceof Error ? error.message : 'CSV 파싱 실패' }); }
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache');
   res.setHeader('Connection', 'keep-alive');
   res.flushHeaders();
 
-  const ts = Date.now();
-  const tmpInput = path.join(os.tmpdir(), `voc_csv_import_${ts}.csv`);
-  const tmpOutput = path.join(os.tmpdir(), `voc_csv_import_${ts}.json`);
-  fs.writeFileSync(tmpInput, req.file.buffer);
-
-  await runVocImportFromJson(
-    req, res, tmpInput, tmpOutput,
-    path.resolve('./scripts/convert-csv.py'), [],
-    [tmpInput, tmpOutput]
-  );
+  let connected = true;
+  res.on('close', () => { connected = false; });
+  const send = (event: object) => { if (connected) res.write(`data: ${JSON.stringify(event)}\n\n`); };
+  try {
+    send({ type: 'status', total: parsed.records.length, message: `유효 ${parsed.records.length}건, 제외 ${parsed.rejected}건. MINON 임베딩 생성 중...` });
+    const result = await milvusVectorStore.bulkImportVocData(parsed.records, (processed,total) =>
+      send({ type:'progress',processed,total,percent:Math.floor(100*processed/Math.max(1,total)) }));
+    send({ type:'complete', total:parsed.total, imported:result.imported, failed:result.failed,
+      skipped:parsed.rejected+(result.skipped||0), message:`VOC 답변 임포트: ${result.imported}건 등록, ${result.failed}건 실패, ${parsed.rejected+(result.skipped||0)}건 제외/기등록` });
+  } catch(error) { send({type:'error',message:error instanceof Error?error.message:'VOC 임포트 실패'}); }
+  finally { if (connected) res.end(); }
 }
