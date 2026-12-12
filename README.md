@@ -54,3 +54,14 @@ Useful starting points include local startup documentation, synthetic petition f
 ## License
 
 Noncommercial research, education, evaluation, and personal study are permitted. Commercial use requires prior written permission from the copyright holder. See [LICENSE](LICENSE) for terms. Separately licensed third-party assets retain their own terms.
+
+
+## 관리자 AI/ML 및 문서 RAG
+
+- 임베딩 가중치 재학습 API는 미구현 상태를 HTTP 501로 반환합니다. 검색 벡터 등록은 기존 모델로 임베딩을 계산하는 작업이며 가중치 학습이 아닙니다. 모델 학습 메뉴의 가상 Epoch·진행률·등록 건수 표시는 제거했습니다.
+- LSTM 서버 학습은 Python의 TensorFlow·NumPy·scikit-learn과 학습 스크립트 준비 여부를 검사합니다. 준비되지 않으면 시작 성공을 응답하지 않습니다. 서버 실행은 CPU로 제한하고 실제 프로세스 종료를 이력에 반영합니다. 학습 결과 모델의 검증·등록은 별도 절차입니다.
+- 정확도 측정은 등록된 최신 정답지를 사용합니다. **현재 모델 재분류**는 정답 부서를 입력에 넣지 않고 고정 표본 100건을 운영 분류 파이프라인에 전달합니다(API 최대 500건). 중복 질문과 서로 충돌하는 정답은 제외합니다. 검색·학습 데이터와 중복될 수 있어 일반화 정확도나 외부 전수 비교와 구분해야 합니다.
+- **저장된 배정 평가**는 민원번호 또는 고유한 제목·내용으로 정답지를 연결합니다. 미일치·중복 후보·형식 오류 행은 분모에서 제외하고 기록합니다. 모델명, 평가 방법, 정답지 식별값과 부서별 결과를 이력에 보존하며 반복 실행을 학습 전후 비교로 표시하지 않습니다.
+- 환경설정 RAG 등록은 PDF(50MB), CSV·XLSX(20MB)를 지원합니다. 표의 첫 데이터 행은 중복·빈 값 없는 열 이름이어야 합니다. 최대 데이터 10,000행, 추출 본문 10MB를 지원하고 XLSX는 최대 200열, 표시된 모든 시트를 처리합니다. 숨김 시트는 제외하고 수식은 저장된 계산값만 읽습니다. 구형 XLS는 XLSX로 변환해야 하며 이미지 PDF에는 별도 OCR이 필요합니다.
+- CSV의 UTF-8·CP949, XLSX의 시트명·행 번호를 보존합니다. Milvus가 없는 배포에서는 문서 벡터를 `data/rag_document_vectors.jsonl`에 원자적으로 저장하고 동일한 모델·차원으로 복원하여 검색합니다. 모델을 변경하거나 Milvus 저장소로 전환할 때에는 문서를 새 구성에 재등록해야 합니다.
+- 검증: `npm run check`, `npm run test:aiml-rag`, `npm test`, `npm run build`. 표 파서, 로컬 문서 저장·필터·재시작, 정답지 채점과 정답 유출 방지 회귀 테스트를 포함합니다.

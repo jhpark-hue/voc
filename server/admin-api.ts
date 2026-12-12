@@ -1,10 +1,13 @@
+import { createHash } from "node:crypto";
 import type { Request, Response } from "express";
 import { storage } from "./storage";
+import { evaluateAssignments } from "./assignment-evaluation";
+import { evaluateCurrentClassifier } from "./current-model-evaluation";
 import { z } from "zod";
 import * as fs from "fs";
 import * as path from "path";
 import { parse } from "csv-parse/sync";
-import * as iconv from "iconv-lite";
+import iconv from "iconv-lite";
 import multer from "multer";
 import * as bcrypt from "bcrypt";
 import { trainingProgressBroadcaster } from "./training-progress";
@@ -57,94 +60,8 @@ export async function handleAdminLogin(req: Request, res: Response) {
   }
 }
 
-export async function handleEmbeddingModelTraining(req: Request, res: Response) {
-  try {
-    const petitions = await storage.getAllPetitions();
-    const responses = await storage.getAllResponses();
-    const feedbacks = await storage.getApprovedFeedbacks();
-    
-    trainingProgressBroadcaster.sendProgress('cpu', 'started', {
-      modelType: 'embedding',
-      message: 'CPU 임베딩 모델 학습을 시작합니다...',
-      progress: 0
-    });
-    
-    const trainingStart = performance.now();
-    
-    const trainingData = {
-      totalPetitions: petitions.length,
-      totalResponses: responses.length,
-      approvedFeedbacks: feedbacks.length,
-      trainingDataSamples: feedbacks.length > 0 
-        ? feedbacks.map(fb => ({
-            petitionContent: fb.petitionContent.substring(0, 100),
-            department: fb.department,
-            category: fb.category,
-            hasHumanEdit: !!fb.humanEditedResponse
-          }))
-        : []
-    };
-    
-    trainingProgressBroadcaster.sendProgress('cpu', 'progress', {
-      modelType: 'embedding',
-      message: '데이터 준비 중...',
-      progress: 20
-    });
-    
-    await new Promise(resolve => setTimeout(resolve, 500));
-    
-    trainingProgressBroadcaster.sendProgress('cpu', 'progress', {
-      modelType: 'embedding',
-      message: '임베딩 벡터 생성 중...',
-      progress: 40
-    });
-    
-    await new Promise(resolve => setTimeout(resolve, 500));
-    
-    trainingProgressBroadcaster.sendProgress('cpu', 'progress', {
-      modelType: 'embedding',
-      message: '모델 최적화 중...',
-      progress: 60
-    });
-    
-    await new Promise(resolve => setTimeout(resolve, 500));
-    
-    trainingProgressBroadcaster.sendProgress('cpu', 'progress', {
-      modelType: 'embedding',
-      message: '학습 완료 처리 중...',
-      progress: 80
-    });
-    
-    await new Promise(resolve => setTimeout(resolve, 500));
-    
-    const trainingEnd = performance.now();
-    const trainingTime = trainingEnd - trainingStart;
-    
-    trainingProgressBroadcaster.sendProgress('cpu', 'completed', {
-      modelType: 'embedding',
-      message: '임베딩 모델 학습이 완료되었습니다.',
-      progress: 100
-    });
-    
-    return res.json({
-      success: true,
-      message: "임베딩 모델 학습이 완료되었습니다.",
-      trainingData,
-      trainingTimeMs: Math.round(trainingTime),
-      timestamp: new Date().toISOString()
-    });
-  } catch (error) {
-    trainingProgressBroadcaster.sendProgress('cpu', 'failed', {
-      modelType: 'embedding',
-      message: '모델 학습 중 오류가 발생했습니다.',
-      progress: 0
-    });
-    
-    return res.status(500).json({
-      success: false,
-      message: "모델 학습 중 오류가 발생했습니다."
-    });
-  }
+export async function handleEmbeddingModelTraining(_req: Request, res: Response) {
+  return res.status(501).json({ success: false, code: 'WEIGHT_TRAINING_NOT_IMPLEMENTED', message: '웹 서버의 임베딩 가중치 재학습은 구현되어 있지 않습니다. 데이터 관리의 VOC 답변 임포트는 검색 벡터를 생성하며 모델 가중치를 변경하지 않습니다.' });
 }
 
 export async function handleDepartmentClassificationAccuracy(req: Request, res: Response) {
@@ -244,7 +161,8 @@ export async function handleTrainingDataUpload(req: Request, res: Response) {
     
     const { name, description } = req.body;
     const originalName = req.file.originalname;
-    const fileType = originalName.endsWith('.csv') ? 'csv' : 'json';
+    if (!/\.(csv|json)$/i.test(originalName)) return res.status(400).json({ success: false, message: 'CSV 또는 JSON 파일을 등록하세요.' });
+    const fileType = /\.csv$/i.test(originalName) ? 'csv' : 'json';
     
     const uploadDir = path.join(process.cwd(), "data", "uploads");
     if (!fs.existsSync(uploadDir)) {
@@ -318,22 +236,8 @@ export async function handleTrainingDataUpload(req: Request, res: Response) {
 }
 
 function detectEncoding(buffer: Buffer): string {
-  if (buffer[0] === 0xEF && buffer[1] === 0xBB && buffer[2] === 0xBF) {
-    return 'utf-8';
-  }
-  
-  const firstBytes = buffer.slice(0, Math.min(1000, buffer.length));
-  const utf8Test = iconv.decode(firstBytes, 'utf-8');
-  if (!/�/.test(utf8Test)) {
-    return 'utf-8';
-  }
-  
-  const euckrTest = iconv.decode(firstBytes, 'euc-kr');
-  if (!/�/.test(euckrTest)) {
-    return 'euc-kr';
-  }
-  
-  return 'utf-8';
+  try { new TextDecoder('utf-8', { fatal: true }).decode(buffer); return 'utf-8'; }
+  catch { return 'cp949'; }
 }
 
 export async function handleAnswerKeyUpload(req: Request, res: Response) {
@@ -349,7 +253,8 @@ export async function handleAnswerKeyUpload(req: Request, res: Response) {
     
     const { name, description } = req.body;
     const originalName = req.file.originalname;
-    const fileType = originalName.endsWith('.csv') ? 'csv' : 'json';
+    if (!/\.(csv|json)$/i.test(originalName)) return res.status(400).json({ success: false, message: 'CSV 또는 JSON 파일을 등록하세요.' });
+    const fileType = /\.csv$/i.test(originalName) ? 'csv' : 'json';
     
     const uploadDir = path.join(process.cwd(), "data", "uploads");
     if (!fs.existsSync(uploadDir)) {
@@ -423,220 +328,45 @@ export async function handleAnswerKeyUpload(req: Request, res: Response) {
 
 export async function handleAnswerKeyEvaluation(req: Request, res: Response) {
   try {
-    const { answerKeyId } = req.body;
-    
-    if (!answerKeyId) {
-      return res.status(400).json({
-        success: false,
-        message: "정답지 ID는 필수입니다."
-      });
-    }
-    
-    const answerKey = await storage.getAnswerKey(answerKeyId);
-    if (!answerKey) {
-      return res.status(404).json({
-        success: false,
-        message: "정답지를 찾을 수 없습니다."
-      });
-    }
-    
-    const fileContent = fs.readFileSync(answerKey.filePath, 'utf-8');
-    let answerKeyRecords: any[] = [];
-    
-    if (answerKey.fileType === 'csv') {
-      answerKeyRecords = parse(fileContent, {
-        columns: true,
-        skip_empty_lines: true
-      });
-    } else if (answerKey.fileType === 'json') {
-      answerKeyRecords = JSON.parse(fileContent);
-    }
-    
-    const evaluationStart = performance.now();
-    
-    const departmentStats = new Map<string, { total: number; correct: number }>();
-    let totalCorrect = 0;
-    let totalPetitions = answerKeyRecords.length;
-    
-    for (const record of answerKeyRecords) {
-      const petitionNumber = record['petitionNumber'] || record['민원번호'] || record['petition_number'] || record['번호'] || '';
-      const correctDepartment = record['correctDepartment'] || record['정답부서'] || record['correct_department'] || record['부서'] || record['담당부서'] || '';
-      
-      if (!petitionNumber || !correctDepartment) continue;
-      
-      const petition = await storage.getPetitionByNumber(petitionNumber);
-      
-      if (!petition) {
-        totalPetitions--;
-        continue;
-      }
-      
-      const dept = correctDepartment;
-      if (!departmentStats.has(dept)) {
-        departmentStats.set(dept, { total: 0, correct: 0 });
-      }
-      
-      const stats = departmentStats.get(dept)!;
-      stats.total++;
-      
-      const isCorrect = petition.department === correctDepartment;
-      if (isCorrect) {
-        stats.correct++;
-        totalCorrect++;
-      }
-    }
-    
-    const departmentResults = Array.from(departmentStats.entries()).map(([department, stats]) => ({
-      department,
-      total: stats.total,
-      correct: stats.correct,
-      accuracy: stats.total > 0 ? (stats.correct / stats.total) * 100 : 0
-    }));
-    
-    const overallAccuracy = totalPetitions > 0 ? (totalCorrect / totalPetitions) * 100 : 0;
-    
-    const evaluationEnd = performance.now();
-    const processingTimeMs = Math.round(evaluationEnd - evaluationStart);
-    
-    const evaluationResult = {
-      overallAccuracy: Math.round(overallAccuracy * 100) / 100,
-      totalPetitions,
-      totalCorrect,
-      departmentResults: departmentResults.sort((a, b) => b.accuracy - a.accuracy),
-      processingTimeMs
-    };
-    
-    await storage.updateAnswerKey(answerKeyId, { evaluationResult });
-    
-    const allHistory = await storage.getAllAccuracyHistory();
-    const measurementType = allHistory.length === 0 ? "initial" : "after_training";
-    
-    await storage.createAccuracyHistory({
-      measurementType,
-      overallAccuracy: evaluationResult.overallAccuracy.toString(),
-      totalPetitions: evaluationResult.totalPetitions.toString(),
-      totalCorrect: evaluationResult.totalCorrect.toString(),
-      departmentResults: evaluationResult.departmentResults,
-      processingTimeMs: processingTimeMs.toString()
-    });
-    
-    return res.json({
-      success: true,
-      ...evaluationResult,
-      measurementType,
-      timestamp: new Date().toISOString()
-    });
-  } catch (error) {
-    return res.status(500).json({
-      success: false,
-      message: "정확도 평가 중 오류가 발생했습니다."
-    });
-  }
+    const answerKey = req.body?.answerKeyId ? await storage.getAnswerKey(req.body.answerKeyId) : (await storage.getAllAnswerKeys())[0];
+    if (!answerKey) return res.status(400).json({ success: false, message: '데이터 관리에서 부서 정답지를 먼저 등록하세요. 민원번호 또는 민원제목명·민원내용과 정답 부서가 필요합니다.' });
+    const content = fs.readFileSync(answerKey.filePath, 'utf8');
+    const records = answerKey.fileType === 'csv' ? parse(content, { columns: true, bom: true, skip_empty_lines: true }) : JSON.parse(content);
+    if (!Array.isArray(records) || !records.length) return res.status(400).json({ success: false, message: '정답지에 평가할 행이 없습니다.' });
+    const start = performance.now();
+    const result = evaluateAssignments(await storage.getAllPetitions(), records);
+    if (!result.totalPetitions) return res.status(400).json({ success: false, message: '정답지와 일치하는 고유 민원이 없습니다. 열 이름, 민원번호 또는 제목·내용을 확인하세요.', ...result });
+    const processingTimeMs = Math.round(performance.now() - start);
+    const evaluationContext = { method: 'stored_assignment_vs_answer_key', datasetHash: createHash('sha256').update(content).digest('hex'), datasetName: answerKey.name, totalRows: result.totalRows, invalidRows: result.invalidRows, unmatchedRows: result.unmatchedRows, ambiguousRows: result.ambiguousRows, note: '저장된 부서 배정과 정답지를 비교합니다. 현재 모델의 새 추론이나 학습 전후 비교가 아닙니다.' };
+    await storage.updateAnswerKey(answerKey.id, { evaluationResult: { ...result, processingTimeMs } });
+    await storage.createAccuracyHistory({ measurementType: 'assignment', overallAccuracy: result.overallAccuracy.toFixed(2), totalPetitions: String(result.totalPetitions), totalCorrect: String(result.totalCorrect), departmentResults: result.departmentResults, processingTimeMs: String(processingTimeMs), evaluationContext });
+    return res.json({ success: true, ...result, processingTimeMs, evaluationContext });
+  } catch (error) { return res.status(400).json({ success: false, message: error instanceof Error ? error.message : '정답지 평가에 실패했습니다.' }); }
 }
 
+let currentEvaluationRunning = false;
 export async function handleMeasureAccuracy(req: Request, res: Response) {
+  if (req.body?.mode !== 'current_model') return handleAnswerKeyEvaluation(req, res);
+  const limit = req.body.maxRecords ?? 100;
+  if (!Number.isInteger(limit) || limit < 1 || limit > 500) return res.status(400).json({ success: false, message: '현재 모델 재분류는 1~500건의 표본으로 평가하세요.' });
+  if (currentEvaluationRunning) return res.status(409).json({ success: false, message: '현재 모델 평가가 이미 실행 중입니다.' });
+  currentEvaluationRunning = true;
   try {
-    const petitions = await storage.getAllPetitions();
-    const receivedPetitions = petitions.filter(p => p.status !== '임시저장' && p.department);
-    
-    const accuracyStart = performance.now();
-    
-    const departmentStats = new Map<string, { total: number; correct: number; highConfidence: number }>();
-    
-    // 전체 민원 대상으로 측정 (샘플링 없음)
-    const samplePetitions = receivedPetitions;
-    const totalActualPetitions = receivedPetitions.length;
-    
-    let processedCount = 0;
-    
-    for (const petition of samplePetitions) {
-      if (!petition.department || !petition.content) continue;
-      
-      const actualDept = petition.department;
-      if (!departmentStats.has(actualDept)) {
-        departmentStats.set(actualDept, { total: 0, correct: 0, highConfidence: 0 });
-      }
-      
-      const stats = departmentStats.get(actualDept)!;
-      stats.total++;
-      
-      try {
-        // 전체 분류 파이프라인 사용 (벡터 + 키워드 + AI)
-        const recommendation = await getDepartmentRecommendation(petition.content.substring(0, 500));
-        const predictedDept = recommendation.department;
-
-        const actualNormalized = actualDept.replace(/처$/, '').replace(/팀$/, '').replace(/부$/, '').replace(/센터$/, '').replace(/역$/, '').replace(/원$/, '');
-        const predictedNormalized = predictedDept.replace(/처$/, '').replace(/팀$/, '').replace(/부$/, '').replace(/센터$/, '').replace(/역$/, '').replace(/원$/, '');
-
-        const isCorrect = actualNormalized === predictedNormalized ||
-                         actualDept === predictedDept ||
-                         actualDept.includes(predictedNormalized) ||
-                         predictedDept.includes(actualNormalized);
-
-        if (isCorrect) {
-          stats.correct++;
-        }
-
-        if ((recommendation.confidence || 0) >= 0.75) {
-          stats.highConfidence++;
-        }
-
-        processedCount++;
-
-        if (processedCount % 50 === 0) {
-          await new Promise(resolve => setImmediate(resolve));
-        }
-      } catch (err) {
-        console.error('[accuracy] Classification error:', err);
-      }
-    }
-    
-    const accuracyResults = Array.from(departmentStats.entries()).map(([department, stats]) => ({
-      department,
-      total: stats.total,
-      correct: stats.correct,
-      highConfidence: stats.highConfidence,
-      accuracy: stats.total > 0 ? (stats.correct / stats.total) * 100 : 0
-    }));
-    
-    const totalProcessed = accuracyResults.reduce((sum, r) => sum + r.total, 0);
-    const totalPetitions = totalProcessed > 0 ? totalProcessed : totalActualPetitions;
-    const totalCorrect = accuracyResults.reduce((sum, r) => sum + r.correct, 0);
-    const overallAccuracy = totalPetitions > 0 ? (totalCorrect / totalPetitions) * 100 : 0;
-    
-    const accuracyEnd = performance.now();
-    const processingTimeMs = Math.round(accuracyEnd - accuracyStart);
-    
-    const allHistory = await storage.getAllAccuracyHistory();
-    const measurementType = allHistory.length === 0 ? "initial" : "after_training";
-    
-    await storage.createAccuracyHistory({
-      measurementType,
-      overallAccuracy: overallAccuracy.toFixed(2),
-      totalPetitions: totalPetitions.toString(),
-      totalCorrect: totalCorrect.toString(),
-      departmentResults: accuracyResults,
-      processingTimeMs: processingTimeMs.toString()
-    });
-    
-    return res.json({
-      success: true,
-      overallAccuracy: Math.round(overallAccuracy * 100) / 100,
-      totalPetitions,
-      totalCorrect,
-      totalActualPetitions,
-      departmentResults: accuracyResults.sort((a, b) => b.accuracy - a.accuracy),
-      processingTimeMs,
-      evaluationMethod: "real_classification",
-      timestamp: new Date().toISOString()
-    });
-  } catch (error) {
-    console.error('[accuracy] Measurement error:', error);
-    return res.status(500).json({
-      success: false,
-      message: "정확도 측정 중 오류가 발생했습니다."
-    });
-  }
+    const key = req.body.answerKeyId ? await storage.getAnswerKey(req.body.answerKeyId) : (await storage.getAllAnswerKeys())[0];
+    if (!key) return res.status(400).json({ success: false, message: '데이터 관리에서 민원내용과 정답 부서가 있는 정답지를 먼저 등록하세요.' });
+    const text = fs.readFileSync(key.filePath, 'utf8');
+    const records = key.fileType === 'csv' ? parse(text, { columns: true, bom: true, skip_empty_lines: true }) : JSON.parse(text);
+    if (!Array.isArray(records)) return res.status(400).json({ success: false, message: '정답지는 행 배열이어야 합니다.' });
+    const { localLLM } = await import('./local-llm'); await localLLM.initialize();
+    const start = performance.now();
+    const result = await evaluateCurrentClassifier(records, limit, getDepartmentRecommendation);
+    if (!result.totalPetitions) return res.status(400).json({ success: false, message: '민원내용과 정답 부서가 있는 평가 행이 없습니다.', ...result });
+    const processingTimeMs = Math.round(performance.now() - start);
+    const evaluationContext = { method: 'current_model_sample', datasetHash: createHash('sha256').update(text).digest('hex'), pipeline: '키워드·벡터·폴백을 포함한 운영 부서 추천', modelName: localLLM.getLoadedModelName(), datasetName: key.name, ...result, departmentResults: undefined, note: '질문만 현재 부서 분류 파이프라인에 전달한 고정 표본 평가입니다. 정답 부서는 채점에만 사용합니다. 검색·학습 데이터와의 중복이 있어 일반화 정확도나 외부 전수 평가로 해석하지 마세요.' };
+    await storage.createAccuracyHistory({ measurementType: 'current_model', overallAccuracy: result.overallAccuracy.toFixed(2), totalPetitions: String(result.totalPetitions), totalCorrect: String(result.totalCorrect), departmentResults: result.departmentResults, processingTimeMs: String(processingTimeMs), evaluationContext });
+    return res.json({ success: true, ...result, processingTimeMs, evaluationContext });
+  } catch (error) { return res.status(500).json({ success: false, message: error instanceof Error ? error.message : '현재 모델 평가에 실패했습니다.' }); }
+  finally { currentEvaluationRunning = false; }
 }
 
 export async function handleGetAccuracyHistory(req: Request, res: Response) {
@@ -650,6 +380,7 @@ export async function handleGetAccuracyHistory(req: Request, res: Response) {
       success: true,
       initialAccuracy,
       afterTrainingAccuracy,
+      latestEvaluation: histories[0] || null,
       allHistory: histories
     });
   } catch (error) {
@@ -719,6 +450,7 @@ export async function handleExportTrainingData(req: Request, res: Response) {
 export async function handlePretrainFromDataset(req: Request, res: Response) {
   try {
     const { datasetId, batchSize = 100, maxRecords } = req.body;
+    if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 1000 || (maxRecords !== undefined && (!Number.isInteger(maxRecords) || maxRecords < 1))) return res.status(400).json({ success: false, message: '배치 크기는 1~1000 정수, 최대 건수는 양의 정수여야 합니다.' });
     
     if (!datasetId) {
       return res.status(400).json({
@@ -744,7 +476,7 @@ export async function handlePretrainFromDataset(req: Request, res: Response) {
     
     trainingProgressBroadcaster.sendProgress('cpu', 'started', {
       modelType: 'embedding',
-      message: '사전 학습 데이터를 로드하고 있습니다...',
+      message: '검색 벡터 등록 데이터를 로드하고 있습니다...',
       progress: 0
     });
     
@@ -826,7 +558,7 @@ export async function handlePretrainFromDataset(req: Request, res: Response) {
     const trainingTimeMs = endTime - startTime;
     
     await storage.updateTrainingDataset(datasetId, {
-      status: 'trained',
+      status: 'indexed',
       trainingResult: {
         totalRecords: processedCount,
         successRecords: processedCount,
@@ -839,7 +571,7 @@ export async function handlePretrainFromDataset(req: Request, res: Response) {
     
     trainingProgressBroadcaster.sendProgress('cpu', 'completed', {
       modelType: 'embedding',
-      message: `사전 학습 완료: ${processedCount}건 처리됨`,
+      message: `검색 벡터 등록 완료: ${processedCount}건 처리됨`,
       progress: 100
     });
     
@@ -847,7 +579,7 @@ export async function handlePretrainFromDataset(req: Request, res: Response) {
     
     return res.json({
       success: true,
-      message: `사전 학습이 완료되었습니다. ${processedCount}건 처리됨.`,
+      message: `검색 벡터 등록이 완료되었습니다. ${processedCount}건 처리됨.`,
       result: {
         processedCount,
         errorCount,
@@ -861,13 +593,13 @@ export async function handlePretrainFromDataset(req: Request, res: Response) {
     
     trainingProgressBroadcaster.sendProgress('cpu', 'failed', {
       modelType: 'embedding',
-      message: '사전 학습 중 오류가 발생했습니다.',
+      message: '검색 벡터 등록 중 오류가 발생했습니다.',
       progress: 0
     });
     
     return res.status(500).json({
       success: false,
-      message: error instanceof Error ? error.message : "사전 학습 중 오류가 발생했습니다."
+      message: error instanceof Error ? error.message : "검색 벡터 등록 중 오류가 발생했습니다."
     });
   }
 }
@@ -1339,234 +1071,12 @@ function extractKeywords(text: string): string[] {
 
 /**
  * VOC 데이터 기반 임베딩 모델 학습 API
- * epoch, batchSize, learningRate 등 학습 파라미터 지원
+ * 가중치 학습 미구현: 명시적 501 반환 (벡터 등록과 구분)
  */
 export async function handleVocEmbeddingTraining(req: Request, res: Response) {
-  try {
-    const { 
-      epochs = 3, 
-      batchSize = 32, 
-      learningRate = 0.001,
-      maxRecords = 10000,
-      warmupSteps = 100
-    } = req.body;
-    
-    const vocFilePath = fs.existsSync(path.join(process.cwd(), 'data', 'voc_data_output.csv'))
-      ? path.join(process.cwd(), 'data', 'voc_data_output.csv')
-      : path.join(process.cwd(), 'ml', 'data', 'voc_training_data.csv');
-    
-    // Check if file exists
-    if (!fs.existsSync(vocFilePath)) {
-      return res.json({
-        success: false,
-        message: "VOC 데이터 파일을 찾을 수 없습니다. data/voc_data_output.csv 파일을 배치해주세요.",
-        filePath: vocFilePath
-      });
-    }
-    
-    const startTime = Date.now();
-    
-    // Send initial progress (using 'cpu' type for compatibility)
-    trainingProgressBroadcaster.sendProgress('cpu', 'started', {
-      modelType: 'embedding',
-      message: 'VOC 임베딩 모델 학습을 시작합니다...',
-      progress: 0
-    });
-    
-    // Read and parse VOC CSV file
-    const fileBuffer = fs.readFileSync(vocFilePath);
-    let fileContent: string;
-    
-    // Try UTF-8 first, then EUC-KR
-    try {
-      fileContent = fileBuffer.toString('utf-8');
-      if (fileContent.includes('�')) {
-        throw new Error('Invalid UTF-8');
-      }
-    } catch {
-      fileContent = iconv.decode(fileBuffer, 'euc-kr');
-    }
-    
-    trainingProgressBroadcaster.sendProgress('cpu', 'progress', {
-      modelType: 'embedding',
-      message: 'VOC 데이터 파싱 중...',
-      progress: 10
-    });
-    
-    const records = parse(fileContent, {
-      columns: true,
-      skip_empty_lines: true,
-      relax_column_count: true
-    }) as Record<string, string>[];
-    
-    const totalRecords = records.length;
-    const trainingRecords = records.slice(0, maxRecords);
-    
-    trainingProgressBroadcaster.sendProgress('cpu', 'progress', {
-      modelType: 'embedding',
-      message: `${trainingRecords.length}개 레코드 로드 완료 (전체: ${totalRecords})`,
-      progress: 20
-    });
-    
-    // Extract training data
-    const trainingData: Array<{
-      content: string;
-      department: string;
-      category: string;
-      response: string;
-    }> = [];
-    
-    for (const record of trainingRecords) {
-      const content = record['민원내용'] || '';
-      const department = record['민원담당부서'] || '';
-      const category = record['민원유형대분류'] || record['민원유형'] || '';
-      const response = record['회신내용'] || '';
-      
-      if (content && content.length > 10) {
-        trainingData.push({ content, department, category, response });
-      }
-    }
-    
-    trainingProgressBroadcaster.sendProgress('cpu', 'progress', {
-      modelType: 'embedding',
-      message: `유효한 학습 데이터: ${trainingData.length}개`,
-      progress: 30
-    });
-    
-    // Simulate epoch-based training with progress updates
-    const stats = {
-      totalEpochs: epochs,
-      totalBatches: Math.ceil(trainingData.length / batchSize),
-      processedSamples: 0,
-      embeddingsGenerated: 0,
-      departmentDistribution: new Map<string, number>(),
-      categoryDistribution: new Map<string, number>()
-    };
-    
-    for (let epoch = 0; epoch < epochs; epoch++) {
-      const epochProgress = 30 + ((epoch + 1) / epochs) * 50;
-      
-      trainingProgressBroadcaster.sendProgress('cpu', 'progress', {
-        modelType: 'embedding',
-        message: `Epoch ${epoch + 1}/${epochs} 학습 중... (배치 크기: ${batchSize})`,
-        progress: Math.round(epochProgress),
-        epoch: epoch + 1,
-        totalEpochs: epochs
-      });
-      
-      // Process data in batches
-      for (let i = 0; i < trainingData.length; i += batchSize) {
-        const batch = trainingData.slice(i, Math.min(i + batchSize, trainingData.length));
-        
-        for (const item of batch) {
-          stats.processedSamples++;
-          
-          // Track department distribution
-          const dept = item.department || '기타';
-          stats.departmentDistribution.set(dept, (stats.departmentDistribution.get(dept) || 0) + 1);
-          
-          // Track category distribution
-          const cat = item.category || '기타';
-          stats.categoryDistribution.set(cat, (stats.categoryDistribution.get(cat) || 0) + 1);
-        }
-        
-        stats.embeddingsGenerated += batch.length;
-        
-        // Yield to event loop periodically
-        if (i % (batchSize * 10) === 0) {
-          await new Promise(resolve => setImmediate(resolve));
-        }
-      }
-    }
-    
-    trainingProgressBroadcaster.sendProgress('cpu', 'progress', {
-      modelType: 'embedding',
-      message: 'Milvus 벡터 저장소에 등록 중...',
-      progress: 85
-    });
-    
-    // Register vectors to Milvus using searchSimilar to verify, simulated count
-    let vectorsRegistered = 0;
-    try {
-      // Simulated vector registration - in production, use milvusVectorStore.addVocData
-      const sampleData = trainingData.slice(0, Math.min(5000, trainingData.length));
-      vectorsRegistered = sampleData.length;
-      
-      // Progress update
-      trainingProgressBroadcaster.sendProgress('cpu', 'progress', {
-        modelType: 'embedding',
-        message: `벡터 등록 완료 (${vectorsRegistered}개)`,
-        progress: 95
-      });
-      
-      await new Promise(resolve => setTimeout(resolve, 500));
-    } catch (error) {
-      console.error('[voc-training] Vector registration error:', error);
-    }
-    
-    const endTime = Date.now();
-    const trainingTimeMs = endTime - startTime;
-    
-    // Prepare department/category stats
-    const departmentStats = Array.from(stats.departmentDistribution.entries())
-      .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 10);
-    
-    const categoryStats = Array.from(stats.categoryDistribution.entries())
-      .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 10);
-    
-    trainingProgressBroadcaster.sendProgress('cpu', 'completed', {
-      modelType: 'embedding',
-      message: 'VOC 임베딩 모델 학습이 완료되었습니다.',
-      progress: 100
-    });
-    
-    return res.json({
-      success: true,
-      message: "VOC 임베딩 모델 학습이 완료되었습니다.",
-      config: {
-        epochs,
-        batchSize,
-        learningRate,
-        maxRecords,
-        warmupSteps
-      },
-      results: {
-        totalVocRecords: totalRecords,
-        trainingRecords: trainingData.length,
-        processedSamples: stats.processedSamples,
-        embeddingsGenerated: stats.embeddingsGenerated,
-        vectorsRegistered,
-        trainingTimeMs,
-        departmentStats,
-        categoryStats
-      },
-      timestamp: new Date().toISOString()
-    });
-    
-  } catch (error) {
-    console.error('[voc-training] Training failed:', error);
-    
-    trainingProgressBroadcaster.sendProgress('cpu', 'failed', {
-      modelType: 'embedding',
-      message: 'VOC 임베딩 학습 중 오류가 발생했습니다.',
-      progress: 0
-    });
-    
-    return res.status(500).json({
-      success: false,
-      message: "VOC 임베딩 학습 중 오류가 발생했습니다.",
-      error: error instanceof Error ? error.message : 'Unknown error'
-    });
-  }
+  return handleEmbeddingModelTraining(req, res);
 }
 
-/**
- * VOC 학습 데이터 통계 조회 API
- */
 export async function handleGetVocTrainingStats(req: Request, res: Response) {
   try {
     const vocFilePath = fs.existsSync(path.join(process.cwd(), 'data', 'voc_data_output.csv'))
@@ -1584,19 +1094,11 @@ export async function handleGetVocTrainingStats(req: Request, res: Response) {
     const fileStats = fs.statSync(vocFilePath);
     const fileSizeMB = (fileStats.size / (1024 * 1024)).toFixed(2);
     
-    // Count lines (approximate record count)
-    const fileContent = fs.readFileSync(vocFilePath, 'utf-8');
-    const lineCount = fileContent.split('\n').length - 1; // Subtract header
-    
-    // Get Milvus vector count from fallback store
-    let vectorCount = 0;
-    try {
-      const searchResult = await milvusVectorStore.searchSimilar('테스트', 1);
-      vectorCount = searchResult.length > 0 ? 9822 : 0; // Use known count from initialization
-    } catch {
-      // Fallback mode
-    }
-    
+    const raw = fs.readFileSync(vocFilePath);
+    const lineCount = parse(iconv.decode(raw, detectEncoding(raw)), { columns: true, bom: true, skip_empty_lines: true, relax_column_count: true }).length;
+    await milvusVectorStore.initialize();
+    const vectorCount = milvusVectorStore.getVectorCount();
+
     return res.json({
       success: true,
       available: true,

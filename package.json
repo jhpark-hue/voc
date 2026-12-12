@@ -35,7 +35,8 @@
     "check:e2e:aicc-mobile": "tsc --noEmit -p e2e/tsconfig.json",
     "test:security": "npm run test:pii && tsx --test server/bootstrap-credentials.test.ts",
     "test:aicc-public-settings": "tsx --test server/aicc-routes.test.ts server/websocket.test.ts client/src/lib/public-aicc-settings.test.tsx",
-    "db:push": "drizzle-kit push"
+    "db:push": "drizzle-kit push",
+    "test:aiml-rag": "tsx --test server/aiml-rag-features.test.ts server/petition-rag.test.ts server/voc-grounded-prompt.test.ts"
   },
   "dependencies": {
     "@google/genai": "^1.15.0",
@@ -90,6 +91,7 @@
     "drizzle-orm": "^0.39.1",
     "drizzle-zod": "^0.7.0",
     "embla-carousel-react": "^8.6.0",
+    "exceljs": "^4.4.0",
     "express": "^4.21.2",
     "express-session": "^1.18.1",
     "framer-motion": "^11.13.1",

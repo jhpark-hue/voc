@@ -2020,6 +2020,7 @@ export class MemStorage implements IStorage {
     const newHistory: AccuracyHistory = {
       id,
       measurementType: history.measurementType,
+      evaluationContext: history.evaluationContext ?? null,
       overallAccuracy: history.overallAccuracy,
       totalPetitions: history.totalPetitions,
       totalCorrect: history.totalCorrect,

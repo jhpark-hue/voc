@@ -37,6 +37,7 @@ test.before(async () => {
           const modules: Record<string, string> = {
             "local-llm": `export const localLLM = {
               initialize: async () => {},
+              getLoadedModelName: () => "synthetic-model",
               generateText: async (prompt, tokens) => { state.prompts.push({prompt,tokens}); if(state.primaryError) throw state.primaryError; return state.answer; },
               generateEmbedding: async () => state.embedding,
               analyzeSentiment: async () => { if(state.analysisError) throw state.analysisError; return {sentiment:'중립',confidence:0.83}; },
@@ -82,6 +83,7 @@ test.beforeEach(t => {
   t.mock.method(vector, "searchSimilarByDepartment", async () => [caseRecord("case-1")]);
   t.mock.method(vector, "searchSimilar", async () => [caseRecord("case-1")]);
   // Keep the real document-search method available to its contract tests.
+  vector.documentStore = { search: async () => [], upsert: async () => { throw new Error("synthetic disk outage"); }, remove: async () => { throw new Error("synthetic disk outage"); } };
   vector.isInitialized = true; vector.isFallbackMode = false;
   vector.client = { search: async () => ({ results: [] }) };
 });
@@ -243,6 +245,7 @@ test("zero or invalid query embeddings cannot return unrelated document matches"
 test("fallback cosine retrieval ranks known vectors and rejects a mismatched query dimension", async () => {
   const vector = new api.MilvusVectorStore();
   vector.isInitialized = true; vector.isFallbackMode = true;
+  vector.documentStore = { search: async () => [] };
   vector.fallbackVectors = [
     { ...caseRecord("orthogonal", "합성 다른 문서"), embedding: [0, 1, 0] },
     { ...caseRecord("aligned", "합성 기준 문서"), embedding: [1, 0, 0] },
@@ -285,7 +288,7 @@ test("missing document upload and empty extracted text are rejected without savi
   const response = () => ({ code: 200, status(code: number) { this.code=code; return this; }, json() { return this; } });
   const missing = response(); await api.handleRagDataUpload({ body: {} }, missing); assert.equal(missing.code, 400);
   state.extractedText = { chunks: [], totalPages: 1 };
-  const empty = response(); await api.handleRagDataUpload({ file: { buffer: Buffer.from("synthetic") }, body: { department: "영업기획처", category: "환불" } }, empty);
+  const empty = response(); await api.handleRagDataUpload({ file: { originalname: "empty.pdf", buffer: Buffer.from("synthetic") }, body: { department: "영업기획처", category: "환불" } }, empty);
   assert.equal(empty.code, 400); assert.equal(state.ragCreates.length, 0);
 });
 

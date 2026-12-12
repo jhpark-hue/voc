@@ -121,251 +121,11 @@ function SatisfactionStatisticsCard() {
 }
 
 function VocEmbeddingTrainingCard() {
-  const { toast } = useToast();
-  const [vocOpen, setVocOpen] = useState(false);
-  const [epochs, setEpochs] = useState(3);
-  const [batchSize, setBatchSize] = useState(32);
-  const [learningRate, setLearningRate] = useState(0.001);
-  const [maxRecords, setMaxRecords] = useState(10000);
-  const [trainingResult, setTrainingResult] = useState<any>(null);
-
-  const { data: vocStats, isLoading: statsLoading, refetch: refetchStats } = useQuery<{
-    success: boolean;
-    available: boolean;
-    fileSizeMB?: string;
-    totalRecords?: number;
-    vectorsInStore?: number;
-    lastModified?: string;
-  }>({
-    queryKey: ["/api/admin/voc/embedding-stats"],
-  });
-
-  const trainMutation = useMutation({
-    mutationFn: async () => {
-      const response = await fetch("/api/admin/voc/train-embedding", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ epochs, batchSize, learningRate, maxRecords, warmupSteps: 100 })
-      });
-      if (!response.ok) throw new Error("Training failed");
-      return response.json();
-    },
-    onSuccess: (data) => {
-      setTrainingResult(data);
-      refetchStats();
-      toast({
-        title: "VOC 임베딩 학습 완료",
-        description: `${data.results?.trainingRecords || 0}개 레코드 학습 완료 (${data.results?.trainingTimeMs || 0}ms)`,
-      });
-    },
-    onError: () => {
-      toast({
-        title: "학습 실패",
-        description: "VOC 임베딩 모델 학습 중 오류가 발생했습니다.",
-        variant: "destructive",
-      });
-    }
-  });
-
-  return (
-    <Collapsible open={vocOpen} onOpenChange={setVocOpen}>
-      <div style={{ border: "1px solid #E5E7EB", borderRadius: 8, background: "#fff", overflow: "hidden", fontFamily: FF }}>
-        <CollapsibleTrigger asChild>
-          <button style={{
-            width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between",
-            padding: "14px 20px", background: "none", border: "none", cursor: "pointer", textAlign: "left",
-          }}>
-            <span style={{ fontSize: 16, fontWeight: 600, color: "#111827" }}>VOC 임베딩 모델 학습</span>
-            {vocOpen ? <ChevronUp className="h-4 w-4 text-gray-500" /> : <ChevronDown className="h-4 w-4 text-gray-500" />}
-          </button>
-        </CollapsibleTrigger>
-        <CollapsibleContent>
-          <div style={{ padding: "0 24px 24px", borderTop: "1px solid #F3F4F6" }}>
-            <div style={{ paddingTop: 20 }}>
-              <div style={{ fontSize: 13, color: "#6B7280", lineHeight: 1.6, marginBottom: 20 }}>
-                652,747개의 VOC 학습 데이터를 사용하여 임베딩 모델을 학습합니다.<br />
-                Epoch, 배치 크기, 학습률을 설정할 수 있습니다.
-              </div>
-
-      {/* 통계 카드 영역 */}
-      <div style={{ background: "#F9FAFB", borderRadius: 8, padding: 16, marginBottom: 20 }}>
-        {statsLoading ? (
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 0" }}>
-            <Loader2 className="h-6 w-6 animate-spin text-gray-400" />
-          </div>
-        ) : (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 12 }}>
-            {/* 전체 레코드 */}
-            <div style={{ background: "#fff", border: "1px solid #E5E7EB", borderRadius: 8, padding: "16px 12px", textAlign: "center" }}>
-              <div style={{ fontSize: 12, color: "#6B7280", marginBottom: 8 }}>전체 레코드</div>
-              <div style={{ fontSize: 28, fontWeight: 700, color: "#111827", letterSpacing: "-0.5px", lineHeight: 1 }}>
-                {vocStats?.totalRecords?.toLocaleString() ?? "652,747"}
-              </div>
-            </div>
-            {/* 파일 크기 */}
-            <div style={{ background: "#fff", border: "1px solid #E5E7EB", borderRadius: 8, padding: "16px 12px", textAlign: "center" }}>
-              <div style={{ fontSize: 12, color: "#6B7280", marginBottom: 8 }}>파일 크기</div>
-              <div style={{ fontSize: 28, fontWeight: 700, color: "#111827", letterSpacing: "-0.5px", lineHeight: 1 }}>
-                {vocStats?.fileSizeMB ?? "57.74"}MB
-              </div>
-            </div>
-            {/* 벡터 저장소 */}
-            <div style={{ background: "#fff", border: "1px solid #E5E7EB", borderRadius: 8, padding: "16px 12px", textAlign: "center" }}>
-              <div style={{ fontSize: 12, color: "#6B7280", marginBottom: 8 }}>벡터 저장소</div>
-              <div style={{ fontSize: 28, fontWeight: 700, color: "#10B981", letterSpacing: "-0.5px", lineHeight: 1 }}>
-                {vocStats?.vectorsInStore?.toLocaleString() ?? "9,822"}
-              </div>
-            </div>
-            {/* 최종 수정 */}
-            <div style={{ background: "#fff", border: "1px solid #E5E7EB", borderRadius: 8, padding: "16px 12px", textAlign: "center" }}>
-              <div style={{ fontSize: 12, color: "#6B7280", marginBottom: 8 }}>최종 수정</div>
-              <div style={{ fontSize: 18, fontWeight: 700, color: "#111827", lineHeight: 1 }}>
-                {vocStats?.lastModified ? new Date(vocStats.lastModified).toLocaleDateString('ko-KR') : '2025.12.21.'}
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* 드롭다운 */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 12, marginBottom: 16 }}>
-        <div>
-          <div style={{ fontSize: 13, color: "#374151", marginBottom: 6, fontWeight: 500 }}>Epochs (학습 횟수)</div>
-          <Select value={epochs.toString()} onValueChange={(v) => setEpochs(parseInt(v))}>
-            <SelectTrigger id="epochs" data-testid="select-epochs" className="rounded-[6px]" style={{ height: 40, fontSize: 14, fontFamily: FF, border: "1px solid #D1D5DB", borderRadius: 6, backgroundColor: "#fff" }}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="1">1 (빠른 테스트)</SelectItem>
-              <SelectItem value="3">3 (권장)</SelectItem>
-              <SelectItem value="5">5 (정밀)</SelectItem>
-              <SelectItem value="10">10 (고정밀)</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        <div>
-          <div style={{ fontSize: 13, color: "#374151", marginBottom: 6, fontWeight: 500 }}>Batch Size</div>
-          <Select value={batchSize.toString()} onValueChange={(v) => setBatchSize(parseInt(v))}>
-            <SelectTrigger id="batchSize" data-testid="select-batch-size" className="rounded-[6px]" style={{ height: 40, fontSize: 14, fontFamily: FF, border: "1px solid #D1D5DB", borderRadius: 6, backgroundColor: "#fff" }}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="16">16 (저메모리)</SelectItem>
-              <SelectItem value="32">32 (권장)</SelectItem>
-              <SelectItem value="64">64 (고성능)</SelectItem>
-              <SelectItem value="128">128 (초고성능)</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        <div>
-          <div style={{ fontSize: 13, color: "#374151", marginBottom: 6, fontWeight: 500 }}>Learning Rate</div>
-          <Select value={learningRate.toString()} onValueChange={(v) => setLearningRate(parseFloat(v))}>
-            <SelectTrigger id="learningRate" data-testid="select-learning-rate" className="rounded-[6px]" style={{ height: 40, fontSize: 14, fontFamily: FF, border: "1px solid #D1D5DB", borderRadius: 6, backgroundColor: "#fff" }}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="0.0001">0.0001 (안정)</SelectItem>
-              <SelectItem value="0.001">0.001 (권장)</SelectItem>
-              <SelectItem value="0.01">0.01 (빠름)</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        <div>
-          <div style={{ fontSize: 13, color: "#374151", marginBottom: 6, fontWeight: 500 }}>최대 레코드 수</div>
-          <Select value={maxRecords.toString()} onValueChange={(v) => setMaxRecords(parseInt(v))}>
-            <SelectTrigger id="maxRecords" data-testid="select-max-records" className="rounded-[6px]" style={{ height: 40, fontSize: 14, fontFamily: FF, border: "1px solid #D1D5DB", borderRadius: 6, backgroundColor: "#fff" }}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="1000">1,000 (테스트)</SelectItem>
-              <SelectItem value="5000">5,000</SelectItem>
-              <SelectItem value="10000">10,000 (권장)</SelectItem>
-              <SelectItem value="50000">50,000</SelectItem>
-              <SelectItem value="100000">100,000 (대용량)</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-
-      {/* 학습 시작 버튼 */}
-      <button
-        onClick={() => trainMutation.mutate()}
-        disabled={trainMutation.isPending || !vocStats?.available}
-        data-testid="button-train-voc-embedding"
-        style={{
-          width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
-          padding: "11px 0", background: "#16654E", color: "#fff",
-          border: "none", borderRadius: 6, fontSize: 14, fontWeight: 500, cursor: "pointer",
-          fontFamily: FF,
-          opacity: (trainMutation.isPending || !vocStats?.available) ? 0.6 : 1,
-        }}
-      >
-        {trainMutation.isPending ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" />
-            VOC 임베딩 학습 중...
-          </>
-        ) : (
-          <>
-            VOC 임베딩 학습 시작 (Epochs:{epochs}, Batch:{batchSize})
-          </>
-        )}
-      </button>
-
-        {trainingResult?.success && (
-          <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg space-y-3">
-            <h4 className="font-semibold text-green-900 dark:text-green-100 flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4" />
-              학습 완료
-            </h4>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-              <div>
-                <p className="text-gray-600 dark:text-gray-400">학습 레코드</p>
-                <p className="font-semibold text-green-800 dark:text-green-200">
-                  {trainingResult.results?.trainingRecords?.toLocaleString()}
-                </p>
-              </div>
-              <div>
-                <p className="text-gray-600 dark:text-gray-400">처리 샘플</p>
-                <p className="font-semibold text-green-800 dark:text-green-200">
-                  {trainingResult.results?.processedSamples?.toLocaleString()}
-                </p>
-              </div>
-              <div>
-                <p className="text-gray-600 dark:text-gray-400">생성 임베딩</p>
-                <p className="font-semibold text-green-800 dark:text-green-200">
-                  {trainingResult.results?.embeddingsGenerated?.toLocaleString()}
-                </p>
-              </div>
-              <div>
-                <p className="text-gray-600 dark:text-gray-400">소요 시간</p>
-                <p className="font-semibold text-green-800 dark:text-green-200">
-                  {(trainingResult.results?.trainingTimeMs / 1000).toFixed(1)}초
-                </p>
-              </div>
-            </div>
-
-            {trainingResult.results?.departmentStats?.length > 0 && (
-              <div className="mt-3">
-                <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">부서별 분포 (상위 5개)</p>
-                <div className="flex flex-wrap gap-2">
-                  {trainingResult.results.departmentStats.slice(0, 5).map((dept: any, idx: number) => (
-                    <Badge key={idx} variant="outline" className="bg-white dark:bg-gray-800">
-                      {dept.name}: {dept.count.toLocaleString()}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-            </div>
-          </div>
-        </CollapsibleContent>
-      </div>
-    </Collapsible>
-  );
+  return <div style={{ border: '1px solid #E5E7EB', borderRadius: 8, padding: 20, background: '#fff' }}>
+    <h3 style={{ fontWeight: 700 }}>MINON 임베딩 모델 · 재학습 지원 범위</h3>
+    <p style={{ marginTop: 10, lineHeight: 1.8 }}>현재 웹 서버는 임베딩 모델 가중치의 재학습을 지원하지 않습니다. Epoch·학습률 설정으로 가중치가 갱신되지 않습니다.</p>
+    <p style={{ marginTop: 8, lineHeight: 1.8 }}>데이터 관리의 VOC 답변 임포트는 등록된 모델로 검색 벡터를 생성합니다. 가중치 학습은 학습 데이터 내보내기 → 별도 학습 환경 → 결과 모델 검증·등록 순서로 진행하세요.</p>
+  </div>;
 }
 
 interface IntegrationStatus {
@@ -1313,8 +1073,8 @@ function TrainingTabContent({ trainMutation, lstmTrainMutation, lstmGpuTrainMuta
     <div className="space-y-4" style={{ fontFamily: FF }}>
       {/* 헤더 */}
       <div style={{ marginBottom: 4 }}>
-        <div style={{ fontSize: 17, fontWeight: 700, color: "#111827", marginBottom: 4 }}>GPU 기반 딥러닝 모델 학습</div>
-        <div style={{ fontSize: 13, color: "#6B7280" }}>LSTM과 KoBERT 모델을 GPU 환경에서 학습합니다.<br />수집된 학습 데이터를 내보내고 별도의 GPU 환경에서 학습할 수 있습니다.</div>
+        <div style={{ fontSize: 17, fontWeight: 700, color: "#111827", marginBottom: 4 }}>모델 학습 환경 및 지원 범위</div>
+        <div style={{ fontSize: 13, color: "#6B7280" }}>외부 GPU 학습 절차와 서버 LSTM 학습을 구분하여 안내합니다.<br />수집된 학습 데이터를 내보내고 별도의 GPU 환경에서 학습할 수 있습니다.</div>
       </div>
 
       {/* ── 모델 학습 프로세스 아코디언 ── */}
@@ -1388,7 +1148,7 @@ function TrainingTabContent({ trainMutation, lstmTrainMutation, lstmGpuTrainMuta
                     <div style={{ border: "1px solid #E5E7EB", borderRadius: 8, padding: 16 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
                         <span style={{ fontSize: 14, fontWeight: 700, color: "#111827" }}>LSTM</span>
-                        {tag("빠른 학습")}{tag("경량화")}
+                        {tag("순환 신경망")}{tag("별도 학습 환경")}
                       </div>
                       <div style={{ fontSize: 15, color: "#6B7280", lineHeight: 1.6 }}>
                         • 양방향 LSTM 기반 부서 분류 모델<br />
@@ -1399,7 +1159,7 @@ function TrainingTabContent({ trainMutation, lstmTrainMutation, lstmGpuTrainMuta
                     <div style={{ border: "1px solid #E5E7EB", borderRadius: 8, padding: 16 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
                         <span style={{ fontSize: 14, fontWeight: 700, color: "#111827" }}>KoBERT</span>
-                        {tag("높은 정확도")}
+                        {tag("사전학습 언어모델")}
                       </div>
                       <div style={{ fontSize: 15, color: "#6B7280", lineHeight: 1.6 }}>
                         • 한국어 BERT 기반 고성능 분류 모델<br />
@@ -1430,14 +1190,14 @@ function TrainingTabContent({ trainMutation, lstmTrainMutation, lstmGpuTrainMuta
                           <div style={{ paddingLeft: 16 }}>acrm-gpu bash train.sh /data/training_data.json lstm 10</div>
                           <div style={{ marginTop: 8, color: "#9CA3AF" }}># KoBERT 모델 학습</div>
                           <div>docker run --gpus all -v ./data:/data -v ./models:/models \</div>
-                          <div style={{ paddingLeft: 16 }}>acrm-gpu bash train.sh /data/training_data.json kobert 5</div>
+                          <div style={{ paddingLeft: 16 }}>acrm-gpu bash train.sh /data/training_data.json kobert 5 16 0.00002</div>
                         </div>
                       </CollapsibleContent>
                     </div>
                   </Collapsible>
 
                   <div style={{ fontSize: 15, color: "#6B7280", lineHeight: 1.7 }}>
-                    GPU 요구사항: NVIDIA GPU · CUDA 11.8+ · 최소 8GB VRAM (KoBERT는 12GB 권장) · Docker with NVIDIA Container Toolkit
+                    외부 GPU 학습은 해당 이미지의 CUDA·프레임워크와 모델·배치 크기에 맞는 메모리가 필요합니다. 서버의 LSTM 학습 가능 여부는 아래 실행 환경 검사 결과를 확인하세요.
                   </div>
                   <div style={{ marginTop: 6, fontSize: 13, color: "#9CA3AF", display: "flex", alignItems: "center", gap: 4 }}>
                     <AlertCircle className="h-3 w-3" />
@@ -1464,7 +1224,7 @@ function TrainingTabContent({ trainMutation, lstmTrainMutation, lstmGpuTrainMuta
                     <span style={{ fontSize: 15, color: "#6B7280" }}>부서 레이블 정보</span>
                   </div>
                   <div style={{ fontSize: 15, color: "#6B7280", marginTop: 8 }}>
-                    학습된 모델을 시스템에 통합하려면 모델 관리 탭에서 새 모델을 등록하고 정확도 측정을 통해 성능을 검증하세요.
+                    외부 PyTorch 산출물과 서버 Keras/OpenVINO 모델은 형식이 다릅니다. 실행 엔진과 산출물의 호환성·변환 절차를 확인하세요. 모델 관리에 등록하는 것만으로 모델이 변환되거나 실행되지는 않습니다.
                   </div>
                   <div style={{ marginTop: 8, fontSize: 13, color: "#9CA3AF", display: "flex", alignItems: "center", gap: 4 }}>
                     <AlertCircle className="h-3 w-3" />
@@ -1492,44 +1252,45 @@ function TrainingTabContent({ trainMutation, lstmTrainMutation, lstmGpuTrainMuta
           <CollapsibleContent>
             <div style={{ padding: "0 24px 24px", borderTop: "1px solid #F3F4F6" }}>
               <div style={{ paddingTop: 16 }}>
-                <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 16 }}>시스템에 수집된 민원 데이터로 AI 모델을 학습합니다.</div>
+                <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 16 }}>임베딩 가중치 재학습은 미지원입니다. 서버 LSTM은 TensorFlow 환경에서 CPU로 실행하며 최대 50에폭과 조기 종료를 사용합니다. 위 외부 GPU 학습 예시와는 별도 스크립트입니다.</div>
         <div style={{ display: "flex", gap: 10, marginBottom: 16 }}>
           <button
             data-testid="button-train-cpu"
             onClick={() => trainMutation.mutate()}
-            disabled={trainMutation.isPending || trainingProgress.status === 'started' || trainingProgress.status === 'progress'}
+            disabled={true}
             style={{
               flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
               padding: "9px 0", background: "#16654E", color: "#fff",
               border: "none", borderRadius: 6, fontSize: 14, fontWeight: 500, cursor: "pointer",
-              opacity: (trainMutation.isPending || trainingProgress.status === 'started' || trainingProgress.status === 'progress') ? 0.6 : 1,
+              opacity: 0.5,
             }}
           >
             {trainingProgress.status === 'started' || trainingProgress.status === 'progress' ? (
               <><Loader2 className="h-4 w-4 animate-spin" />임베딩 학습 중...</>
             ) : (
-              <><Brain className="h-4 w-4" />GPU 임베딩 학습 시작</>
+              <><Brain className="h-4 w-4" />임베딩 가중치 학습 미지원</>
             )}
           </button>
           <button
             data-testid="button-train-lstm"
             onClick={() => lstmTrainMutation.mutate()}
-            disabled={lstmTrainMutation.isPending}
+            disabled={lstmTrainMutation.isPending || !lstmGpuStatus.trainingAvailable}
             style={{
               flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
               padding: "9px 0", background: "#16654E", color: "#fff",
               border: "none", borderRadius: 6, fontSize: 14, fontWeight: 500, cursor: "pointer",
-              opacity: lstmTrainMutation.isPending ? 0.6 : 1,
+              opacity: lstmTrainMutation.isPending || !lstmGpuStatus.trainingAvailable ? 0.5 : 1,
             }}
           >
             {lstmTrainMutation.isPending ? (
               <><Loader2 className="h-4 w-4 animate-spin" />LSTM 학습 중...</>
             ) : (
-              <><Cpu className="h-4 w-4" />LSTM 모델 학습 시작</>
+              <><Cpu className="h-4 w-4" />LSTM 서버 CPU 학습 시작</>
             )}
           </button>
         </div>
 
+        <p style={{ color: "#66766e", marginBottom: 14 }}>{lstmGpuStatus.trainingReason || "LSTM 학습 환경 확인 중..."}</p>
         {/* LSTM 추론 테스트 */}
         <div style={{ background: "#F9FAFB", borderRadius: 8, padding: 16 }}>
           <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16 }}>
@@ -1761,9 +1522,10 @@ export default function AdminDashboard() {
     queryKey: ["/api/admin/answer-keys"],
   });
 
-  const { data: accuracyHistory } = useQuery<{
+  const { data: accuracyHistory, isLoading: accuracyLoading, isError: accuracyError } = useQuery<{
     initialAccuracy: any;
     afterTrainingAccuracy: any;
+    latestEvaluation: any;
     allHistory: any[];
   }>({
     queryKey: ["/api/admin/accuracy-history"],
@@ -1810,6 +1572,8 @@ export default function AdminDashboard() {
 
   const [lstmGpuStatus, setLstmGpuStatus] = useState<{
     available: boolean;
+    trainingAvailable?: boolean;
+    trainingReason?: string;
     gpu_accelerated: boolean;
     device: string;
     loading: boolean;
@@ -1826,6 +1590,8 @@ export default function AdminDashboard() {
         setLstmGpuStatus(prev => ({
           ...prev,
           available: data.available || false,
+          trainingAvailable: data.trainingAvailable === true,
+          trainingReason: data.trainingReason,
           gpu_accelerated: data.gpu_accelerated || false,
           device: data.device || "CPU",
           loading: false,
@@ -1884,9 +1650,10 @@ export default function AdminDashboard() {
     },
   });
 
+  const [accuracyMode, setAccuracyMode] = useState("current_model");
   const measureAccuracyMutation = useMutation({
     mutationFn: async () => {
-      const res = await apiRequest("POST", "/api/admin/measure-accuracy");
+      const res = await apiRequest("POST", "/api/admin/measure-accuracy", { mode: accuracyMode, maxRecords: 100 });
       return await res.json();
     },
     onSuccess: (data: any) => {
@@ -1900,7 +1667,7 @@ export default function AdminDashboard() {
       console.error("Accuracy measurement error:", error);
       toast({
         title: "측정 실패",
-        description: "정확도 측정 중 오류가 발생했습니다.",
+        description: error.message || "정확도 측정 중 오류가 발생했습니다.",
         variant: "destructive",
       });
     },
@@ -2539,9 +2306,9 @@ export default function AdminDashboard() {
               {/* 타이틀 행 */}
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 24 }}>
                 <div>
-                  <div style={{ fontSize: 17, fontWeight: 700, color: "#111827", marginBottom: 6 }}>부서 분류 정확도 측정</div>
+                  <div style={{ fontSize: 17, fontWeight: 700, color: "#111827", marginBottom: 6 }}>부서 배정 결과 정확도</div>
                   <div style={{ fontSize: 13, color: "#6B7280" }}>
-                    AI 부서 분류 시스템 정확도를 측정합니다. 평가 데이터는 데이터 관리에서 등록 후 측정해 주세요.
+                    최신 정답지로 평가합니다. 현재 모델은 중복 질문을 제외한 고정 100건을 다시 분류하며, 저장된 배정 평가는 기존 부서를 정답과 비교합니다. 두 방식 모두 학습 전후 성능 비교가 아닙니다.
                   </div>
                 </div>
                 <button
@@ -2560,79 +2327,20 @@ export default function AdminDashboard() {
                 >
                   {measureAccuracyMutation.isPending ? (
                     <><Loader2 className="h-4 w-4 animate-spin" />측정 중...</>
-                  ) : "정확도 측정 시작"}
+                  ) : "정답지 평가 시작"}
                 </button>
               </div>
 
-              {/* 정확도 카드 그리드 */}
-              {accuracyHistory && (accuracyHistory.initialAccuracy || accuracyHistory.afterTrainingAccuracy) ? (
-                <div style={{ display: "grid", gridTemplateColumns: accuracyHistory.afterTrainingAccuracy ? "repeat(2,1fr)" : "1fr", gap: 16 }}>
-                  {/* 초기 정확도 카드 */}
-                  {accuracyHistory.initialAccuracy && (
-                    <div style={{ border: "1px solid #E5E7EB", borderRadius: 8, padding: 20, background: "#fff" }}>
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-                        <div style={{ fontSize: 13, color: "#6B7280", fontWeight: 500 }}>초기 정확도</div>
-                        <div style={{
-                          fontSize: 11, fontWeight: 600, color: "#16654E",
-                          background: "#EFF6FF", border: "1px solid #BFDBFE",
-                          borderRadius: 4, padding: "2px 8px",
-                        }}>베이스라인</div>
-                      </div>
-                      <div style={{ fontSize: 32, fontWeight: 700, color: "#16654E", letterSpacing: "-0.5px", lineHeight: 1, marginBottom: 12 }}>
-                        {parseFloat(accuracyHistory.initialAccuracy.overallAccuracy).toFixed(2)}%
-                      </div>
-                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#6B7280" }}>
-                        <span>{accuracyHistory.initialAccuracy.totalCorrect}/{accuracyHistory.initialAccuracy.totalPetitions}건 정확</span>
-                        <span>마지막 측정일: {new Date(accuracyHistory.initialAccuracy.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\.\s?/g, '.').replace(/\.$/, '')}</span>
-                      </div>
-                    </div>
-                  )}
-                  {/* 학습 후 정확도 카드 */}
-                  {accuracyHistory.afterTrainingAccuracy && (
-                    <div style={{ border: "1px solid #E5E7EB", borderRadius: 8, padding: 20, background: "#fff" }}>
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-                        <div style={{ fontSize: 13, color: "#6B7280", fontWeight: 500 }}>학습 후 정확도</div>
-                        <div style={{
-                          fontSize: 11, fontWeight: 600, color: "#059669",
-                          background: "#ECFDF5", border: "1px solid #A7F3D0",
-                          borderRadius: 4, padding: "2px 8px",
-                        }}>최신</div>
-                      </div>
-                      <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 12 }}>
-                        <div style={{ fontSize: 32, fontWeight: 700, color: "#059669", letterSpacing: "-0.5px", lineHeight: 1 }}>
-                          {parseFloat(accuracyHistory.afterTrainingAccuracy.overallAccuracy).toFixed(2)}%
-                        </div>
-                        {accuracyHistory.initialAccuracy && (
-                          <div style={{ fontSize: 13, fontWeight: 600, color: "#059669" }}>
-                            (+{(parseFloat(accuracyHistory.afterTrainingAccuracy.overallAccuracy) -
-                               parseFloat(accuracyHistory.initialAccuracy.overallAccuracy)).toFixed(2)}%p)
-                          </div>
-                        )}
-                      </div>
-                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#6B7280" }}>
-                        <span>{accuracyHistory.afterTrainingAccuracy.totalCorrect}/{accuracyHistory.afterTrainingAccuracy.totalPetitions}건 정확</span>
-                        <span>마지막 측정일: {new Date(accuracyHistory.afterTrainingAccuracy.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\.\s?/g, '.').replace(/\.$/, '')}</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                /* 측정 데이터 없을 때 빈 카드 */
-                <div style={{ border: "1px solid #E5E7EB", borderRadius: 8, padding: 20, background: "#fff" }}>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-                    <div style={{ fontSize: 13, color: "#6B7280", fontWeight: 500 }}>초기 정확도</div>
-                    <div style={{
-                      fontSize: 11, fontWeight: 600, color: "#16654E",
-                      background: "#EFF6FF", border: "1px solid #BFDBFE",
-                      borderRadius: 4, padding: "2px 8px",
-                    }}>베이스라인</div>
-                  </div>
-                  <div style={{ fontSize: 32, fontWeight: 700, color: "#16654E", letterSpacing: "-0.5px", lineHeight: 1, marginBottom: 12 }}>
-                    —
-                  </div>
-                  <div style={{ fontSize: 13, color: "#9CA3AF" }}>측정 데이터가 없습니다. 정확도 측정을 시작하세요.</div>
-                </div>
-              )}
+              <label style={{ display: 'block', marginBottom: 18 }}>평가 방식 <select aria-label="평가 방식" value={accuracyMode} onChange={e=>setAccuracyMode(e.target.value)} disabled={measureAccuracyMutation.isPending} style={{ display: 'block', marginTop: 8, padding: 8, maxWidth: '100%' }}><option value="current_model">현재 모델 재분류 · 고정 표본 100건</option><option value="stored">저장된 부서 배정 · 정답지 전체 비교</option></select></label>
+              {accuracyLoading ? <p>측정 이력을 불러오는 중입니다.</p> : accuracyError ? <p role="alert">측정 이력을 불러오지 못했습니다. 새로고침 후 다시 확인하세요.</p> : accuracyHistory?.latestEvaluation ? <div style={{ background: '#fff', border: '1px solid #E5E7EB', borderRadius: 8, padding: 20 }}>
+                <h3>최근 부서 분류 평가</h3>
+                <strong style={{ display: 'block', fontSize: 32, color: '#16654E', margin: '12px 0' }}>{Number(accuracyHistory.latestEvaluation.overallAccuracy).toFixed(2)}%</strong>
+                <p>{accuracyHistory.latestEvaluation.totalCorrect} / {accuracyHistory.latestEvaluation.totalPetitions}건 일치 · {new Date(accuracyHistory.latestEvaluation.createdAt).toLocaleString('ko-KR')}</p>
+                <p style={{ margin: '10px 0', color: '#66766e' }}>{accuracyHistory.latestEvaluation.evaluationContext?.note || '기존 측정 이력입니다. 평가 방식은 해당 실행 기록을 확인하세요.'}</p>
+                <p>모델: {String(accuracyHistory.latestEvaluation.evaluationContext?.modelName || "저장된 배정 평가")} · 추론 실패 {String(accuracyHistory.latestEvaluation.evaluationContext?.failedRows ?? 0)}건</p>
+                <p>정답지: {accuracyHistory.latestEvaluation.evaluationContext?.datasetName || '기존 평가'} · 형식 제외 {String(accuracyHistory.latestEvaluation.evaluationContext?.invalidRows ?? '—')} · 미일치 {String(accuracyHistory.latestEvaluation.evaluationContext?.unmatchedRows ?? '—')} · 중복 후보 {String(accuracyHistory.latestEvaluation.evaluationContext?.ambiguousRows ?? '—')}</p>
+                <table style={{ width: '100%', marginTop: 16 }}><thead><tr><th>정답 부서</th><th>평가 건수</th><th>일치 건수</th><th>일치율</th></tr></thead><tbody>{(accuracyHistory.latestEvaluation.departmentResults || []).map((r:any)=><tr key={r.department}><td>{r.department}</td><td>{r.total}</td><td>{r.correct}</td><td>{Number(r.accuracy).toFixed(2)}%</td></tr>)}</tbody></table>
+              </div> : <div style={{ padding: 20, background: '#fff', border: '1px solid #E5E7EB', borderRadius: 8 }}>측정 이력이 없습니다. 데이터 관리에서 정답지를 등록한 후 평가하세요. 외부 스크립트로 실행한 결과는 이 화면에 자동 등록되지 않습니다.</div>}
             </div>
           </TabsContent>
 
@@ -2800,7 +2508,7 @@ export default function AdminDashboard() {
                   <CollapsibleContent>
                     <div style={{ padding: "0 24px 24px", borderTop: "1px solid #F3F4F6" }}>
                       <div style={{ paddingTop: 16 }}>
-                        <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 16 }}>정확도 평가를 위한 정답지를 업로드합니다.</div>
+                        <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 16 }}>정답지로 저장된 부서 배정을 평가합니다. 민원번호·정답부서 또는 민원제목명·민원내용·민원담당부서 열을 등록하세요. 미일치·중복 후보 행은 분모에서 제외합니다.</div>
 
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 20 }}>
                   {/* 왼쪽: 형식 안내 */}

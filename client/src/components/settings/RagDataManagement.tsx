@@ -12,11 +12,11 @@ const FF = '"Pretendard GOV Variable","Pretendard GOV",-apple-system,BlinkMacSys
 
 interface RagData {
   id: string;
-  filename: string;
+  fileName: string;
   department: string;
   category: string;
-  uploadedAt: string;
-  fileSize: number;
+  createdAt: string;
+  fileSize: number | string;
 }
 
 export default function RagDataManagement() {
@@ -60,8 +60,8 @@ export default function RagDataManagement() {
     const file = e.target.files?.[0];
     setUploadError(null);
     if (!file) { setSelectedFile(null); return; }
-    if (!file.name.toLowerCase().endsWith(".pdf")) {
-      setUploadError("PDF 파일만 업로드할 수 있습니다.");
+    if (!/\.(pdf|csv|xlsx)$/i.test(file.name)) {
+      setUploadError("PDF, CSV, XLSX 파일을 등록하세요. XLS는 XLSX로 변환하세요.");
       setSelectedFile(null);
       e.target.value = "";
       return;
@@ -72,7 +72,7 @@ export default function RagDataManagement() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedFile) {
-      toast({ title: "파일 선택 필요", description: "업로드할 PDF 파일을 선택해주세요.", variant: "destructive" });
+      toast({ title: "파일 선택 필요", description: "업로드할 PDF·CSV·XLSX 파일을 선택해주세요.", variant: "destructive" });
       return;
     }
     if (!formData.department || !formData.category) {
@@ -158,7 +158,7 @@ export default function RagDataManagement() {
                   <td style={{ padding: "12px 12px", fontSize: 14, color: "#374151", textAlign: "center" }}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
                       <FileText style={{ width: 14, height: 14, color: "#16654E", flexShrink: 0 }} />
-                      <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{data.filename}</span>
+                      <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{data.fileName}</span>
                     </div>
                   </td>
                   <td style={{ padding: "12px 12px", fontSize: 14, textAlign: "center" }}>
@@ -167,8 +167,8 @@ export default function RagDataManagement() {
                   <td style={{ padding: "12px 12px", fontSize: 14, textAlign: "center" }}>
                     <span style={{ display: "inline-block", padding: "2px 10px", border: "1px solid #BFDBFE", borderRadius: 99, fontSize: 12, color: "#16654E", backgroundColor: "#EFF6FF", fontWeight: 500 }}>{data.category}</span>
                   </td>
-                  <td style={{ padding: "12px 12px", fontSize: 14, color: "#6B7280", textAlign: "center" }}>{fmtSize(data.fileSize)}</td>
-                  <td style={{ padding: "12px 12px", fontSize: 14, color: "#6B7280", textAlign: "center" }}>{new Date(data.uploadedAt).toLocaleDateString("ko-KR")}</td>
+                  <td style={{ padding: "12px 12px", fontSize: 14, color: "#6B7280", textAlign: "center" }}>{fmtSize(Number(data.fileSize))}</td>
+                  <td style={{ padding: "12px 12px", fontSize: 14, color: "#6B7280", textAlign: "center" }}>{new Date(data.createdAt).toLocaleDateString("ko-KR")}</td>
                 </tr>
               ))}
             </tbody>
@@ -184,16 +184,16 @@ export default function RagDataManagement() {
           </DialogHeader>
           <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 18, marginTop: 8 }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              <label style={{ fontSize: 14, fontWeight: 600, color: "#374151" }}>PDF 파일 *</label>
+              <label style={{ fontSize: 14, fontWeight: 600, color: "#374151" }}>파일 (PDF · CSV · XLSX) *</label>
               <input
                 id="file"
                 type="file"
-                accept=".pdf"
+                accept=".pdf,.csv,.xlsx"
                 onChange={handleFileChange}
                 data-testid="input-file"
                 style={{ fontSize: 14, color: "#374151", fontFamily: FF, padding: "6px 0" }}
               />
-              <span style={{ fontSize: 12, color: "#9CA3AF" }}>PDF 파일만 업로드 가능합니다. 이미지로 저장된 PDF는 지원하지 않습니다.</span>
+              <span style={{ fontSize: 12, color: "#9CA3AF" }}>PDF(50MB), CSV·XLSX(20MB)를 지원합니다. 표 파일은 첫 행에 중복 없는 열 이름, 둘째 행부터 내용을 작성하세요. XLSX는 표시된 모든 시트를 읽으며 수식은 저장된 계산값을 사용합니다. 이미지 PDF는 OCR이 필요합니다.</span>
               {selectedFile && (
                 <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", background: "#F9FAFB", border: "1px solid #E5E7EB", borderRadius: 6 }}>
                   <FileText style={{ width: 15, height: 15, color: "#16654E", flexShrink: 0 }} />

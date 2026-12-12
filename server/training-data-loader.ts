@@ -4,7 +4,7 @@ import { type ResponseTemplate, type InsertResponseTemplate } from "../shared/sc
 import { generateTextEmbedding } from "./similarity-search";
 import { randomUUID } from "crypto";
 import { parse as csvParse } from 'csv-parse/sync';
-import * as iconv from 'iconv-lite';
+import iconv from 'iconv-lite';
 import { getAllVocTemplates, type VocTemplateData } from "../shared/voc-standard-templates";
 
 // 학습 데이터 캐시

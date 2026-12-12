@@ -50,7 +50,7 @@ function modelLabel(type: string) {
   const map: Record<string, string> = {
     lstm: 'LSTM',
     kobert: 'KoBERT',
-    embedding: '임베딩',
+    embedding: '검색 벡터 등록',
     voc_embedding: 'VOC 임베딩',
     unknown: '범용 모델',
   };
@@ -358,7 +358,7 @@ export default function TrainingDashboard() {
 
       {/* 통계 카드 */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 10, marginBottom: 20 }}>
-        <StatCard icon={BarChart3}     label="총 학습 이력"   value={history.length}                     sub="최근 20개 보관"         color="#16654E" />
+        <StatCard icon={BarChart3}     label="학습·벡터 등록 이력"   value={history.length}                     sub="현재 서버 기동 후 최근 20개"         color="#16654E" />
         <StatCard icon={CheckCircle2}  label="완료"           value={completedCount}                      sub={`실패 ${failedCount}건`}  color="#059669" />
         <StatCard icon={Clock}         label="평균 소요"       value={avgDuration ? formatDuration(avgDuration) : '-'} sub="완료 건 기준"   color="#7C3AED" />
         <StatCard icon={TrendingUp}    label="최고 정확도"     value={bestAccuracy !== null ? (bestAccuracy * 100).toFixed(1) + '%' : '-'} sub="전체 이력 최대" color="#D97706" />

@@ -2,11 +2,12 @@ import { MilvusClient, DataType, MetricType, IndexType } from '@zilliz/milvus2-s
 import { localLLM } from "./local-llm";
 import * as fs from 'fs';
 import { Worker } from 'worker_threads';
-import * as iconv from 'iconv-lite';
+import iconv from 'iconv-lite';
 import { parse as csvParse } from 'csv-parse/sync';
 import { splitRagChunks } from './rag-chunks';
 import { createHash } from 'node:crypto';
 import { readVocVectorSnapshot, writeVocVectorSnapshot } from './voc-vector-snapshot';
+import { LocalRagStore } from './local-rag-store';
 
 export interface PetitionVector {
   id: string;
@@ -126,6 +127,7 @@ const FALLBACK_VECTORS_BINARY_PATH = './data/fallback_vectors.bin';
 const VOC_CASE_SNAPSHOT_PATH = './data/voc_case_vectors.jsonl';
 
 export class MilvusVectorStore {
+  private documentStore = new LocalRagStore();
   private client: MilvusClient | null = null;
   private clientConfig: any;
   private collectionName = 'korean_petitions';
@@ -1610,9 +1612,15 @@ export class MilvusVectorStore {
     category: string,
     fileName: string
   ): Promise<{ success: boolean; count: number; error?: string }> {
+    await this.initialize();
     if (this.isFallbackMode) {
-      console.warn('[milvus-vector-store] Cannot upsert RAG chunks in fallback mode');
-      return { success: false, count: 0, error: 'Milvus not available' };
+      try {
+        const rows = [];
+        for (const chunk of splitRagChunks(chunks)) rows.push({ id: `${ragDataId}_${chunk.chunkIndex}`, ragDataId,
+          ...chunk, department, category, fileName, embedding: await this.generateEmbedding(chunk.text) });
+        await this.documentStore.upsert(rows, localLLM.getLoadedModelName(), this.embeddingDimension);
+        return { success: true, count: rows.length };
+      } catch (error) { return { success: false, count: 0, error: String(error) }; }
     }
 
     try {
@@ -1659,8 +1667,10 @@ export class MilvusVectorStore {
   }
 
   async deleteRagChunksByDataId(ragDataId: string): Promise<{ success: boolean; error?: string }> {
+    await this.initialize();
     if (this.isFallbackMode) {
-      return { success: false, error: 'Milvus not available; document deletion was not confirmed' };
+      try { await this.documentStore.remove(ragDataId, localLLM.getLoadedModelName(), this.embeddingDimension); return { success: true }; }
+      catch (error) { return { success: false, error: String(error) }; }
     }
 
     try {
@@ -1701,9 +1711,10 @@ export class MilvusVectorStore {
     text: string;
     similarity: number;
   }>> {
+    await this.initialize();
     if (this.isFallbackMode) {
-      console.warn('[milvus-vector-store] Cannot search RAG chunks in fallback mode');
-      return [];
+      try { return await this.documentStore.search(await this.generateEmbedding(query), localLLM.getLoadedModelName(), this.embeddingDimension, options); }
+      catch (error) { console.error('[RAG Local Search]', error); return []; }
     }
 
     try {

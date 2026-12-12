@@ -216,6 +216,7 @@ export const answerKeys = pgTable("answer_keys", {
 
 // 정확도 히스토리 - 정확도 측정 기록
 export const accuracyHistory = pgTable("accuracy_history", {
+  evaluationContext: jsonb("evaluation_context").$type<Record<string, unknown>>(),
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   measurementType: text("measurement_type").notNull(), // "initial" 또는 "after_training"
   overallAccuracy: text("overall_accuracy").notNull(), // 전체 정확도
