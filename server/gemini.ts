@@ -1,4 +1,5 @@
 import { localLLM } from "./local-llm";
+import {ANSWER_POLICY_VERSION,exactPolicyAnswer,guardDraftActions} from './answer-safety';
 import { buildVocGroundedPrompt, missingVocEvidenceReply } from './voc-grounded-prompt';
 import { fallbackLLM } from "./local-llm-fallback";
 import { retrievePetitionGrounding, getDepartmentRecommendation } from './milvus-vector-store';
@@ -54,6 +55,7 @@ function getLengthSpecificInstructions(length: string): string {
 
 // Explanation data interface
 export interface ExplanationData {
+  answerPolicy?: {version:string;mode:string;actionAssertionRemoved:boolean};
   similarCases: Array<{
     petitionNumber: string;
     title: string;
@@ -201,7 +203,7 @@ export async function generatePetitionResponse(
 
     // Retrieval and template content participate in the key so source changes
     // cannot reuse an answer grounded in an older knowledge base.
-    const cacheScope = JSON.stringify({ category, categoryHierarchy, similarContext, templateContext, models: modelsForCache });
+    const cacheScope = JSON.stringify({ policy:ANSWER_POLICY_VERSION, category, categoryHierarchy, similarContext, templateContext, models: modelsForCache });
     const cached = useResponseCache ? getCachedResponse(petitionContent, department, tone, length, cacheScope) : null;
     if (cached?.analysis && cached.explanationData) {
       return structuredClone({ response: cached.response, analysis: cached.analysis, explanationData: cached.explanationData });
@@ -239,10 +241,13 @@ JSON 형식으로만 응답해주세요.`;
     // 폐쇄망 LLM 체인: vLLM → Ollama → VOC 유사도 폴백 → 기본 답변
     // (vLLM/Ollama는 localLLM.generateText 내부에서 순서대로 시도)
     let response: string;
+    let generationMode='generated';
     let cacheableAnswer = true;
     try {
       console.log("[petition-llm] 오프라인 LLM으로 민원 답변 생성 중...");
-      response = await localLLM.generateText(responsePrompt, maxTokens);
+      const policy = exactPolicyAnswer(petitionContent, department, grounding.cases, grounding.documents.length);
+      if(policy)generationMode='exact-policy';
+      response = policy || await localLLM.generateText(responsePrompt, maxTokens);
       if (!response || !response.trim()) {
         throw new Error("LLM 응답이 비어 있습니다.");
       }
@@ -260,13 +265,19 @@ JSON 형식으로만 응답해주세요.`;
       }
     }
 
+    const guarded = guardDraftActions(response);
+    response = guarded.content;
+
     // ── V3: 응답 캐시 저장 ──────────────────────────────────────
 
 
     // Generate analysis using local LLM  
+    const metadata = typeof localLLM.analyzePetitionMetadata === 'function'
+      ? localLLM.analyzePetitionMetadata(petitionContent) : null;
     const [sentimentAttempt, urgencyAttempt] = await Promise.allSettled([
-      localLLM.analyzeSentiment(petitionContent), localLLM.assessUrgency(petitionContent),
-    ]);
+      metadata ? metadata.then(m=>m.sentiment) : localLLM.analyzeSentiment(petitionContent),
+      metadata ? metadata.then(m=>m.urgency) : localLLM.assessUrgency(petitionContent),
+    ] as const);
     const sentimentResult = sentimentAttempt.status === 'fulfilled' ? sentimentAttempt.value : { sentiment: '중립', confidence: 0 };
     const urgency = urgencyAttempt.status === 'fulfilled' ? urgencyAttempt.value : '보통';
     
@@ -285,6 +296,7 @@ JSON 형식으로만 응답해주세요.`;
     
     // Build explanation data
     const explanationData: ExplanationData = {
+      answerPolicy:{version:ANSWER_POLICY_VERSION,mode:generationMode,actionAssertionRemoved:guarded.changed},
       similarCases: similarPetitions.map(p => ({
         petitionNumber: p.petitionNumber || '알 수 없음',
         title: p.title,
