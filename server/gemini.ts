@@ -1,5 +1,7 @@
 import { localLLM } from "./local-llm";
 import {ANSWER_POLICY_VERSION,exactPolicyAnswer,guardDraftActions} from './answer-safety';
+import {generateStagedAnswer,STAGED_VERSION} from './staged-answer';
+import {OllamaClient} from './ollama-client';
 import { buildVocGroundedPrompt, missingVocEvidenceReply } from './voc-grounded-prompt';
 import { fallbackLLM } from "./local-llm-fallback";
 import { retrievePetitionGrounding, getDepartmentRecommendation } from './milvus-vector-store';
@@ -55,6 +57,8 @@ function getLengthSpecificInstructions(length: string): string {
 
 // Explanation data interface
 export interface ExplanationData {
+  stagedGeneration?: Awaited<ReturnType<typeof generateStagedAnswer>>['trace'];
+  stagedGenerationIncomplete?:boolean;
   answerPolicy?: {version:string;mode:string;actionAssertionRemoved:boolean};
   similarCases: Array<{
     petitionNumber: string;
@@ -203,7 +207,8 @@ export async function generatePetitionResponse(
 
     // Retrieval and template content participate in the key so source changes
     // cannot reuse an answer grounded in an older knowledge base.
-    const cacheScope = JSON.stringify({ policy:ANSWER_POLICY_VERSION, category, categoryHierarchy, similarContext, templateContext, models: modelsForCache });
+    const stagedEnabled=process.env.VOC_STAGED_RESPONSE==='true'&&!!process.env.MINON_MODEL&&useResponseCache;
+    const cacheScope = JSON.stringify({ staged:stagedEnabled?STAGED_VERSION:false,policy:ANSWER_POLICY_VERSION, category, categoryHierarchy, similarContext, templateContext, models: modelsForCache });
     const cached = useResponseCache ? getCachedResponse(petitionContent, department, tone, length, cacheScope) : null;
     if (cached?.analysis && cached.explanationData) {
       return structuredClone({ response: cached.response, analysis: cached.analysis, explanationData: cached.explanationData });
@@ -242,12 +247,19 @@ JSON 형식으로만 응답해주세요.`;
     // (vLLM/Ollama는 localLLM.generateText 내부에서 순서대로 시도)
     let response: string;
     let generationMode='generated';
+    let staged:Awaited<ReturnType<typeof generateStagedAnswer>>|undefined;
     let cacheableAnswer = true;
     try {
       console.log("[petition-llm] 오프라인 LLM으로 민원 답변 생성 중...");
       const policy = exactPolicyAnswer(petitionContent, department, grounding.cases, grounding.documents.length);
       if(policy)generationMode='exact-policy';
-      response = policy || await localLLM.generateText(responsePrompt, maxTokens);
+      if(policy&&!stagedEnabled)response=policy;
+      else if(stagedEnabled){
+        const client=new OllamaClient(process.env.OLLAMA_HOST,process.env.OLLAMA_MODEL||'qwen2.5:3b');
+        staged=await generateStagedAnswer({question:petitionContent,department,cases:grounding.cases,documents:grounding.documents,templateText:templateContext,exactPolicy:policy||undefined},
+          (prompt,tokens)=>client.generateDetailed(prompt,{num_predict:tokens,num_ctx:4096,num_gpu:0,temperature:0.2}));
+        response=staged.response;generationMode=STAGED_VERSION;cacheableAnswer=!staged.incomplete;
+      }else response=await localLLM.generateText(responsePrompt, maxTokens);
       if (!response || !response.trim()) {
         throw new Error("LLM 응답이 비어 있습니다.");
       }
@@ -297,6 +309,7 @@ JSON 형식으로만 응답해주세요.`;
     // Build explanation data
     const explanationData: ExplanationData = {
       answerPolicy:{version:ANSWER_POLICY_VERSION,mode:generationMode,actionAssertionRemoved:guarded.changed},
+      ...(staged?{stagedGeneration:staged.trace,stagedGenerationIncomplete:staged.incomplete}:{}),
       similarCases: similarPetitions.map(p => ({
         petitionNumber: p.petitionNumber || '알 수 없음',
         title: p.title,

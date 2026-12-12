@@ -8,6 +8,7 @@ export interface OllamaResponse {
   created_at: string;
   response: string;
   done: boolean;
+  done_reason?: string;
   context?: number[];
   total_duration?: number;
   load_duration?: number;
@@ -25,6 +26,7 @@ export interface OllamaRequest {
     temperature?: number;
     top_p?: number;
     num_predict?: number;
+    num_gpu?: number;
     stop?: string[];
     // V3 CPU 최적화 파라미터
     num_ctx?: number;
@@ -168,15 +170,17 @@ export class OllamaClient {
   /**
    * Generate text using Ollama
    */
-  async generateText(
+  async generateDetailed(
     prompt: string,
     options: {
       temperature?: number;
       top_p?: number;
       num_predict?: number;
       stop?: string[];
+      num_ctx?: number;
+      num_gpu?: number;
     } = {}
-  ): Promise<string> {
+  ): Promise<OllamaResponse> {
     // Check if Ollama is available
     if (!(await this.healthCheck())) {
       throw new Error('Ollama is not available');
@@ -195,6 +199,8 @@ export class OllamaClient {
         options: {
           // V3: CPU 최적화 기본값 적용 후 호출자 옵션으로 덮어쓰기
           ...CPU_OPTIMIZED_OPTIONS,
+          ...(options.num_ctx ? {num_ctx:options.num_ctx} : {}),
+          ...(options.num_gpu !== undefined ? {num_gpu:options.num_gpu} : {}),
           num_predict: options.num_predict ?? 600,
           stop: options.stop,
           temperature: options.temperature ?? CPU_OPTIMIZED_OPTIONS.temperature,
@@ -222,7 +228,7 @@ export class OllamaClient {
       }
       
       console.log(`[ollama] ✓ Generated ${data.response.length} characters in ${(data.total_duration || 0) / 1000000}ms`);
-      return data.response.trim();
+      return data;
       
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') {
@@ -230,6 +236,10 @@ export class OllamaClient {
       }
       throw error;
     }
+  }
+
+  async generateText(prompt:string, options:Parameters<OllamaClient['generateDetailed']>[1]={}):Promise<string> {
+    return (await this.generateDetailed(prompt,options)).response.trim();
   }
 
   /**

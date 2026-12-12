@@ -111,6 +111,7 @@ docker-compose.override.yml
 scripts/
 !scripts/
 scripts/*
+!scripts/verify-cpu-sections.ts
 !scripts/install-minon.sh
 !scripts/migrations/
 scripts/migrations/*
