@@ -1132,6 +1132,7 @@ export class MilvusVectorStore {
 
   // Fallback department search using pre-normalized flat index (fast)
   private async searchSimilarByDepartmentFallback(query: string, preferredDepartment?: string, limit: number = 5): Promise<PetitionVector[]> {
+    if(!this.preNormedEmbeddings)this.buildPreNormedIndex();
     const key=(preferredDepartment||'')+'\0'+query.normalize('NFKC').replace(/\s+/g,' ').trim();
     const exact=this.exactQuestions.get(key);
     if(exact?.length){const ambiguous=new Set(exact.map(v=>(v.response||'').normalize('NFKC').replace(/\s+/g,' ').trim())).size>1;
