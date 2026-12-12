@@ -12,9 +12,10 @@ export function guardDraftActions(answer:string) {
 }
 /** Only verbatim, unambiguous policy answers to the exact same question qualify.
  * Near matches always use the normal generator. Gold files are never inputs here. */
-export function exactPolicyAnswer(question:string,department:string,cases:Array<{content:string;department:string;response?:string}>,documents:number) {
+export function exactPolicyAnswer(question:string,department:string,cases:Array<{content:string;department:string;response?:string;exactQuestionAmbiguous?:boolean}>,documents:number) {
  if(documents)return null;
  const matches=cases.filter(c=>c.department===department&&normalize(c.content)===normalize(question)&&c.response?.trim());
+ if(matches.some(c=>c.exactQuestionAmbiguous))return null;
  if(!matches.length||new Set(matches.map(c=>normalize(c.response!))).size!==1)return null;
  const answer=matches[0].response!.trim();
  const identityProbe=answer.replace(/(?:직접|해당)\s+고객님/g,'고객님');

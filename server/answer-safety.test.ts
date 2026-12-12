@@ -16,4 +16,5 @@ test('only exact, unambiguous policy evidence can bypass generation',()=>{
  for(const response of ['접수를 완료했습니다.','홍길동 고객님 안녕하십니까.','담당 연락처는 02-1234-5678 입니다.'])assert.equal(exactPolicyAnswer(c.content,c.department,[{...c,response}],0),null);
  assert.equal(exactPolicyAnswer(c.content,c.department,[c,{...c,response:'다른 정책 안내 내용입니다.'}],0),null);
  assert.equal(exactPolicyAnswer(c.content,c.department,[c],1),null);
+ assert.equal(exactPolicyAnswer(c.content,c.department,[{...c,exactQuestionAmbiguous:true}],0),null);
 });

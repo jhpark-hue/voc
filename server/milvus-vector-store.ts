@@ -11,6 +11,7 @@ import { LocalRagStore } from './local-rag-store';
 import { rankDepartmentNeighbors } from './department-neighbor-ranking';
 
 export interface PetitionVector {
+  exactQuestionAmbiguous?: boolean;
   id: string;
   petitionNumber: string;
   title: string;
@@ -138,6 +139,7 @@ export class MilvusVectorStore {
   private vectorCount: number = 0;
   private isFallbackMode: boolean = false;
   private fallbackVectors: PetitionVector[] = [];
+  private exactQuestions = new Map<string, PetitionVector[]>();
   private fallbackVectorsDirty: boolean = false;
   private fallbackSaveTimeout: NodeJS.Timeout | null = null;
   private preNormedEmbeddings: Float64Array | null = null;
@@ -1130,6 +1132,10 @@ export class MilvusVectorStore {
 
   // Fallback department search using pre-normalized flat index (fast)
   private async searchSimilarByDepartmentFallback(query: string, preferredDepartment?: string, limit: number = 5): Promise<PetitionVector[]> {
+    const key=(preferredDepartment||'')+'\0'+query.normalize('NFKC').replace(/\s+/g,' ').trim();
+    const exact=this.exactQuestions.get(key);
+    if(exact?.length){const ambiguous=new Set(exact.map(v=>(v.response||'').normalize('NFKC').replace(/\s+/g,' ').trim())).size>1;
+      return exact.slice(0,limit).map(v=>({...v,similarity:1,exactQuestionAmbiguous:ambiguous}));}
     const queryEmbedding = await this.generateEmbedding(query);
     const topK = this.getTopKFast(queryEmbedding, limit, preferredDepartment);
 
@@ -1449,6 +1455,8 @@ export class MilvusVectorStore {
   }
 
   private buildPreNormedIndex(): void {
+    this.exactQuestions.clear();
+    for(const vector of this.fallbackVectors){const key=vector.department+'\0'+vector.content.normalize('NFKC').replace(/\s+/g,' ').trim();const group=this.exactQuestions.get(key)||[];group.push(vector);this.exactQuestions.set(key,group);}
     const N = this.fallbackVectors.length;
     if (N === 0) { this.preNormedEmbeddings = null; return; }
     const D = this.fallbackVectors[0].embedding.length;

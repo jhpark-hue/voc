@@ -43,8 +43,17 @@ test('a weak nearest neighbor requires review even with unanimous votes', () => 
   assert.equal(rank([n('A', .3, '약한 문의')])?.needsReview, true);
 });
 
-import { getDepartmentRecommendation, milvusVectorStore } from './milvus-vector-store';
+import { getDepartmentRecommendation, milvusVectorStore, MilvusVectorStore } from './milvus-vector-store';
 import { localLLM } from './local-llm';
+
+test('exact RAG lookup avoids reembedding and preserves conflicts beyond result limit',async()=>{
+ const store:any=new MilvusVectorStore();
+ store.fallbackVectors=[{id:'a',department:'승무처',content:'보험 접수',response:'첫 번째 정책',embedding:[1,0]}, {id:'b',department:'승무처',content:'보험 접수',response:'상충하는 정책',embedding:[0,1]}];
+ store.buildPreNormedIndex();store.generateEmbedding=async()=>{throw Error('Unnecessary reembedding');};
+ const rows=await store.searchSimilarByDepartmentFallback('보험   접수','승무처',1);
+ assert.equal(rows.length,1);assert.equal(rows[0].exactQuestionAmbiguous,true);
+ assert.equal(store.exactQuestions.has('다른부서\0보험 접수'),false);
+});
 
 test('configured MINON uses raw neighbors without invoking legacy keyword classification', async t => {
   const previousModel = process.env.MINON_MODEL;
