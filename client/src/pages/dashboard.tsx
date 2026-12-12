@@ -161,7 +161,7 @@ export default function Dashboard() {
   });
 
   // 지식 그래프 데이터 가져오기 (Lazy Loading - 지식 그래프 탭 활성화 시에만)
-  const { data: knowledgeGraphData, isLoading: knowledgeGraphLoading, refetch: refetchKnowledgeGraph } = useQuery<{
+  const { data: knowledgeGraphData, isLoading: knowledgeGraphLoading, isError: knowledgeGraphError, isFetching: knowledgeGraphFetching, refetch: refetchKnowledgeGraph } = useQuery<{
     success: boolean;
     data: {
       nodes: any[];
@@ -1310,7 +1310,8 @@ export default function Dashboard() {
               {/* 타이틀 + 설명 */}
               <div style={{ marginBottom: 16 }}>
                 <div style={{ fontSize: 17, fontWeight: 700, color: "#111827", marginBottom: 4 }}>민원 연관 관계 시각화</div>
-                <div style={{ fontSize: 13, color: "#6B7280" }}>항목을 클릭하여 상세 정보 확인, 드래그하여 위치 조정, 마우스 휠로 확대/축소하세요.</div>
+                <div style={{ fontSize: 13, color: "#6B7280" }}>부서·키워드·처리 단계 사이의 집계 관계를 탐색합니다. 검색하거나 항목을 선택해 연결의 맥락을 확인하세요.</div>
+                <button type="button" onClick={() => refetchKnowledgeGraph()} disabled={knowledgeGraphFetching} style={{ marginTop: 10, padding: '6px 10px', border: '1px solid #d5e4da', borderRadius: 6, background: '#f5faf7', color: '#327257', fontSize: 12, cursor: 'pointer' }}>{knowledgeGraphFetching ? '데이터 불러오는 중…' : '연관 데이터 새로고침'}</button>
               </div>
               {knowledgeGraphLoading ? (
                 <div style={{ height: 600, display: "flex", alignItems: "center", justifyContent: "center", color: "#9CA3AF", fontSize: 15 }}>
@@ -1319,32 +1320,16 @@ export default function Dashboard() {
                     <div>그래프 데이터 로딩 중...</div>
                   </div>
                 </div>
+              ) : knowledgeGraphError ? (
+                <div role="alert" style={{ padding: '64px 20px', textAlign: 'center', color: '#7c5448', fontSize: 14 }}>연관 관계 데이터를 불러오지 못했습니다. 위의 새로고침 버튼으로 다시 시도해 주세요.</div>
               ) : knowledgeGraphNodes.length > 0 ? (
                 <>
-                  {/* 범례 */}
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginBottom: 16 }}>
-                    {[
-                      { label: "민원유형",     color: "#3B82F6", count: knowledgeGraphData?.data?.metadata?.node_types?.petition_type },
-                      { label: "부서",         color: "#10B981", count: knowledgeGraphData?.data?.metadata?.node_types?.department },
-                      { label: "민원 키워드",   color: "#F59E0B", count: knowledgeGraphData?.data?.metadata?.node_types?.keyword },
-                      { label: "민원 처리 기준", color: "#8B5CF6", count: knowledgeGraphData?.data?.metadata?.node_types?.regulation },
-                      { label: "민원 처리 단계", color: "#EF4444", count: knowledgeGraphData?.data?.metadata?.node_types?.process_step },
-                      { label: "지역",          color: "#14B8A6", count: knowledgeGraphData?.data?.metadata?.node_types?.location },
-                    ].map(({ label, color, count }) => (
-                      <div key={label} style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13, color: "#6B7280" }}>
-                        <span style={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: color, display: "inline-block", flexShrink: 0 }} />
-                        {label} ({count ?? 0})
-                      </div>
-                    ))}
-                  </div>
                   {/* 그래프 — overflow 없이 직접 렌더링 */}
                   <KnowledgeGraph
                     nodes={knowledgeGraphNodes}
                     links={knowledgeGraphLinks}
                     width={graphWidth}
                     height={700}
-                    onNodeClick={() => {}}
-                    onLinkClick={() => {}}
                   />
                 </>
               ) : (
