@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import { storage } from "./storage";
 import { evaluateAssignments } from "./assignment-evaluation";
 import { evaluateCurrentClassifier } from "./current-model-evaluation";
+import { MINON_CLASSIFIER_VERSION } from "./department-neighbor-ranking";
 import { z } from "zod";
 import * as fs from "fs";
 import * as path from "path";
@@ -362,7 +363,10 @@ export async function handleMeasureAccuracy(req: Request, res: Response) {
     const result = await evaluateCurrentClassifier(records, limit, getDepartmentRecommendation);
     if (!result.totalPetitions) return res.status(400).json({ success: false, message: '민원내용과 정답 부서가 있는 평가 행이 없습니다.', ...result });
     const processingTimeMs = Math.round(performance.now() - start);
-    const evaluationContext = { method: 'current_model_sample', datasetHash: createHash('sha256').update(text).digest('hex'), pipeline: '키워드·벡터·폴백을 포함한 운영 부서 추천', modelName: localLLM.getLoadedModelName(), datasetName: key.name, ...result, departmentResults: undefined, note: '질문만 현재 부서 분류 파이프라인에 전달한 고정 표본 평가입니다. 정답 부서는 채점에만 사용합니다. 검색·학습 데이터와의 중복이 있어 일반화 정확도나 외부 전수 평가로 해석하지 마세요.' };
+    const evaluationContext = { method: 'current_model_sample', datasetHash: createHash('sha256').update(text).digest('hex'),
+      classificationVersion: process.env.MINON_MODEL ? MINON_CLASSIFIER_VERSION : 'legacy-keyword-vector',
+      pipeline: process.env.MINON_MODEL ? 'MINON 원시 코사인 검색·중복 제거·거리 가중 5-NN' : '키워드·벡터·폴백을 포함한 운영 부서 추천',
+      modelName: localLLM.getLoadedModelName(), datasetName: key.name, ...result, departmentResults: undefined, note: '질문만 현재 부서 분류 파이프라인에 전달한 고정 표본 평가입니다. 정답 부서는 채점에만 사용합니다. 검색·학습 데이터와의 중복이 있어 일반화 정확도나 외부 전수 평가로 해석하지 마세요.' };
     await storage.createAccuracyHistory({ measurementType: 'current_model', overallAccuracy: result.overallAccuracy.toFixed(2), totalPetitions: String(result.totalPetitions), totalCorrect: String(result.totalCorrect), departmentResults: result.departmentResults, processingTimeMs: String(processingTimeMs), evaluationContext });
     return res.json({ success: true, ...result, processingTimeMs, evaluationContext });
   } catch (error) { return res.status(500).json({ success: false, message: error instanceof Error ? error.message : '현재 모델 평가에 실패했습니다.' }); }

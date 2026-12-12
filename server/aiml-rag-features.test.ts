@@ -46,6 +46,13 @@ test('Conflicting gold labels for the same question are excluded from current-mo
  let called=0;const result=await evaluateCurrentClassifier([{content:'동일 질문',부서:'A'},{content:'동일 질문',부서:'B'}],100,async()=>{called++;return {department:'A'};});
  assert.equal(result.ambiguousQuestions,1);assert.equal(result.totalPetitions,0);assert.equal(called,0);
 });
+
+test('Current-model cohort hash is stable across input ordering and classifier changes',async()=>{
+ const rows=[{content:'첫 질문',부서:'A'},{content:'다음 질문',부서:'B'}];
+ const before=await evaluateCurrentClassifier(rows,100,async()=>({department:'A'}));
+ const after=await evaluateCurrentClassifier([...rows].reverse(),100,async()=>({department:'B'}));
+ assert.match(before.sampleHash,/^[a-f0-9]{64}$/);assert.equal(before.sampleHash,after.sampleHash);
+});
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {extractRagTable} from './rag-table';

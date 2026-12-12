@@ -8,6 +8,7 @@ import { splitRagChunks } from './rag-chunks';
 import { createHash } from 'node:crypto';
 import { readVocVectorSnapshot, writeVocVectorSnapshot } from './voc-vector-snapshot';
 import { LocalRagStore } from './local-rag-store';
+import { rankDepartmentNeighbors } from './department-neighbor-ranking';
 
 export interface PetitionVector {
   id: string;
@@ -1028,6 +1029,18 @@ export class MilvusVectorStore {
     }
   }
 
+  /** Department assignment must use raw cosine values without lexical bonuses.
+   * Answer retrieval retains its existing keyword-enriched ranking separately.
+   */
+  async searchDepartmentNeighbors(query: string, limit = 30): Promise<PetitionVector[]> {
+    if (!this.isInitialized) await this.initialize();
+    if (!this.isFallbackMode) return this.searchSimilar(query, limit);
+    const embedding = await this.generateEmbedding(query);
+    return this.getTopKFast(embedding, limit).map(({ idx, score }) => ({
+      ...this.fallbackVectors[idx], similarity: score,
+    }));
+  }
+
   // Fallback search using pre-normalized flat index (fast)
   private async searchSimilarFallback(query: string, limit: number = 5): Promise<PetitionVector[]> {
     const queryEmbedding = await this.generateEmbedding(query);
@@ -1963,7 +1976,14 @@ export async function getDepartmentRecommendation(query: string): Promise<{
   reasoning: string,
   collaborativeDepartments?: string[]
 }> {
-  
+  if (process.env.MINON_MODEL) {
+    const neighbors = await milvusVectorStore.searchDepartmentNeighbors(query);
+    const ranked = rankDepartmentNeighbors(neighbors);
+    // Do not silently assign a default department on model/index failures.
+    if (!ranked) throw new Error('MINON 분류 근거가 없습니다. 모델·검색 색인을 확인하고 담당자가 부서를 지정하세요.');
+    return ranked;
+  }
+
   try {
     // 키워드 기반 분류와 벡터/AI 분류를 병렬로 실행
     const [multiDeptClassification, keywordResult] = await Promise.all([

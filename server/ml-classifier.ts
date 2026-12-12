@@ -104,7 +104,7 @@ export async function getDepartmentRecommendationML(petitionContent: string) {
     const { getDepartmentRecommendation } = await import('./milvus-vector-store');
     const result = await getDepartmentRecommendation(petitionContent);
     return { ...result, collaborativeDepartments: result.collaborativeDepartments || [],
-      method: 'MINON vector + keyword recommendation' };
+      method: 'MINON distance-weighted nearest-neighbor recommendation' };
   }
   const mlResult = await classifyDepartmentML(petitionContent);
   
