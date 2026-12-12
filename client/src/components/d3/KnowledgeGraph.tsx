@@ -18,6 +18,7 @@ import {
   filterKnowledgeGraph,
 } from "./knowledge-graph-model";
 import "./knowledge-graph.css";
+import GraphRelatedPetitions from "./GraphRelatedPetitions";
 
 export type EntityType =
   | "petition_type"
@@ -51,6 +52,8 @@ export interface KnowledgeLink extends d3.SimulationLinkDatum<KnowledgeNode> {
   label?: string;
 }
 interface Props {
+  snapshotId?: string;
+  onRefreshGraph?: () => void;
   nodes: KnowledgeNode[];
   links: KnowledgeLink[];
   width?: number;
@@ -73,6 +76,8 @@ const PROPERTY_NAMES: Record<string, string> = {
 };
 
 export default function KnowledgeGraph({
+  snapshotId,
+  onRefreshGraph,
   nodes,
   links,
   width = 800,
@@ -93,6 +98,7 @@ export default function KnowledgeGraph({
   const [stageWidth, setStageWidth] = useState(width);
   const [zoomPercent, setZoomPercent] = useState(100);
   const detailRef = useRef<HTMLElement>(null);
+  const relatedRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null),
     svgRef = useRef<SVGSVGElement>(null);
   const selectedRef = useRef(selected);
@@ -706,6 +712,21 @@ export default function KnowledgeGraph({
                 {ENTITY_STYLES[selectedData.type].label}
               </span>
               <h3>{selectedData.label}</h3>
+              {(selectedData.type === "department" ||
+                selectedData.type === "keyword") && (
+                <button
+                  className="kg-related-jump"
+                  onClick={() => {
+                    relatedRef.current?.focus({ preventScroll: true });
+                    relatedRef.current?.scrollIntoView({
+                      block: "start",
+                      behavior: "auto",
+                    });
+                  }}
+                >
+                  관련 민원 목록 보기 ↓
+                </button>
+              )}
               <p className="kg-description">
                 {selectedData.description || "집계 관계에 포함된 항목입니다."}
               </p>
@@ -826,6 +847,18 @@ export default function KnowledgeGraph({
           )}
         </aside>
       </div>
+      {selectedData &&
+        (selectedData.type === "department" ||
+          selectedData.type === "keyword") && (
+          <div ref={relatedRef} tabIndex={-1} className="kg-related-target">
+            <GraphRelatedPetitions
+              key={`${snapshotId}:${selectedData.id}`}
+              node={selectedData}
+              snapshotId={snapshotId}
+              onRefreshGraph={onRefreshGraph}
+            />
+          </div>
+        )}
       <div className="kg-footnote">
         <span>
           항목 선택 · 드래그로 이동 · 휠/버튼으로 확대 · 빈 공간 클릭으로 선택

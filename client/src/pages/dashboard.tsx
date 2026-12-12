@@ -1326,6 +1326,8 @@ export default function Dashboard() {
                 <>
                   {/* 그래프 — overflow 없이 직접 렌더링 */}
                   <KnowledgeGraph
+                    snapshotId={knowledgeGraphData?.data?.metadata?.snapshot_id}
+                    onRefreshGraph={() => { refetchKnowledgeGraph(); }}
                     nodes={knowledgeGraphNodes}
                     links={knowledgeGraphLinks}
                     width={graphWidth}

@@ -8,6 +8,8 @@ import { milvusVectorStore } from './milvus-vector-store.js';
 import { EntityDetectionService } from './entity-detection.js';
 import { LocalLLM } from './local-llm.js';
 import pLimit from 'p-limit';
+import { randomUUID } from 'node:crypto';
+import { createGraphRelatedPetitionsRouter, graphPetitionFingerprint, type GraphPetitionIndex } from './graph-related-petitions';
 
 const router = Router();
 
@@ -24,6 +26,13 @@ interface CacheEntry<T> {
 }
 
 const CACHE_TTL = 10 * 60 * 1000; // 10분
+let graphPetitionIndex: GraphPetitionIndex | null = null;
+router.use(createGraphRelatedPetitionsRouter({
+  getPetitions: () => storage.getAllPetitions(),
+  getResponses: () => storage.getAllResponses(),
+  getIndex: () => graphPetitionIndex,
+  ttl: CACHE_TTL,
+}));
 const analyticsCache = new Map<string, CacheEntry<any>>();
 const knowledgeGraphCache = new Map<string, CacheEntry<any>>();
 const embeddingCache = new Map<string, number[]>();
@@ -1400,7 +1409,7 @@ router.get('/knowledge-graph', async (req, res) => {
     }
     
     // 데이터 해시 생성
-    const dataHash = generateDataHash(receivedPetitions) + `-${responses.length}`;
+    const dataHash = graphPetitionFingerprint(receivedPetitions, responses.map(r => r.petitionId));
     
     // 캐시 확인
     const cachedResult = checkCache(knowledgeGraphCache, 'knowledge-graph', dataHash);
@@ -1423,6 +1432,12 @@ router.get('/knowledge-graph', async (req, res) => {
     
     const nodes: any[] = [];
     const links: any[] = [];
+    const snapshotId = randomUUID();
+    const nodeMembers = new Map<string, Set<string>>();
+    const addMember = (nodeId: string, petitionId: string) => {
+      if (!nodeMembers.has(nodeId)) nodeMembers.set(nodeId, new Set());
+      nodeMembers.get(nodeId)!.add(petitionId);
+    };
     
     // 1. 부서 엔티티 추출
     const departmentMap = new Map<string, { count: number; respondedCount: number }>();
@@ -1431,6 +1446,7 @@ router.get('/knowledge-graph', async (req, res) => {
     for (const petition of receivedPetitions) {
       const dept = petition.department || '일반';
       const deptData = departmentMap.get(dept) || { count: 0, respondedCount: 0 };
+      addMember(`dept_${dept}`, petition.id);
       deptData.count++;
       
       // O(1) Set 조회로 성능 최적화
@@ -1493,6 +1509,7 @@ router.get('/knowledge-graph', async (req, res) => {
       for (const entity of entities) {
         const keyword = entity.text;
         if (keyword.length < 2) continue;
+        addMember(`kw_${keyword}`, petition.id);
         
         const kwData = keywordMap.get(keyword) || { count: 0, departments: new Set() };
         kwData.count++;
@@ -1737,6 +1754,7 @@ router.get('/knowledge-graph', async (req, res) => {
       nodes,
       links,
       metadata: {
+        snapshot_id: snapshotId,
         total_nodes: totalNodes,
         total_links: totalLinks,
         total_petitions: receivedPetitions.length,
@@ -1758,6 +1776,10 @@ router.get('/knowledge-graph', async (req, res) => {
     };
     
     // 캐시 저장
+    graphPetitionIndex = {
+      snapshotId, dataHash, createdAt: Date.now(), sampledCount: validPetitions.length,
+      members: new Map(nodes.filter(n => n.type === 'department' || n.type === 'keyword').map(n => [n.id, { label: n.label, type: n.type, ids: new Set(nodeMembers.get(n.id) || []) }])),
+    };
     setCache(knowledgeGraphCache, 'knowledge-graph', knowledgeGraph, dataHash);
     
     const duration = (Date.now() - startTime) / 1000;
