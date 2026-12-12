@@ -106,9 +106,9 @@ export default function RagDataManagement() {
         <button
           onClick={() => setShowAddForm(true)}
           data-testid="button-add-rag"
-          style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: "#2563EB", border: "none", borderRadius: 6, cursor: "pointer", fontFamily: FF, display: "flex", alignItems: "center", gap: 6 }}
+          style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: "#16654E", border: "none", borderRadius: 6, cursor: "pointer", fontFamily: FF, display: "flex", alignItems: "center", gap: 6 }}
           onMouseEnter={e => ((e.currentTarget as HTMLElement).style.background = "#1A56D3")}
-          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = "#2563EB")}
+          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = "#16654E")}
         >
           <Upload style={{ width: 15, height: 15 }} />
           데이터 추가
@@ -157,7 +157,7 @@ export default function RagDataManagement() {
                 >
                   <td style={{ padding: "12px 12px", fontSize: 14, color: "#374151", textAlign: "center" }}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
-                      <FileText style={{ width: 14, height: 14, color: "#246BEB", flexShrink: 0 }} />
+                      <FileText style={{ width: 14, height: 14, color: "#16654E", flexShrink: 0 }} />
                       <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{data.filename}</span>
                     </div>
                   </td>
@@ -165,7 +165,7 @@ export default function RagDataManagement() {
                     <span style={{ display: "inline-block", padding: "2px 10px", border: "1px solid #D1D5DB", borderRadius: 99, fontSize: 12, color: "#374151", fontWeight: 500 }}>{data.department}</span>
                   </td>
                   <td style={{ padding: "12px 12px", fontSize: 14, textAlign: "center" }}>
-                    <span style={{ display: "inline-block", padding: "2px 10px", border: "1px solid #BFDBFE", borderRadius: 99, fontSize: 12, color: "#246BEB", backgroundColor: "#EFF6FF", fontWeight: 500 }}>{data.category}</span>
+                    <span style={{ display: "inline-block", padding: "2px 10px", border: "1px solid #BFDBFE", borderRadius: 99, fontSize: 12, color: "#16654E", backgroundColor: "#EFF6FF", fontWeight: 500 }}>{data.category}</span>
                   </td>
                   <td style={{ padding: "12px 12px", fontSize: 14, color: "#6B7280", textAlign: "center" }}>{fmtSize(data.fileSize)}</td>
                   <td style={{ padding: "12px 12px", fontSize: 14, color: "#6B7280", textAlign: "center" }}>{new Date(data.uploadedAt).toLocaleDateString("ko-KR")}</td>
@@ -196,7 +196,7 @@ export default function RagDataManagement() {
               <span style={{ fontSize: 12, color: "#9CA3AF" }}>PDF 파일만 업로드 가능합니다. 이미지로 저장된 PDF는 지원하지 않습니다.</span>
               {selectedFile && (
                 <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", background: "#F9FAFB", border: "1px solid #E5E7EB", borderRadius: 6 }}>
-                  <FileText style={{ width: 15, height: 15, color: "#246BEB", flexShrink: 0 }} />
+                  <FileText style={{ width: 15, height: 15, color: "#16654E", flexShrink: 0 }} />
                   <span style={{ fontSize: 13, color: "#374151", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{selectedFile.name}</span>
                   <span style={{ fontSize: 12, color: "#9CA3AF", whiteSpace: "nowrap" }}>({fmtSize(selectedFile.size)})</span>
                 </div>
@@ -244,7 +244,7 @@ export default function RagDataManagement() {
                 type="submit"
                 disabled={uploadMutation.isPending || !selectedFile}
                 data-testid="button-submit-rag"
-                style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: uploadMutation.isPending || !selectedFile ? "#93C5FD" : "#2563EB", border: "none", borderRadius: 6, cursor: uploadMutation.isPending || !selectedFile ? "not-allowed" : "pointer", fontFamily: FF }}
+                style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: uploadMutation.isPending || !selectedFile ? "#93C5FD" : "#16654E", border: "none", borderRadius: 6, cursor: uploadMutation.isPending || !selectedFile ? "not-allowed" : "pointer", fontFamily: FF }}
               >
                 {uploadMutation.isPending ? "업로드 중..." : "데이터 등록"}
               </button>

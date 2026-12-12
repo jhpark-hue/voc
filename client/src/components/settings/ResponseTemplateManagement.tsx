@@ -23,8 +23,8 @@ const pageBtn = (active = false, disabled = false): React.CSSProperties => ({
   height: 32, minWidth: 32, padding: "0 10px", borderRadius: 6,
   fontSize: 14, fontWeight: active ? 600 : 400,
   color: active ? "#fff" : disabled ? "#D1D5DB" : "#374151",
-  backgroundColor: active ? "#246BEB" : "transparent",
-  border: `1px solid ${active ? "#246BEB" : "#E5E7EB"}`,
+  backgroundColor: active ? "#16654E" : "transparent",
+  border: `1px solid ${active ? "#16654E" : "#E5E7EB"}`,
   cursor: disabled ? "not-allowed" : "pointer",
   fontFamily: FF,
   display: "inline-flex", alignItems: "center", justifyContent: "center",
@@ -172,7 +172,7 @@ export default function ResponseTemplateManagement() {
           <button
             onClick={() => { setEditingTemplate(null); setFormData(defaultFormData); setDialogOpen(true); }}
             data-testid="button-add-template"
-            style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: "#2563EB", border: "none", borderRadius: 6, cursor: "pointer", fontFamily: FF, display: "flex", alignItems: "center", gap: 6 }}
+            style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: "#16654E", border: "none", borderRadius: 6, cursor: "pointer", fontFamily: FF, display: "flex", alignItems: "center", gap: 6 }}
           >
             <Plus style={{ width: 15, height: 15 }} />
             템플릿 추가
@@ -189,15 +189,15 @@ export default function ResponseTemplateManagement() {
               onChange={e => setSearchInput(e.target.value)}
               placeholder="민원유형 또는 키워드를 검색하세요"
               style={{ width: 360, flexShrink: 0, height: 40, padding: "0 14px", border: "1px solid #D1D5DB", borderRadius: 6, fontSize: 14, color: "#374151", fontFamily: FF, outline: "none", boxSizing: "border-box" }}
-              onFocus={e => (e.currentTarget.style.borderColor = "#246BEB")}
+              onFocus={e => (e.currentTarget.style.borderColor = "#16654E")}
               onBlur={e => (e.currentTarget.style.borderColor = "#D1D5DB")}
             />
             <DepartmentMultiSelect selectedDepartments={selectedDepts} onChange={next => { setSelectedDepts(next); setCurrentPage(1); }} />
             <button
               type="submit"
-              style={{ height: 40, padding: "0 24px", flexShrink: 0, backgroundColor: "#246BEB", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF }}
+              style={{ height: 40, padding: "0 24px", flexShrink: 0, backgroundColor: "#16654E", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF }}
               onMouseEnter={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#1A56D3")}
-              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#246BEB")}
+              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#16654E")}
             >
               검색
             </button>
@@ -287,7 +287,7 @@ export default function ResponseTemplateManagement() {
                         onClick={() => handleEdit(t)}
                         data-testid={`button-edit-template-${t.id}`}
                         style={{ width: 28, height: 28, display: "flex", alignItems: "center", justifyContent: "center", border: "none", background: "none", cursor: "pointer", borderRadius: 4, color: "#6B7280" }}
-                        onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "#2563EB")}
+                        onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "#16654E")}
                         onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = "#6B7280")}
                       >
                         <Edit2 style={{ width: 14, height: 14 }} />
@@ -369,7 +369,7 @@ export default function ResponseTemplateManagement() {
             <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, paddingTop: 4 }}>
               <button onClick={resetForm} style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 500, color: "#374151", background: "#F3F4F6", border: "1px solid #D1D5DB", borderRadius: 6, cursor: "pointer", fontFamily: FF }}>취소</button>
               <button onClick={handleSubmit} disabled={createMutation.isPending || updateMutation.isPending} data-testid="button-save-template"
-                style={{ height: 36, padding: "0 18px", fontSize: 14, fontWeight: 600, color: "#fff", background: "#2563EB", border: "none", borderRadius: 6, cursor: "pointer", fontFamily: FF }}>
+                style={{ height: 36, padding: "0 18px", fontSize: 14, fontWeight: 600, color: "#fff", background: "#16654E", border: "none", borderRadius: 6, cursor: "pointer", fontFamily: FF }}>
                 {createMutation.isPending || updateMutation.isPending ? "저장 중..." : "저장"}
               </button>
             </div>
@@ -424,7 +424,7 @@ export default function ResponseTemplateManagement() {
           <DialogFooter>
             <button onClick={() => setVocDialogOpen(false)} style={{ height: 36, padding: "0 16px", fontSize: 14, color: "#374151", background: "#fff", border: "1px solid #D1D5DB", borderRadius: 6, cursor: "pointer", fontFamily: FF }}>취소</button>
             <button onClick={() => initVocMutation.mutate()} disabled={initVocMutation.isPending || !vocPreview || vocPreview.summary.newTemplates === 0} data-testid="button-confirm-voc-init"
-              style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: "#2563EB", border: "none", borderRadius: 6, cursor: "pointer", fontFamily: FF }}>
+              style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: "#16654E", border: "none", borderRadius: 6, cursor: "pointer", fontFamily: FF }}>
               {initVocMutation.isPending ? "등록 중..." : `${vocPreview?.summary.newTemplates || 0}개 템플릿 등록`}
             </button>
           </DialogFooter>

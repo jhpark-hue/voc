@@ -21,8 +21,8 @@ const pageBtn = (active = false, disabled = false): React.CSSProperties => ({
   height: 32, minWidth: 32, padding: "0 10px", borderRadius: 6,
   fontSize: 14, fontWeight: active ? 600 : 400,
   color: active ? "#fff" : disabled ? "#D1D5DB" : "#374151",
-  backgroundColor: active ? "#246BEB" : "transparent",
-  border: `1px solid ${active ? "#246BEB" : "#E5E7EB"}`,
+  backgroundColor: active ? "#16654E" : "transparent",
+  border: `1px solid ${active ? "#16654E" : "#E5E7EB"}`,
   cursor: disabled ? "not-allowed" : "pointer",
   fontFamily: FF, display: "inline-flex", alignItems: "center", justifyContent: "center",
   opacity: disabled ? 0.5 : 1, lineHeight: 1,
@@ -218,9 +218,9 @@ export default function UserManagement() {
         <button
           onClick={() => setShowAddForm(true)}
           data-testid="button-add-user"
-          style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: "#2563EB", border: "none", borderRadius: 6, cursor: "pointer", fontFamily: FF, display: "flex", alignItems: "center", gap: 6 }}
+          style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: "#16654E", border: "none", borderRadius: 6, cursor: "pointer", fontFamily: FF, display: "flex", alignItems: "center", gap: 6 }}
           onMouseEnter={e => ((e.currentTarget as HTMLElement).style.background = "#1A56D3")}
-          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = "#2563EB")}
+          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = "#16654E")}
         >
           <UserPlus style={{ width: 15, height: 15 }} />
           사용자 추가
@@ -236,7 +236,7 @@ export default function UserManagement() {
               onChange={e => setSearchInput(e.target.value)}
               placeholder="아이디로 검색하세요."
               style={{ width: 360, flexShrink: 0, height: 40, padding: "0 14px", boxSizing: "border-box", border: "1px solid #D1D5DB", borderRadius: 6, fontSize: 14, color: "#374151", fontFamily: FF, outline: "none" }}
-              onFocus={e => (e.currentTarget.style.borderColor = "#246BEB")}
+              onFocus={e => (e.currentTarget.style.borderColor = "#16654E")}
               onBlur={e => (e.currentTarget.style.borderColor = "#D1D5DB")}
             />
             <DepartmentMultiSelect selectedDepartments={selectedDepts} onChange={next => setSelectedDepts(next)} />
@@ -279,7 +279,7 @@ export default function UserManagement() {
                       style={{
                         display: "block", width: "100%", textAlign: "left", padding: "9px 14px",
                         fontSize: 14, fontFamily: FF, border: "none", cursor: "pointer",
-                        color: roleFilter === opt.value ? "#246BEB" : "#374151",
+                        color: roleFilter === opt.value ? "#16654E" : "#374151",
                         fontWeight: roleFilter === opt.value ? 600 : 400,
                         backgroundColor: roleFilter === opt.value ? "#EFF6FF" : "transparent",
                       }}
@@ -294,9 +294,9 @@ export default function UserManagement() {
             </div>
             <button
               type="submit"
-              style={{ height: 40, padding: "0 24px", flexShrink: 0, backgroundColor: "#246BEB", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF }}
+              style={{ height: 40, padding: "0 24px", flexShrink: 0, backgroundColor: "#16654E", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF }}
               onMouseEnter={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#1A56D3")}
-              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#246BEB")}
+              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#16654E")}
             >
               검색
             </button>
@@ -366,7 +366,7 @@ export default function UserManagement() {
                       <button
                         onClick={() => handleEditUser(user)}
                         data-testid={`button-edit-${user.id}`}
-                        style={{ background: "none", border: "none", cursor: "pointer", fontSize: 14, fontWeight: 600, color: "#246BEB", fontFamily: FF, padding: 0 }}
+                        style={{ background: "none", border: "none", cursor: "pointer", fontSize: 14, fontWeight: 600, color: "#16654E", fontFamily: FF, padding: 0 }}
                         onMouseEnter={e => ((e.currentTarget as HTMLElement).style.textDecoration = "underline")}
                         onMouseLeave={e => ((e.currentTarget as HTMLElement).style.textDecoration = "none")}
                       >
@@ -403,7 +403,7 @@ export default function UserManagement() {
                         />
                         <span style={{
                           fontSize: 13, fontWeight: 600, fontFamily: FF,
-                          color: isOn ? "#246BEB" : "#9CA3AF",
+                          color: isOn ? "#16654E" : "#9CA3AF",
                         }}>
                           {isOn ? "ON" : "OFF"}
                         </span>
@@ -464,7 +464,7 @@ export default function UserManagement() {
                   minLength={3}
                   data-testid="input-username"
                   style={{ flex: 1, height: 40, padding: "0 14px", border: "1px solid #D1D5DB", borderRadius: 6, fontSize: 14, color: "#374151", fontFamily: FF, outline: "none" }}
-                  onFocus={e => (e.currentTarget.style.borderColor = "#2563EB")}
+                  onFocus={e => (e.currentTarget.style.borderColor = "#16654E")}
                   onBlur={e => (e.currentTarget.style.borderColor = "#D1D5DB")}
                 />
                 {usernameCheckResult === "available" && (
@@ -492,7 +492,7 @@ export default function UserManagement() {
                 minLength={4}
                 data-testid="input-password"
                 style={{ height: 40, padding: "0 14px", border: "1px solid #D1D5DB", borderRadius: 6, fontSize: 14, color: "#374151", fontFamily: FF, outline: "none" }}
-                onFocus={e => (e.currentTarget.style.borderColor = "#2563EB")}
+                onFocus={e => (e.currentTarget.style.borderColor = "#16654E")}
                 onBlur={e => (e.currentTarget.style.borderColor = "#D1D5DB")}
               />
             </div>
@@ -535,7 +535,7 @@ export default function UserManagement() {
                 type="submit"
                 disabled={createUserMutation.isPending || usernameCheckResult !== "available"}
                 data-testid="button-submit-user"
-                style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: createUserMutation.isPending || usernameCheckResult !== "available" ? "#93C5FD" : "#2563EB", border: "none", borderRadius: 6, cursor: createUserMutation.isPending || usernameCheckResult !== "available" ? "not-allowed" : "pointer", fontFamily: FF }}
+                style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: createUserMutation.isPending || usernameCheckResult !== "available" ? "#93C5FD" : "#16654E", border: "none", borderRadius: 6, cursor: createUserMutation.isPending || usernameCheckResult !== "available" ? "not-allowed" : "pointer", fontFamily: FF }}
               >
                 {createUserMutation.isPending ? "추가 중..." : "사용자 추가"}
               </button>
@@ -560,7 +560,7 @@ export default function UserManagement() {
                 placeholder="새 비밀번호"
                 data-testid="input-edit-password"
                 style={{ height: 40, padding: "0 14px", border: "1px solid #D1D5DB", borderRadius: 6, fontSize: 14, color: "#374151", fontFamily: FF, outline: "none" }}
-                onFocus={e => (e.currentTarget.style.borderColor = "#2563EB")}
+                onFocus={e => (e.currentTarget.style.borderColor = "#16654E")}
                 onBlur={e => (e.currentTarget.style.borderColor = "#D1D5DB")}
               />
             </div>
@@ -603,7 +603,7 @@ export default function UserManagement() {
                 type="submit"
                 disabled={updateUserMutation.isPending}
                 data-testid="button-submit-edit"
-                style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: updateUserMutation.isPending ? "#93C5FD" : "#2563EB", border: "none", borderRadius: 6, cursor: updateUserMutation.isPending ? "not-allowed" : "pointer", fontFamily: FF }}
+                style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: updateUserMutation.isPending ? "#93C5FD" : "#16654E", border: "none", borderRadius: 6, cursor: updateUserMutation.isPending ? "not-allowed" : "pointer", fontFamily: FF }}
               >
                 {updateUserMutation.isPending ? "수정 중..." : "수정 완료"}
               </button>

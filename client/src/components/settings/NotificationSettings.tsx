@@ -69,7 +69,7 @@ function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void 
       role="switch"
       style={{
         width: 44, height: 24, borderRadius: 12,
-        backgroundColor: on ? "#246BEB" : "#D1D5DB",
+        backgroundColor: on ? "#16654E" : "#D1D5DB",
         border: "none", cursor: "pointer",
         position: "relative", flexShrink: 0,
         transition: "background-color 0.2s",
@@ -128,7 +128,7 @@ export default function NotificationSettings() {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-            <Bell size={18} color="#246BEB" />
+            <Bell size={18} color="#16654E" />
             <span style={{ fontSize: 16, fontWeight: 700, color: "#111827" }}>알림 설정</span>
           </div>
           <p style={{ fontSize: 13, color: "#6B7280", margin: 0 }}>

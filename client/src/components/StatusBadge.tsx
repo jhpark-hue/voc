@@ -2,7 +2,7 @@ const FF = '"Pretendard GOV Variable","Pretendard GOV",-apple-system,BlinkMacSys
 
 const STATUS_STYLE: Record<string, { border: string; color: string; bg: string }> = {
   "접수":   { border: "1px solid #6C6C6C", color: "#6C6C6C", bg: "transparent" },
-  "처리중": { border: "1px solid #246BEB", color: "#246BEB", bg: "transparent" },
+  "처리중": { border: "1px solid #16654E", color: "#16654E", bg: "transparent" },
   "완료":   { border: "1px solid #16A34A", color: "#16A34A", bg: "transparent" },
   "재배정": { border: "1px solid #F48613", color: "#fff",    bg: "#F48613"    },
   "반려":   { border: "1px solid #DC2626", color: "#DC2626", bg: "transparent" },

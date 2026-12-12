@@ -275,7 +275,7 @@ export default function CompletedPetitionDetail({ petition }: { petition: Petiti
                         display: "inline-flex", alignItems: "center",
                         padding: "0 14px", height: 26, fontSize: 12, fontWeight: 400,
                         backgroundColor: "#fff",
-                        border: "1px solid #2563EB", color: "#2563EB",
+                        border: "1px solid #16654E", color: "#16654E",
                         borderRadius: 9999, cursor: "default",
                         fontFamily: FF,
                       }}>
@@ -349,7 +349,7 @@ export default function CompletedPetitionDetail({ petition }: { petition: Petiti
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
                         <span style={{ fontSize: 12, color: "#9CA3AF" }}>{c.petitionNumber}</span>
                         <span style={{ fontSize: 12, color: "#9CA3AF" }}>|</span>
-                        <span style={{ fontSize: 12, color: "#246BEB" }}>{c.department}</span>
+                        <span style={{ fontSize: 12, color: "#16654E" }}>{c.department}</span>
                         <span style={{ marginLeft: "auto", fontSize: 12, color: "#9CA3AF" }}>
                           유사도 {Math.round(c.similarity * 100)}%
                         </span>

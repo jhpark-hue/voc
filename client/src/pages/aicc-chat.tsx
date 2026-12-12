@@ -807,14 +807,14 @@ export default function AiccChat() {
             {/* 카드 헤더 */}
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
-                <MessageSquare style={{ width: 15, height: 15, color: "#2563EB" }} />
+                <MessageSquare style={{ width: 15, height: 15, color: "#16654E" }} />
                 <span style={{ fontSize: 15, fontWeight: 700, color: "#111827" }}>채팅 세션</span>
               </div>
               <div style={{ display: "flex", gap: 5 }}>
                 <span style={{ fontSize: 12, fontWeight: 500, color: "#374151", background: "#F3F4F6", border: "1px solid #E5E7EB", borderRadius: 4, padding: "2px 8px" }}>
                   {sessions.filter((s) => s.status === "active").length}개 활성
                 </span>
-                <span style={{ fontSize: 12, fontWeight: 600, color: "#fff", background: "#2563EB", borderRadius: 4, padding: "2px 8px" }}>
+                <span style={{ fontSize: 12, fontWeight: 600, color: "#fff", background: "#16654E", borderRadius: 4, padding: "2px 8px" }}>
                   {sessionStates.size}개 연결
                 </span>
               </div>
@@ -828,9 +828,9 @@ export default function AiccChat() {
               }}
               disabled={startSessionMutation.isPending}
               data-testid="button-start-session"
-              style={{ width: "100%", height: 36, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, background: startSessionMutation.isPending ? "#93C5FD" : "#2563EB", color: "#fff", border: "none", borderRadius: 8, fontSize: 14, fontWeight: 600, cursor: startSessionMutation.isPending ? "not-allowed" : "pointer", marginBottom: 12, fontFamily: FF }}
+              style={{ width: "100%", height: 36, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, background: startSessionMutation.isPending ? "#93C5FD" : "#16654E", color: "#fff", border: "none", borderRadius: 8, fontSize: 14, fontWeight: 600, cursor: startSessionMutation.isPending ? "not-allowed" : "pointer", marginBottom: 12, fontFamily: FF }}
               onMouseEnter={e => { if (!startSessionMutation.isPending) (e.currentTarget as HTMLElement).style.background = "#1A56D3"; }}
-              onMouseLeave={e => { if (!startSessionMutation.isPending) (e.currentTarget as HTMLElement).style.background = "#2563EB"; }}
+              onMouseLeave={e => { if (!startSessionMutation.isPending) (e.currentTarget as HTMLElement).style.background = "#16654E"; }}
             >
               <Phone style={{ width: 14, height: 14 }} />
               {startSessionMutation.isPending ? "시작 중..." : "새 세션 시작"}
@@ -857,7 +857,7 @@ export default function AiccChat() {
                       data-testid={`card-session-${session.id}`}
                       aria-busy={isStarting}
                       aria-disabled={isStarting}
-                      style={{ border: isActive ? "2px solid #2563EB" : hasUnread ? "1px solid #FCA5A5" : "1px solid #E5E7EB", borderRadius: 8, padding: "14px 16px", background: isActive ? "#EFF6FF" : hasUnread ? "#FEF2F2" : "#fff", cursor: isStarting ? "wait" : "pointer" }}
+                      style={{ border: isActive ? "2px solid #16654E" : hasUnread ? "1px solid #FCA5A5" : "1px solid #E5E7EB", borderRadius: 8, padding: "14px 16px", background: isActive ? "#EFF6FF" : hasUnread ? "#FEF2F2" : "#fff", cursor: isStarting ? "wait" : "pointer" }}
                     >
                       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
@@ -976,7 +976,7 @@ export default function AiccChat() {
                             {msg.content}
                           </div>
                         ) : (
-                          <div style={{ maxWidth: "70%", borderRadius: 8, padding: "10px 14px", background: msg.senderType === "agent" ? "#2563EB" : "#F3F4F6", color: msg.senderType === "agent" ? "#fff" : "#111827" }}>
+                          <div style={{ maxWidth: "70%", borderRadius: 8, padding: "10px 14px", background: msg.senderType === "agent" ? "#16654E" : "#F3F4F6", color: msg.senderType === "agent" ? "#fff" : "#111827" }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 4 }}>
                               {msg.senderType === "agent" ? <Bot style={{ width: 12, height: 12 }} /> : <User style={{ width: 12, height: 12 }} />}
                               <span style={{ fontSize: 12, opacity: 0.75 }}>{msg.senderName || (msg.senderType === "agent" ? "상담사" : "고객")}</span>
@@ -1023,9 +1023,9 @@ export default function AiccChat() {
                       onClick={sendMessage}
                       disabled={!isConnected || !inputMessage.trim() || isListening}
                       data-testid="button-send-message"
-                      style={{ height: 40, width: 40, padding: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "#2563EB", color: "#fff", border: "none", borderRadius: 8, cursor: (!isConnected || !inputMessage.trim() || isListening) ? "not-allowed" : "pointer", opacity: (!isConnected || !inputMessage.trim() || isListening) ? 0.5 : 1, flexShrink: 0 }}
+                      style={{ height: 40, width: 40, padding: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "#16654E", color: "#fff", border: "none", borderRadius: 8, cursor: (!isConnected || !inputMessage.trim() || isListening) ? "not-allowed" : "pointer", opacity: (!isConnected || !inputMessage.trim() || isListening) ? 0.5 : 1, flexShrink: 0 }}
                       onMouseEnter={e => { if (isConnected && inputMessage.trim() && !isListening) (e.currentTarget as HTMLElement).style.background = "#1A56D3"; }}
-                      onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "#2563EB"}
+                      onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "#16654E"}
                     >
                       <Send style={{ width: 15, height: 15 }} />
                     </button>

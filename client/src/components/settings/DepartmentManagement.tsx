@@ -27,8 +27,8 @@ const pageBtn = (active = false, disabled = false): React.CSSProperties => ({
   height: 32, minWidth: 32, padding: "0 10px", borderRadius: 6,
   fontSize: 14, fontWeight: active ? 600 : 400,
   color: active ? "#fff" : disabled ? "#D1D5DB" : "#374151",
-  backgroundColor: active ? "#246BEB" : "transparent",
-  border: `1px solid ${active ? "#246BEB" : "#E5E7EB"}`,
+  backgroundColor: active ? "#16654E" : "transparent",
+  border: `1px solid ${active ? "#16654E" : "#E5E7EB"}`,
   cursor: disabled ? "not-allowed" : "pointer",
   fontFamily: FF, display: "inline-flex", alignItems: "center", justifyContent: "center",
   opacity: disabled ? 0.5 : 1, lineHeight: 1,
@@ -74,7 +74,7 @@ interface DepartmentChangeHistory {
 }
 
 const STATUS_STYLE: Record<string, { bg: string; color: string; border: string; label: string }> = {
-  completed: { bg: "#EFF6FF", color: "#1D4ED8", border: "#BFDBFE", label: "완료" },
+  completed: { bg: "#EFF6FF", color: "#104C3B", border: "#BFDBFE", label: "완료" },
   pending:   { bg: "#FEF9C3", color: "#92400E", border: "#FDE68A", label: "예약됨" },
   cancelled: { bg: "#FEF2F2", color: "#DC2626", border: "#FECACA", label: "취소됨" },
 };
@@ -186,12 +186,12 @@ export default function DepartmentManagement() {
           style={{
             display: "inline-flex", alignItems: "center", gap: 6,
             height: 40, padding: "0 18px", flexShrink: 0,
-            backgroundColor: "#246BEB", color: "#fff",
+            backgroundColor: "#16654E", color: "#fff",
             border: "none", borderRadius: 6,
             fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF,
           }}
           onMouseEnter={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#1A56D3")}
-          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#246BEB")}
+          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#16654E")}
         >
           <ArrowLeftRight style={{ width: 14, height: 14 }} />
           부서명 변경
@@ -275,7 +275,7 @@ export default function DepartmentManagement() {
                       <span style={{ display: "inline-block", padding: "2px 10px", border: "1px solid #D1D5DB", borderRadius: 99, fontSize: 12, color: "#374151", fontWeight: 500 }}>{item.oldDepartment}</span>
                     </td>
                     <td style={{ padding: "12px 10px", textAlign: "center" }}>
-                      <span style={{ display: "inline-block", padding: "2px 10px", background: "#EFF6FF", border: "1px solid #BFDBFE", borderRadius: 99, fontSize: 12, color: "#1D4ED8", fontWeight: 500 }}>{item.newDepartment}</span>
+                      <span style={{ display: "inline-block", padding: "2px 10px", background: "#EFF6FF", border: "1px solid #BFDBFE", borderRadius: 99, fontSize: 12, color: "#104C3B", fontWeight: 500 }}>{item.newDepartment}</span>
                     </td>
                     <td style={{ padding: "12px 10px", fontSize: 14, color: "#374151", textAlign: "center" }}>{item.changedByUsername}</td>
                     <td style={{ padding: "12px 10px", fontSize: 14, color: "#374151", textAlign: "center", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
@@ -335,7 +335,7 @@ export default function DepartmentManagement() {
                     form.setValue("oldDepartment", "", { shouldValidate: false });
                   }}
                   onClick={() => setOldDeptOpen(true)}
-                  onFocus={e => { e.currentTarget.style.borderColor = "#2563EB"; }}
+                  onFocus={e => { e.currentTarget.style.borderColor = "#16654E"; }}
                   onBlur={e => { e.currentTarget.style.borderColor = errors.oldDepartment ? "#DC2626" : "#D1D5DB"; setTimeout(() => setOldDeptOpen(false), 150); }}
                   placeholder="부서를 검색 혹은 선택하세요"
                   data-testid="select-old-department"
@@ -375,7 +375,7 @@ export default function DepartmentManagement() {
                   data-testid="input-new-department"
                   placeholder="새 부서명을 입력하세요"
                   style={{ width: "100%", height: 40, padding: "0 14px", border: `1px solid ${errors.newDepartment ? "#DC2626" : "#D1D5DB"}`, borderRadius: 6, fontSize: 14, color: "#374151", fontFamily: FF, outline: "none", boxSizing: "border-box" }}
-                  onFocus={e => (e.currentTarget.style.borderColor = errors.newDepartment ? "#DC2626" : "#2563EB")}
+                  onFocus={e => (e.currentTarget.style.borderColor = errors.newDepartment ? "#DC2626" : "#16654E")}
                   onBlur={e => (e.currentTarget.style.borderColor = errors.newDepartment ? "#DC2626" : "#D1D5DB")}
                 />
                 {errors.newDepartment && <span style={{ fontSize: 12, color: "#DC2626", display: "block", marginTop: 4 }}>{errors.newDepartment.message}</span>}
@@ -392,7 +392,7 @@ export default function DepartmentManagement() {
                   placeholder="부서명 변경 사유를 입력하세요"
                   rows={3}
                   style={{ display: "block", width: "100%", margin: 0, padding: "10px 14px", border: "1px solid #D1D5DB", borderRadius: 6, fontSize: 14, color: "#374151", fontFamily: FF, outline: "none", resize: "vertical", boxSizing: "border-box" }}
-                  onFocus={e => (e.currentTarget.style.borderColor = "#2563EB")}
+                  onFocus={e => (e.currentTarget.style.borderColor = "#16654E")}
                   onBlur={e => (e.currentTarget.style.borderColor = "#D1D5DB")}
                 />
               </div>
@@ -450,9 +450,9 @@ export default function DepartmentManagement() {
                 type="submit"
                 disabled={changeDepartmentMutation.isPending}
                 data-testid="button-submit-change"
-                style={{ height: 40, padding: "0 48px", fontSize: 14, fontWeight: 600, color: "#fff", background: changeDepartmentMutation.isPending ? "#93C5FD" : "#2563EB", border: "none", borderRadius: 6, cursor: changeDepartmentMutation.isPending ? "not-allowed" : "pointer", fontFamily: FF }}
+                style={{ height: 40, padding: "0 48px", fontSize: 14, fontWeight: 600, color: "#fff", background: changeDepartmentMutation.isPending ? "#93C5FD" : "#16654E", border: "none", borderRadius: 6, cursor: changeDepartmentMutation.isPending ? "not-allowed" : "pointer", fontFamily: FF }}
                 onMouseEnter={e => { if (!changeDepartmentMutation.isPending) (e.currentTarget as HTMLElement).style.background = "#1A56D3"; }}
-                onMouseLeave={e => { if (!changeDepartmentMutation.isPending) (e.currentTarget as HTMLElement).style.background = "#2563EB"; }}
+                onMouseLeave={e => { if (!changeDepartmentMutation.isPending) (e.currentTarget as HTMLElement).style.background = "#16654E"; }}
               >
                 {changeDepartmentMutation.isPending ? "변경 중..." : "변경하기"}
               </button>

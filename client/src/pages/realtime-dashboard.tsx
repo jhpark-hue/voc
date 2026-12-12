@@ -261,14 +261,14 @@ export default function RealtimeDashboard() {
 
         {isLoading ? (
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "80px 0" }}>
-            <Loader2 size={32} className="animate-spin" color="#246BEB" />
+            <Loader2 size={32} className="animate-spin" color="#16654E" />
             <span style={{ marginLeft: 10, color: "#6B7280", fontFamily: FF }}>데이터 로딩 중...</span>
           </div>
         ) : stats ? (
           <>
             {/* ── KPI 카드 5개 ── */}
             <div className="aat-realtime-kpis" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 16, marginBottom: 28 }}>
-              <KpiCard label="오늘 접수" value={stats.todayStats.received} pct={stats.changeRates.receivedPct} accentColor="#2563EB" />
+              <KpiCard label="오늘 접수" value={stats.todayStats.received} pct={stats.changeRates.receivedPct} accentColor="#16654E" />
               <KpiCard label="오늘 완료" value={stats.todayStats.completed} pct={stats.changeRates.completedPct} accentColor="#16A34A" />
               <KpiCard label="오늘 반려" value={stats.todayStats.rejected} pct={stats.changeRates.rejectedPct} accentColor="#D97706" />
               <KpiCard label="처리중" value={stats.statusCounts.inProgress} pct={stats.changeRates.inProgressPct} accentColor="#374151" />
@@ -330,7 +330,7 @@ export default function RealtimeDashboard() {
                         labelStyle={{ fontFamily: FF, fontSize: 12 }}
                         contentStyle={{ fontFamily: FF, fontSize: 12, borderRadius: 6 }}
                       />
-                      <Bar dataKey="notOverdue" name="미처리" stackId="a" fill="#2563EB" radius={[0, 0, 0, 0]}>
+                      <Bar dataKey="notOverdue" name="미처리" stackId="a" fill="#16654E" radius={[0, 0, 0, 0]}>
                         <LabelList content={<BarInnerLabel />} />
                       </Bar>
                       <Bar dataKey="overdue" name="처리지연" stackId="a" fill="#EF4444" radius={[0, 3, 3, 0]}>

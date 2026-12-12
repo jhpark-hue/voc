@@ -240,8 +240,8 @@ export default function PetitionList() {
     height: 32, minWidth: 32, padding: "0 10px", borderRadius: 6,
     fontSize: 14, fontWeight: active ? 600 : 400,
     color: active ? "#fff" : disabled ? "#D1D5DB" : "#374151",
-    backgroundColor: active ? "#246BEB" : "transparent",
-    border: `1px solid ${active ? "#246BEB" : "#E5E7EB"}`,
+    backgroundColor: active ? "#16654E" : "transparent",
+    border: `1px solid ${active ? "#16654E" : "#E5E7EB"}`,
     cursor: disabled ? "not-allowed" : "pointer",
     fontFamily: FF, display: "inline-flex", alignItems: "center", justifyContent: "center",
     opacity: disabled ? 0.5 : 1,
@@ -281,7 +281,7 @@ export default function PetitionList() {
                   fontSize: 14, color: "#374151", border: "1px solid #D1D5DB",
                   borderRadius: 6, outline: "none", boxSizing: "border-box", fontFamily: FF,
                 }}
-                onFocus={e => (e.currentTarget.style.borderColor = "#246BEB")}
+                onFocus={e => (e.currentTarget.style.borderColor = "#16654E")}
                 onBlur={e => (e.currentTarget.style.borderColor = "#D1D5DB")}
               />
 
@@ -321,7 +321,7 @@ export default function PetitionList() {
                           onClick={() => { setStatusFilter(opt.v); setStatusDropdownOpen(false); setCurrentPage(1); }}
                           style={{
                             display: "block", width: "100%", textAlign: "left", padding: "9px 14px",
-                            fontSize: 14, color: statusFilter === opt.v ? "#246BEB" : "#374151",
+                            fontSize: 14, color: statusFilter === opt.v ? "#16654E" : "#374151",
                             fontWeight: statusFilter === opt.v ? 600 : 400,
                             backgroundColor: statusFilter === opt.v ? "#EFF6FF" : "transparent",
                             border: "none", cursor: "pointer", fontFamily: FF,
@@ -350,12 +350,12 @@ export default function PetitionList() {
                 onClick={() => setCurrentPage(1)}
                 style={{
                   height: 40, padding: "0 24px", flexShrink: 0,
-                  backgroundColor: "#246BEB", color: "#fff",
+                  backgroundColor: "#16654E", color: "#fff",
                   border: "none", borderRadius: 6,
                   fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF,
                 }}
                 onMouseEnter={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#1A56D3")}
-                onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#246BEB")}
+                onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#16654E")}
                 aria-label="검색"
               >
                 검색
@@ -367,7 +367,7 @@ export default function PetitionList() {
                   {Array.from(selectedDepartments).slice(0, 3).map((dept) => (
                     <span key={dept} style={{
                       display: "inline-flex", alignItems: "center", gap: 3, padding: "2px 8px",
-                      backgroundColor: "#EFF6FF", color: "#246BEB", border: "1px solid #BFDBFE",
+                      backgroundColor: "#EFF6FF", color: "#16654E", border: "1px solid #BFDBFE",
                       borderRadius: 99, fontSize: 12, fontWeight: 500, fontFamily: FF, whiteSpace: "nowrap",
                     }}>
                       {dept}

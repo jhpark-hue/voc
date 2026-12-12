@@ -5,7 +5,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useQuery } from "@tanstack/react-query";
 import { Bell, UserRound, LogOut, Menu, X, ChevronRight, Building2, ListTodo, CircleCheck, Activity, ChartColumn, Settings2, ShieldCheck, Headset } from "lucide-react";
 import type { Petition } from "@shared/schema";
-import logoImg from "../assets/logo.png";
+import AtenaBrand from "./AtenaBrand";
 import "./auth-chrome.css";
 
 function fmtDate(d: string | Date | null | undefined) {
@@ -136,8 +136,7 @@ export default function Navigation() {
     <aside ref={drawerRef} id="workspace-navigation" className={`aat-workspace-sidebar${showMobileNav ? " is-expanded" : ""}`} aria-label="업무 워크스페이스">
       <div className="aat-sidebar-brand-row">
         <button className="aat-brand" onClick={() => setLocation("/")} aria-label="홈으로 이동">
-          <img src={logoImg} alt="A²T" />
-          <span className="aat-brand-copy"><strong>AI-PMP</strong><small>민원 업무 플랫폼</small></span>
+          <AtenaBrand inverse />
         </button>
         <button className="aat-drawer-close" aria-label="메뉴 닫기" onClick={() => { setShowMobileNav(false); menuRef.current?.focus(); }}><X size={20} /></button>
       </div>
@@ -150,7 +149,7 @@ export default function Navigation() {
           return <li key={item.path}><button onClick={() => setLocation(item.path)} data-testid={`nav-${item.path.replace("/", "") || "home"}`} aria-current={active ? "page" : undefined} className={`aat-nav-link${active ? " is-active" : ""}`}><Icon size={18} strokeWidth={1.6} /><span>{item.label}</span></button></li>;
         })}</ul>
       </nav>
-      <div className="aat-sidebar-bottom"><strong>접수부터 답변까지, 빈틈없이.</strong><p>AI 기반 민원 업무 지원</p><span>A²T / AI-PMP</span></div>
+      <div className="aat-sidebar-bottom"><strong>현장을 이해하는 AI.</strong><p>접수부터 답변·결재까지 연결합니다.</p><span>THINK. BUILD. CONNECT.</span></div>
     </aside>
     <header className="aat-chrome-header">
       <div className="aat-chrome-inner">

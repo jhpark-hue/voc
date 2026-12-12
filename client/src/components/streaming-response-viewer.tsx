@@ -189,11 +189,11 @@ export function StreamingResponseViewer({
       {/* 헤더 */}
       <div style={{ padding: "10px 16px", background: "#F9FAFB", borderBottom: "1px solid #E5E7EB", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-          <Sparkles style={{ width: 14, height: 14, color: "#246BEB" }} />
+          <Sparkles style={{ width: 14, height: 14, color: "#16654E" }} />
           <span style={{ fontSize: 13, fontWeight: 700, color: "#111827" }}>실시간 AI 응답 생성</span>
         </div>
         {isStreaming && (
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, color: "#246BEB", border: "1px solid #BFDBFE", borderRadius: 9999, padding: "2px 10px", backgroundColor: "#EFF6FF" }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, color: "#16654E", border: "1px solid #BFDBFE", borderRadius: 9999, padding: "2px 10px", backgroundColor: "#EFF6FF" }}>
             <Loader2 style={{ width: 11, height: 11, animation: "spin 1s linear infinite" }} />
             생성 중...
           </span>
@@ -217,7 +217,7 @@ export function StreamingResponseViewer({
             </div>
             {/* 프로그레스 바 */}
             <div style={{ height: 6, backgroundColor: "#F3F4F6", borderRadius: 9999, overflow: "hidden" }}>
-              <div style={{ height: "100%", width: `${progress}%`, backgroundColor: "#246BEB", borderRadius: 9999, transition: "width 0.3s ease" }} />
+              <div style={{ height: "100%", width: `${progress}%`, backgroundColor: "#16654E", borderRadius: 9999, transition: "width 0.3s ease" }} />
             </div>
             {/* 단계 배지 */}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>

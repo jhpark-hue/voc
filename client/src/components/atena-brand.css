@@ -1,0 +1,5 @@
+.atena-wordmark { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; color: #172c25; line-height: 1.2; }
+.atena-wordmark-symbol { color: #16654e; font-size: 28px; font-weight: 850; letter-spacing: -2px; }
+.atena-wordmark-name { font-size: 20px; font-weight: 850; letter-spacing: -.8px; }
+.atena-wordmark-inverse { color: #f8faf7; }
+.atena-wordmark-inverse .atena-wordmark-symbol { color: #d5e79b; }

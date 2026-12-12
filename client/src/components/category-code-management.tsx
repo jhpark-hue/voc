@@ -33,8 +33,8 @@ const pageBtn = (active = false, disabled = false): React.CSSProperties => ({
   height: 32, minWidth: 32, padding: "0 10px", borderRadius: 6,
   fontSize: 14, fontWeight: active ? 600 : 400,
   color: active ? "#fff" : disabled ? "#D1D5DB" : "#374151",
-  backgroundColor: active ? "#246BEB" : "transparent",
-  border: `1px solid ${active ? "#246BEB" : "#E5E7EB"}`,
+  backgroundColor: active ? "#16654E" : "transparent",
+  border: `1px solid ${active ? "#16654E" : "#E5E7EB"}`,
   cursor: disabled ? "not-allowed" : "pointer",
   fontFamily: FF,
   display: "inline-flex", alignItems: "center", justifyContent: "center",
@@ -113,7 +113,7 @@ function SelectDropdown({
               style={{
                 display: "block", width: "100%", padding: "9px 14px",
                 border: "none", cursor: "pointer", fontSize: 14,
-                fontFamily: FF, color: opt.value === value ? "#246BEB" : "#374151",
+                fontFamily: FF, color: opt.value === value ? "#16654E" : "#374151",
                 textAlign: "left",
                 backgroundColor: opt.value === value ? "#EFF6FF" : "transparent",
               }}
@@ -288,12 +288,12 @@ export function CategoryCodeManagement() {
           style={{
             display: "inline-flex", alignItems: "center", gap: 6,
             height: 40, padding: "0 18px", flexShrink: 0,
-            backgroundColor: "#246BEB", color: "#fff",
+            backgroundColor: "#16654E", color: "#fff",
             border: "none", borderRadius: 6,
             fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF,
           }}
           onMouseEnter={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#1A56D3")}
-          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#246BEB")}
+          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#16654E")}
         >
           <Plus size={15} />
           분류 추가
@@ -321,7 +321,7 @@ export function CategoryCodeManagement() {
                 border: "1px solid #D1D5DB", borderRadius: 6,
                 fontSize: 14, color: "#374151", fontFamily: FF, outline: "none",
               }}
-              onFocus={e => (e.currentTarget.style.borderColor = "#246BEB")}
+              onFocus={e => (e.currentTarget.style.borderColor = "#16654E")}
               onBlur={e  => (e.currentTarget.style.borderColor = "#D1D5DB")}
             />
             <SelectDropdown
@@ -334,12 +334,12 @@ export function CategoryCodeManagement() {
               type="submit"
               style={{
                 height: 40, padding: "0 24px", flexShrink: 0,
-                backgroundColor: "#246BEB", color: "#fff",
+                backgroundColor: "#16654E", color: "#fff",
                 border: "none", borderRadius: 6,
                 fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF,
               }}
               onMouseEnter={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#1A56D3")}
-              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#246BEB")}
+              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#16654E")}
             >
               검색
             </button>
@@ -487,7 +487,7 @@ export function CategoryCodeManagement() {
                         onClick={() => setEditingCategory(cat)}
                         data-testid={`button-edit-${cat.id}`}
                         style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "#6B7280", display: "flex", alignItems: "center" }}
-                        onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "#246BEB")}
+                        onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "#16654E")}
                         onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = "#6B7280")}
                       >
                         <Pencil size={15} />
@@ -598,7 +598,7 @@ export function CategoryCodeManagement() {
             </div>
             <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, paddingTop: 4 }}>
               <button type="button" onClick={() => setShowAddDialog(false)} style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 500, color: "#374151", background: "#F3F4F6", border: "1px solid #D1D5DB", borderRadius: 6, cursor: "pointer", fontFamily: FF }}>취소</button>
-              <button type="button" onClick={handleSubmitNew} disabled={createMutation.isPending} data-testid="button-confirm-add" style={{ height: 36, padding: "0 18px", background: "#2563EB", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF }}>
+              <button type="button" onClick={handleSubmitNew} disabled={createMutation.isPending} data-testid="button-confirm-add" style={{ height: 36, padding: "0 18px", background: "#16654E", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF }}>
                 {createMutation.isPending ? "추가 중..." : "추가"}
               </button>
             </div>
@@ -653,7 +653,7 @@ export function CategoryCodeManagement() {
               </div>
               <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 4 }}>
                 <Button variant="outline" onClick={() => setEditingCategory(null)} style={{ fontFamily: FF, fontSize: 14 }}>취소</Button>
-                <Button onClick={handleUpdate} disabled={updateMutation.isPending} style={{ backgroundColor: "#2563EB", color: "#fff", fontFamily: FF, fontSize: 14, border: "none" }}>
+                <Button onClick={handleUpdate} disabled={updateMutation.isPending} style={{ backgroundColor: "#16654E", color: "#fff", fontFamily: FF, fontSize: 14, border: "none" }}>
                   {updateMutation.isPending ? "저장 중..." : "저장"}
                 </Button>
               </div>

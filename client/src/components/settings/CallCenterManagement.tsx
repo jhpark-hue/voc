@@ -113,9 +113,9 @@ export default function CallCenterManagement() {
         <button
           onClick={() => setIsAddDialogOpen(true)}
           data-testid="button-add-integration"
-          style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: "#2563EB", border: "none", borderRadius: 6, cursor: "pointer", fontFamily: FF, display: "flex", alignItems: "center", gap: 6 }}
+          style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: "#16654E", border: "none", borderRadius: 6, cursor: "pointer", fontFamily: FF, display: "flex", alignItems: "center", gap: 6 }}
           onMouseEnter={e => ((e.currentTarget as HTMLElement).style.background = "#1A56D3")}
-          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = "#2563EB")}
+          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = "#16654E")}
         >
           <Plus style={{ width: 15, height: 15 }} />
           연동 추가
@@ -254,7 +254,7 @@ export default function CallCenterManagement() {
                   required={f.required}
                   data-testid={`input-${f.id.replace(/([A-Z])/g, "-$1").toLowerCase()}`}
                   style={inputStyle}
-                  onFocus={e => (e.currentTarget.style.borderColor = "#2563EB")}
+                  onFocus={e => (e.currentTarget.style.borderColor = "#16654E")}
                   onBlur={e => (e.currentTarget.style.borderColor = "#D1D5DB")}
                 />
               </div>
@@ -269,7 +269,7 @@ export default function CallCenterManagement() {
                 defaultValue="5"
                 data-testid="input-sync-interval"
                 style={{ ...inputStyle, width: 120 }}
-                onFocus={e => (e.currentTarget.style.borderColor = "#2563EB")}
+                onFocus={e => (e.currentTarget.style.borderColor = "#16654E")}
                 onBlur={e => (e.currentTarget.style.borderColor = "#D1D5DB")}
               />
             </div>
@@ -286,7 +286,7 @@ export default function CallCenterManagement() {
                 type="submit"
                 disabled={createMutation.isPending}
                 data-testid="button-submit"
-                style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: createMutation.isPending ? "#93C5FD" : "#2563EB", border: "none", borderRadius: 6, cursor: createMutation.isPending ? "not-allowed" : "pointer", fontFamily: FF }}
+                style={{ height: 36, padding: "0 16px", fontSize: 14, fontWeight: 600, color: "#fff", background: createMutation.isPending ? "#93C5FD" : "#16654E", border: "none", borderRadius: 6, cursor: createMutation.isPending ? "not-allowed" : "pointer", fontFamily: FF }}
               >
                 {createMutation.isPending ? "추가 중..." : "추가"}
               </button>

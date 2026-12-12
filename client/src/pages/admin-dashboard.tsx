@@ -52,7 +52,7 @@ function SatisfactionStatisticsCard() {
   });
 
   const getBarColor = (score: string) => ({
-    "5": "#246BEB", "4": "#60A5FA", "3": "#D1D5DB", "2": "#FCA5A5", "1": "#EF4444"
+    "5": "#16654E", "4": "#60A5FA", "3": "#D1D5DB", "2": "#FCA5A5", "1": "#EF4444"
   }[score] || "#D1D5DB");
 
   return (
@@ -92,7 +92,7 @@ function SatisfactionStatisticsCard() {
                 {/* 전체 평가수 */}
                 <div style={{ flex: 1, padding: "20px 24px", textAlign: "center", borderRight: "1px solid #E5E7EB" }}>
                   <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 12 }}>전체 평가수</div>
-                  <div style={{ fontSize: 28, fontWeight: 700, color: "#246BEB" }}>{stats.total}건</div>
+                  <div style={{ fontSize: 28, fontWeight: 700, color: "#16654E" }}>{stats.total}건</div>
                 </div>
                 {/* 만족도 분포 */}
                 <div style={{ flex: 2, padding: "16px 24px" }}>
@@ -295,7 +295,7 @@ function VocEmbeddingTrainingCard() {
         data-testid="button-train-voc-embedding"
         style={{
           width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
-          padding: "11px 0", background: "#246BEB", color: "#fff",
+          padding: "11px 0", background: "#16654E", color: "#fff",
           border: "none", borderRadius: 6, fontSize: 14, fontWeight: 500, cursor: "pointer",
           fontFamily: FF,
           opacity: (trainMutation.isPending || !vocStats?.available) ? 0.6 : 1,
@@ -471,7 +471,7 @@ function IntegrationMonitoringCard() {
             {/* 언어 모델 */}
             <div style={{ border: "1px solid #E5E7EB", borderRadius: 8, padding: 20, background: "#fff" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
-                <Brain style={{ width: 16, height: 16, color: "#246BEB" }} />
+                <Brain style={{ width: 16, height: 16, color: "#16654E" }} />
                 <span style={{ fontSize: 14, fontWeight: 600, color: "#111827" }}>언어 모델</span>
               </div>
               {infoRow(
@@ -619,7 +619,7 @@ function DeadlineExtensionManagement() {
   const statusLabel = (s: string) => s === "pending" ? "대기" : s === "approved" ? "승인" : "반려";
   const statusBadge = (s: string) => {
     if (s === "pending") return { border: "1px solid #D1D5DB", color: "#374151", bg: "#fff" };
-    if (s === "approved") return { border: "1px solid #246BEB", color: "#246BEB", bg: "#EFF6FF" };
+    if (s === "approved") return { border: "1px solid #16654E", color: "#16654E", bg: "#EFF6FF" };
     return { border: "1px solid #DC2626", color: "#DC2626", bg: "#FEF2F2" };
   };
 
@@ -662,7 +662,7 @@ function DeadlineExtensionManagement() {
             <button key={opt} onClick={() => { onChange(opt); setOpen(false); }} style={{
               display: "flex", alignItems: "center", justifyContent: "space-between",
               width: "100%", padding: "9px 14px", fontSize: 13, fontFamily: FF,
-              color: opt === value ? "#246BEB" : "#111827", border: "none", cursor: "pointer",
+              color: opt === value ? "#16654E" : "#111827", border: "none", cursor: "pointer",
               backgroundColor: opt === value ? "#EFF6FF" : "transparent", textAlign: "left",
             }}
               onMouseEnter={e => { if (opt !== value) (e.currentTarget as HTMLElement).style.backgroundColor = "#F9FAFB"; }}
@@ -697,7 +697,7 @@ function DeadlineExtensionManagement() {
               fontSize: 14, fontFamily: FF, color: "#374151",
               border: "1px solid #D1D5DB", borderRadius: 6, outline: "none",
             }}
-            onFocus={e => (e.currentTarget.style.borderColor = "#246BEB")}
+            onFocus={e => (e.currentTarget.style.borderColor = "#16654E")}
             onBlur={e => (e.currentTarget.style.borderColor = "#D1D5DB")}
           />
           <DepartmentMultiSelect selectedDepartments={selectedDepts} onChange={next => setSelectedDepts(next)} />
@@ -707,10 +707,10 @@ function DeadlineExtensionManagement() {
             style={{
               height: 40, padding: "0 24px", flexShrink: 0,
               fontSize: 14, fontFamily: FF, fontWeight: 600,
-              border: "none", borderRadius: 6, backgroundColor: "#246BEB", color: "#fff", cursor: "pointer",
+              border: "none", borderRadius: 6, backgroundColor: "#16654E", color: "#fff", cursor: "pointer",
             }}
             onMouseEnter={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#1A56D3")}
-            onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#246BEB")}
+            onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#16654E")}
           >
             검색
           </button>
@@ -806,7 +806,7 @@ function DeadlineExtensionManagement() {
                     <td style={{ padding: "13px 10px", fontSize: 14, color: "#111827", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{req.petitionTitle || "제목 없음"}</td>
                     <td style={{ padding: "13px 10px", fontSize: 14, color: "#374151", textAlign: "center", whiteSpace: "nowrap" }}>{fmtDate(req.originalDeadline)}</td>
                     <td style={{ padding: "13px 10px", fontSize: 14, color: "#374151", textAlign: "center", whiteSpace: "nowrap" }}>{fmtDate(req.requestedDeadline)}</td>
-                    <td style={{ padding: "13px 10px", fontSize: 14, color: "#246BEB", fontWeight: 600, textAlign: "center", whiteSpace: "nowrap" }}>{diffDays(req.originalDeadline, req.requestedDeadline)}</td>
+                    <td style={{ padding: "13px 10px", fontSize: 14, color: "#16654E", fontWeight: 600, textAlign: "center", whiteSpace: "nowrap" }}>{diffDays(req.originalDeadline, req.requestedDeadline)}</td>
                     <td style={{ padding: "13px 10px", fontSize: 14, color: "#6B7280", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{req.reason}</td>
                   </tr>
                 );
@@ -867,7 +867,7 @@ function DeadlineExtensionManagement() {
                 {[
                   { label: "기준 기한", value: fmtDate(modalRequest.originalDeadline), color: "#374151" },
                   { label: "요청 기한", value: fmtDate(modalRequest.requestedDeadline), color: "#F59E0B" },
-                  { label: "연장 기간", value: diffDays(modalRequest.originalDeadline, modalRequest.requestedDeadline), color: "#246BEB" },
+                  { label: "연장 기간", value: diffDays(modalRequest.originalDeadline, modalRequest.requestedDeadline), color: "#16654E" },
                 ].map(({ label, value, color }) => (
                   <div key={label} style={{ border: "1px solid #E5E7EB", borderRadius: 8, padding: "12px 14px", textAlign: "center" }}>
                     <div style={{ fontSize: 11, color: "#9CA3AF", marginBottom: 4 }}>{label}</div>
@@ -969,11 +969,11 @@ function DeadlineExtensionManagement() {
                     disabled={approveMutation.isPending}
                     style={{
                       height: 38, padding: "0 18px", fontSize: 13, fontFamily: FF, fontWeight: 600,
-                      border: "none", borderRadius: 6, backgroundColor: "#246BEB",
+                      border: "none", borderRadius: 6, backgroundColor: "#16654E",
                       color: "#fff", cursor: "pointer",
                     }}
                     onMouseEnter={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#1D5FD4")}
-                    onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#246BEB")}
+                    onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#16654E")}
                   >
                     {approveMutation.isPending ? "처리 중..." : "승인"}
                   </button>
@@ -1208,7 +1208,7 @@ function CsvPetitionUpload() {
         onDragLeave={() => setIsDragOver(false)}
         onDrop={handleDrop}
         style={{
-          border: `2px dashed ${isDragOver ? "#246BEB" : "#D1D5DB"}`,
+          border: `2px dashed ${isDragOver ? "#16654E" : "#D1D5DB"}`,
           borderRadius: 8,
           backgroundColor: isDragOver ? "#EFF6FF" : "#FAFAFA",
           padding: "52px 24px",
@@ -1228,7 +1228,7 @@ function CsvPetitionUpload() {
           <div style={{ width: "100%", maxWidth: 360, textAlign: "center" }}>
             <p style={{ fontSize: 14, color: "#374151", marginBottom: 10 }}>{uploadProgress.stage}</p>
             <div style={{ backgroundColor: "#E5E7EB", borderRadius: 4, height: 6, width: "100%", overflow: "hidden", marginBottom: 6 }}>
-              <div style={{ backgroundColor: "#246BEB", height: "100%", width: `${uploadProgress.percentage}%`, transition: "width 0.3s" }} />
+              <div style={{ backgroundColor: "#16654E", height: "100%", width: `${uploadProgress.percentage}%`, transition: "width 0.3s" }} />
             </div>
             <p style={{ fontSize: 12, color: "#9CA3AF" }}>{uploadProgress.percentage}%{uploadProgress.currentItem !== undefined && uploadProgress.totalItems !== undefined ? ` · ${uploadProgress.currentItem} / ${uploadProgress.totalItems}건` : ''}</p>
           </div>
@@ -1244,11 +1244,11 @@ function CsvPetitionUpload() {
               style={{
                 display: "inline-flex", alignItems: "center", gap: 6,
                 height: 38, padding: "0 20px", fontSize: 14, fontFamily: FF, fontWeight: 600,
-                border: "none", borderRadius: 6, backgroundColor: "#246BEB",
+                border: "none", borderRadius: 6, backgroundColor: "#16654E",
                 color: "#fff", cursor: "pointer", marginTop: 4,
               }}
               onMouseEnter={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#1D5FD4")}
-              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#246BEB")}
+              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#16654E")}
             >
               <Upload size={14} />
               파일 선택
@@ -1290,7 +1290,7 @@ function TrainingTabContent({ trainMutation, lstmTrainMutation, lstmGpuTrainMuta
   const stepCircle = (n: string) => (
     <span style={{
       display: "inline-flex", alignItems: "center", justifyContent: "center",
-      width: 24, height: 24, borderRadius: "50%", background: "#246BEB",
+      width: 24, height: 24, borderRadius: "50%", background: "#16654E",
       color: "#fff", fontSize: 13, fontWeight: 700, flexShrink: 0,
     }}>{n}</span>
   );
@@ -1359,7 +1359,7 @@ function TrainingTabContent({ trainMutation, lstmTrainMutation, lstmGpuTrainMuta
                     }}
                     style={{
                       display: "inline-flex", alignItems: "center", gap: 6,
-                      padding: "7px 14px", background: "#246BEB", color: "#fff",
+                      padding: "7px 14px", background: "#16654E", color: "#fff",
                       border: "none", borderRadius: 6, fontSize: 13, fontWeight: 500, cursor: "pointer",
                     }}
                   >
@@ -1500,7 +1500,7 @@ function TrainingTabContent({ trainMutation, lstmTrainMutation, lstmGpuTrainMuta
             disabled={trainMutation.isPending || trainingProgress.status === 'started' || trainingProgress.status === 'progress'}
             style={{
               flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
-              padding: "9px 0", background: "#246BEB", color: "#fff",
+              padding: "9px 0", background: "#16654E", color: "#fff",
               border: "none", borderRadius: 6, fontSize: 14, fontWeight: 500, cursor: "pointer",
               opacity: (trainMutation.isPending || trainingProgress.status === 'started' || trainingProgress.status === 'progress') ? 0.6 : 1,
             }}
@@ -1517,7 +1517,7 @@ function TrainingTabContent({ trainMutation, lstmTrainMutation, lstmGpuTrainMuta
             disabled={lstmTrainMutation.isPending}
             style={{
               flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
-              padding: "9px 0", background: "#246BEB", color: "#fff",
+              padding: "9px 0", background: "#16654E", color: "#fff",
               border: "none", borderRadius: 6, fontSize: 14, fontWeight: 500, cursor: "pointer",
               opacity: lstmTrainMutation.isPending ? 0.6 : 1,
             }}
@@ -1561,7 +1561,7 @@ function TrainingTabContent({ trainMutation, lstmTrainMutation, lstmGpuTrainMuta
             </button>
           </div>
           {lstmGpuStatus.gpu_accelerated && (
-            <div style={{ marginTop: 8, fontSize: 12, color: "#2563EB" }}>✓ NVIDIA GPU 감지됨: {lstmGpuStatus.device}</div>
+            <div style={{ marginTop: 8, fontSize: 12, color: "#16654E" }}>✓ NVIDIA GPU 감지됨: {lstmGpuStatus.device}</div>
           )}
           {lstmGpuStatus.error && (
             <div style={{ marginTop: 8, fontSize: 12, color: "#D97706" }}>⚠ {lstmGpuStatus.error}</div>
@@ -1578,11 +1578,11 @@ function TrainingTabContent({ trainMutation, lstmTrainMutation, lstmGpuTrainMuta
         {/* 진행 상태 */}
         {(trainingProgress.status === 'started' || trainingProgress.status === 'progress') && (
           <div style={{ marginTop: 16, padding: 16, background: "#EFF6FF", borderRadius: 8 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, fontWeight: 600, color: "#1D4ED8" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, fontWeight: 600, color: "#104C3B" }}>
               <span>학습 진행 중</span><span>{trainingProgress.progress}%</span>
             </div>
             <Progress value={trainingProgress.progress} className="h-2" />
-            <div style={{ marginTop: 6, fontSize: 12, color: "#2563EB" }}>{trainingProgress.message}</div>
+            <div style={{ marginTop: 6, fontSize: 12, color: "#16654E" }}>{trainingProgress.message}</div>
           </div>
         )}
         {trainingProgress.status === 'completed' && (
@@ -2481,10 +2481,10 @@ export default function AdminDashboard() {
                 padding: "12px 0",
                 fontSize: 17,
                 fontWeight: mainTab === key ? 600 : 400,
-                color: mainTab === key ? "#2563EB" : "#6B7280",
+                color: mainTab === key ? "#16654E" : "#6B7280",
                 background: "none",
                 border: "none",
-                borderBottom: mainTab === key ? "2px solid #2563EB" : "2px solid transparent",
+                borderBottom: mainTab === key ? "2px solid #16654E" : "2px solid transparent",
                 cursor: "pointer",
                 transition: "all 0.15s",
               }}
@@ -2550,7 +2550,7 @@ export default function AdminDashboard() {
                   data-testid="button-measure"
                   style={{
                     flexShrink: 0, marginLeft: 24,
-                    padding: "9px 18px", background: "#246BEB", color: "#fff",
+                    padding: "9px 18px", background: "#16654E", color: "#fff",
                     border: "none", borderRadius: 6, fontSize: 14, fontWeight: 500,
                     cursor: measureAccuracyMutation.isPending ? "not-allowed" : "pointer",
                     opacity: measureAccuracyMutation.isPending ? 0.6 : 1,
@@ -2573,12 +2573,12 @@ export default function AdminDashboard() {
                       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
                         <div style={{ fontSize: 13, color: "#6B7280", fontWeight: 500 }}>초기 정확도</div>
                         <div style={{
-                          fontSize: 11, fontWeight: 600, color: "#246BEB",
+                          fontSize: 11, fontWeight: 600, color: "#16654E",
                           background: "#EFF6FF", border: "1px solid #BFDBFE",
                           borderRadius: 4, padding: "2px 8px",
                         }}>베이스라인</div>
                       </div>
-                      <div style={{ fontSize: 32, fontWeight: 700, color: "#246BEB", letterSpacing: "-0.5px", lineHeight: 1, marginBottom: 12 }}>
+                      <div style={{ fontSize: 32, fontWeight: 700, color: "#16654E", letterSpacing: "-0.5px", lineHeight: 1, marginBottom: 12 }}>
                         {parseFloat(accuracyHistory.initialAccuracy.overallAccuracy).toFixed(2)}%
                       </div>
                       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#6B7280" }}>
@@ -2622,12 +2622,12 @@ export default function AdminDashboard() {
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
                     <div style={{ fontSize: 13, color: "#6B7280", fontWeight: 500 }}>초기 정확도</div>
                     <div style={{
-                      fontSize: 11, fontWeight: 600, color: "#246BEB",
+                      fontSize: 11, fontWeight: 600, color: "#16654E",
                       background: "#EFF6FF", border: "1px solid #BFDBFE",
                       borderRadius: 4, padding: "2px 8px",
                     }}>베이스라인</div>
                   </div>
-                  <div style={{ fontSize: 32, fontWeight: 700, color: "#246BEB", letterSpacing: "-0.5px", lineHeight: 1, marginBottom: 12 }}>
+                  <div style={{ fontSize: 32, fontWeight: 700, color: "#16654E", letterSpacing: "-0.5px", lineHeight: 1, marginBottom: 12 }}>
                     —
                   </div>
                   <div style={{ fontSize: 13, color: "#9CA3AF" }}>측정 데이터가 없습니다. 정확도 측정을 시작하세요.</div>
@@ -2658,7 +2658,7 @@ export default function AdminDashboard() {
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 20 }}>
                   {/* 왼쪽: 형식 안내 */}
                   <div style={{ background: "#EFF6FF", borderRadius: 8, padding: 16 }}>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: "#1D4ED8", marginBottom: 10 }}>파일 형식 및 필수 필드</div>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: "#104C3B", marginBottom: 10 }}>파일 형식 및 필수 필드</div>
                     <div style={{ fontSize: 13, color: "#1E40AF", lineHeight: 1.7, marginBottom: 10 }}>
                       <div><strong>CSV 형식:</strong> 민원제목명,민원내용,민원담당부서 (또는 title,content,department)</div>
                       <div><strong>JSON 형식:</strong> {"[{\"민원제목명\": \"제목\", \"민원내용\": \"내용\", \"민원담당부서\": \"영업기획처\"}]"}</div>
@@ -2682,7 +2682,7 @@ export default function AdminDashboard() {
                           link.download = '학습데이터_템플릿.csv';
                           link.click();
                         }}
-                        style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, padding: "5px 10px", border: "1px solid #93C5FD", borderRadius: 4, background: "#fff", color: "#1D4ED8", cursor: "pointer", fontFamily: FF }}
+                        style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, padding: "5px 10px", border: "1px solid #93C5FD", borderRadius: 4, background: "#fff", color: "#104C3B", cursor: "pointer", fontFamily: FF }}
                       >
                         <Download className="h-3 w-3" /> CSV 템플릿 다운로드
                       </button>
@@ -2696,7 +2696,7 @@ export default function AdminDashboard() {
                           link.download = '학습데이터_템플릿.json';
                           link.click();
                         }}
-                        style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, padding: "5px 10px", border: "1px solid #93C5FD", borderRadius: 4, background: "#fff", color: "#1D4ED8", cursor: "pointer", fontFamily: FF }}
+                        style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, padding: "5px 10px", border: "1px solid #93C5FD", borderRadius: 4, background: "#fff", color: "#104C3B", cursor: "pointer", fontFamily: FF }}
                       >
                         <Download className="h-3 w-3" /> JSON 템플릿 다운로드
                       </button>
@@ -2714,7 +2714,7 @@ export default function AdminDashboard() {
                       <span style={{ fontSize: 12 }}>(.CSV 또는 JSON 파일 / 최대 100MB)</span>
                     </div>
                     {trainingFile && (
-                      <div style={{ fontSize: 12, color: "#246BEB", fontWeight: 500 }}>{trainingFile.name}</div>
+                      <div style={{ fontSize: 12, color: "#16654E", fontWeight: 500 }}>{trainingFile.name}</div>
                     )}
                     <input
                       id="training-file-input"
@@ -2735,7 +2735,7 @@ export default function AdminDashboard() {
                       }}
                       disabled={uploadTrainingDataMutation.isPending}
                       data-testid="button-upload-training"
-                      style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 16px", background: "#246BEB", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: FF, opacity: uploadTrainingDataMutation.isPending ? 0.6 : 1 }}
+                      style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 16px", background: "#16654E", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: FF, opacity: uploadTrainingDataMutation.isPending ? 0.6 : 1 }}
                     >
                       <Upload className="h-3.5 w-3.5" />
                       {uploadTrainingDataMutation.isPending ? "업로드 중..." : trainingFile ? "업로드 시작" : "파일 선택"}
@@ -2860,7 +2860,7 @@ export default function AdminDashboard() {
                       <span style={{ fontSize: 12 }}>(.CSV 또는 JSON 파일 / 최대 100MB)</span>
                     </div>
                     {answerKeyFile && (
-                      <div style={{ fontSize: 12, color: "#246BEB", fontWeight: 500 }}>{answerKeyFile.name}</div>
+                      <div style={{ fontSize: 12, color: "#16654E", fontWeight: 500 }}>{answerKeyFile.name}</div>
                     )}
                     <input
                       id="answerkey-file-input"
@@ -2881,7 +2881,7 @@ export default function AdminDashboard() {
                       }}
                       disabled={uploadAnswerKeyMutation.isPending}
                       data-testid="button-upload-answerkey"
-                      style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 16px", background: "#246BEB", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: FF, opacity: uploadAnswerKeyMutation.isPending ? 0.6 : 1 }}
+                      style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 16px", background: "#16654E", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: FF, opacity: uploadAnswerKeyMutation.isPending ? 0.6 : 1 }}
                     >
                       <Upload className="h-3.5 w-3.5" />
                       {uploadAnswerKeyMutation.isPending ? "업로드 중..." : answerKeyFile ? "업로드 시작" : "파일 선택"}
@@ -2960,7 +2960,7 @@ export default function AdminDashboard() {
                         else { document.getElementById('parquet-file-input')?.click(); }
                       }}
                       disabled={parquetImportState.status === 'running'}
-                      style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 14px", background: "#246BEB", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: FF, opacity: parquetImportState.status === 'running' ? 0.6 : 1, whiteSpace: "nowrap" }}
+                      style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 14px", background: "#16654E", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: FF, opacity: parquetImportState.status === 'running' ? 0.6 : 1, whiteSpace: "nowrap" }}
                     >
                       {parquetImportState.status === 'running'
                         ? <><Loader2 className="h-3.5 w-3.5 animate-spin" /> 임포트 중...</>
@@ -2975,7 +2975,7 @@ export default function AdminDashboard() {
                         else { document.getElementById('csv-file-input')?.click(); }
                       }}
                       disabled={csvImportState.status === 'running'}
-                      style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 14px", background: "#246BEB", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: FF, opacity: csvImportState.status === 'running' ? 0.6 : 1, whiteSpace: "nowrap" }}
+                      style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 14px", background: "#16654E", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: FF, opacity: csvImportState.status === 'running' ? 0.6 : 1, whiteSpace: "nowrap" }}
                     >
                       {csvImportState.status === 'running'
                         ? <><Loader2 className="h-3.5 w-3.5 animate-spin" /> 임포트 중...</>
@@ -3004,7 +3004,7 @@ export default function AdminDashboard() {
                           <span>Parquet: {parquetImportState.message}</span><span>{parquetImportState.percent}%</span>
                         </div>
                         <div style={{ background: "#E5E7EB", borderRadius: 4, height: 6 }}>
-                          <div style={{ background: "#246BEB", height: 6, borderRadius: 4, width: `${parquetImportState.percent}%`, transition: "width 0.3s" }} />
+                          <div style={{ background: "#16654E", height: 6, borderRadius: 4, width: `${parquetImportState.percent}%`, transition: "width 0.3s" }} />
                         </div>
                       </div>
                     )}
@@ -3022,7 +3022,7 @@ export default function AdminDashboard() {
                           <span>CSV: {csvImportState.message}</span><span>{csvImportState.percent}%</span>
                         </div>
                         <div style={{ background: "#E5E7EB", borderRadius: 4, height: 6 }}>
-                          <div style={{ background: "#246BEB", height: 6, borderRadius: 4, width: `${csvImportState.percent}%`, transition: "width 0.3s" }} />
+                          <div style={{ background: "#16654E", height: 6, borderRadius: 4, width: `${csvImportState.percent}%`, transition: "width 0.3s" }} />
                         </div>
                       </div>
                     )}
@@ -3039,7 +3039,7 @@ export default function AdminDashboard() {
                     {vocImportJobState.status === 'running' && (
                       <div style={{ padding: "12px 16px", background: "#EFF6FF", border: "1px solid #BFDBFE", borderRadius: 8, marginBottom: 8 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                          <Loader2 className="h-4 w-4 animate-spin" style={{ color: "#2563EB", flexShrink: 0 }} />
+                          <Loader2 className="h-4 w-4 animate-spin" style={{ color: "#16654E", flexShrink: 0 }} />
                           <span style={{ fontSize: 13, fontWeight: 600, color: "#1E40AF" }}>서버 CSV 백그라운드 처리 중...</span>
                           <span style={{ fontSize: 12, color: "#3B82F6", marginLeft: "auto" }}>
                             {vocImportJobState.current > 0 ? `${vocImportJobState.current.toLocaleString()} / ${vocImportJobState.total.toLocaleString()}건` : ''}
@@ -3051,7 +3051,7 @@ export default function AdminDashboard() {
                           <span>{vocImportJobState.percentage}%{vocImportJobState.speed ? ` · ${vocImportJobState.speed}` : ''}{vocImportJobState.ragAdded ? ` · RAG ${vocImportJobState.ragAdded.toLocaleString()}건` : ''}</span>
                         </div>
                         <div style={{ background: "#DBEAFE", borderRadius: 4, height: 8 }}>
-                          <div style={{ background: "#2563EB", height: 8, borderRadius: 4, width: `${vocImportJobState.percentage}%`, transition: "width 0.5s ease" }} />
+                          <div style={{ background: "#16654E", height: 8, borderRadius: 4, width: `${vocImportJobState.percentage}%`, transition: "width 0.5s ease" }} />
                         </div>
                         <div style={{ fontSize: 11, color: "#6B7280", marginTop: 6 }}>다른 페이지로 이동해도 처리가 계속됩니다. 완료 시 알림이 표시됩니다.</div>
                       </div>
@@ -3086,7 +3086,7 @@ export default function AdminDashboard() {
                           <span>{localVocImportState.message}</span><span>{localVocImportState.percent}%</span>
                         </div>
                         <div style={{ background: "#E5E7EB", borderRadius: 4, height: 6, width: 300 }}>
-                          <div style={{ background: "#246BEB", height: 6, borderRadius: 4, width: `${localVocImportState.percent}%`, transition: "width 0.3s" }} />
+                          <div style={{ background: "#16654E", height: 6, borderRadius: 4, width: `${localVocImportState.percent}%`, transition: "width 0.3s" }} />
                         </div>
                       </div>
                     )}
@@ -3102,7 +3102,7 @@ export default function AdminDashboard() {
                   <button
                     onClick={handleLocalVocImport}
                     disabled={localVocImportState.status === 'running'}
-                    style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 6, padding: "9px 14px", background: "#246BEB", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: FF, opacity: localVocImportState.status === 'running' ? 0.6 : 1, whiteSpace: "nowrap" }}
+                    style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 6, padding: "9px 14px", background: "#16654E", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: FF, opacity: localVocImportState.status === 'running' ? 0.6 : 1, whiteSpace: "nowrap" }}
                   >
                     {localVocImportState.status === 'running'
                       ? <><Loader2 className="h-3.5 w-3.5 animate-spin" /> RAG 등록 중...</>
@@ -3181,7 +3181,7 @@ export default function AdminDashboard() {
                     onClick={() => { createModelMutation.mutate(); setShowAddModelForm(false); }}
                     disabled={createModelMutation.isPending || !newModel.name || !newModel.modelPath}
                     data-testid="button-add-model"
-                    style={{ padding: "8px 18px", background: "#2563EB", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF, opacity: (createModelMutation.isPending || !newModel.name || !newModel.modelPath) ? 0.6 : 1 }}
+                    style={{ padding: "8px 18px", background: "#16654E", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF, opacity: (createModelMutation.isPending || !newModel.name || !newModel.modelPath) ? 0.6 : 1 }}
                   >
                     {createModelMutation.isPending ? "추가 중..." : "모델 추가"}
                   </button>
@@ -3208,7 +3208,7 @@ export default function AdminDashboard() {
                   <button
                     onClick={() => setShowAddModelForm(true)}
                     data-testid="button-toggle-add-model"
-                    style={{ display: "flex", alignItems: "center", gap: 6, padding: "9px 16px", background: "#246BEB", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 500, cursor: "pointer", fontFamily: FF, whiteSpace: "nowrap" }}
+                    style={{ display: "flex", alignItems: "center", gap: 6, padding: "9px 16px", background: "#16654E", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 500, cursor: "pointer", fontFamily: FF, whiteSpace: "nowrap" }}
                   >
                     <Plus className="h-4 w-4" /> 모델 추가
                   </button>
@@ -3223,7 +3223,7 @@ export default function AdminDashboard() {
                   {models.map((model) => {
                     const priorityInfo = (() => {
                       switch (model.priority) {
-                        case 'primary': return { label: '주 모델', badgeBg: '#EFF6FF', badgeColor: '#1D4ED8', badgeBorder: '#BFDBFE' };
+                        case 'primary': return { label: '주 모델', badgeBg: '#EFF6FF', badgeColor: '#104C3B', badgeBorder: '#BFDBFE' };
                         case 'secondary': return { label: '보조 모델', badgeBg: '#F3F4F6', badgeColor: '#6B7280', badgeBorder: '#E5E7EB' };
                         case 'fallback': return { label: '대체 모델', badgeBg: '#FFFBEB', badgeColor: '#D97706', badgeBorder: '#FDE68A' };
                         default: return { label: '일반 모델', badgeBg: '#F3F4F6', badgeColor: '#6B7280', badgeBorder: '#E5E7EB' };
@@ -3248,7 +3248,7 @@ export default function AdminDashboard() {
                               onCheckedChange={(checked) => updateModelMutation.mutate({ id: model.id, isActive: checked ? "true" : "false" })}
                               data-testid={`switch-active-${model.id}`}
                             />
-                            <span style={{ fontSize: 12, fontWeight: 600, color: model.isActive === "true" ? "#246BEB" : "#9CA3AF" }}>
+                            <span style={{ fontSize: 12, fontWeight: 600, color: model.isActive === "true" ? "#16654E" : "#9CA3AF" }}>
                               {model.isActive === "true" ? "ON" : "OFF"}
                             </span>
                           </div>
@@ -3276,7 +3276,7 @@ export default function AdminDashboard() {
                               {cfg.host && (
                                 <div style={{ display: "flex", gap: 8 }}>
                                   <span style={{ color: "#9CA3AF", minWidth: 40 }}>호스트</span>
-                                  <span style={{ color: "#246BEB" }}>{cfg.host}</span>
+                                  <span style={{ color: "#16654E" }}>{cfg.host}</span>
                                 </div>
                               )}
                               {cfg.ramRequired && (
@@ -3625,7 +3625,7 @@ export default function AdminDashboard() {
                   {/* API 설정 */}
                   {newIntegration.type === "api" ? (
                     <div style={{ background: "#F0F7FF", border: "1px solid #BFDBFE", borderRadius: 6, padding: 14, display: "flex", flexDirection: "column", gap: 12 }}>
-                      <div style={{ fontSize: 14, fontWeight: 600, color: "#1D4ED8", fontFamily: FF }}>API 연계 설정</div>
+                      <div style={{ fontSize: 14, fontWeight: 600, color: "#104C3B", fontFamily: FF }}>API 연계 설정</div>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                         <div>
                           <div style={{ fontSize: 14, fontWeight: 600, color: "#374151", marginBottom: 6, fontFamily: FF }}>API 타입</div>
@@ -3653,7 +3653,7 @@ export default function AdminDashboard() {
                       <div>
                         <div style={{ fontSize: 14, fontWeight: 600, color: "#374151", marginBottom: 6, fontFamily: FF }}>API URL</div>
                         <Input value={newIntegration.config.url} onChange={(e) => setNewIntegration({ ...newIntegration, config: { ...newIntegration.config, url: e.target.value } })} placeholder="예: http://metabase.example.com/api/public/card/abc123" data-testid="input-api-url" style={{ height: 40, fontSize: 14, fontFamily: FF, border: "1px solid #D1D5DB", borderRadius: 6 }} />
-                        <div style={{ fontSize: 12, color: "#2563EB", marginTop: 4, fontFamily: FF }}>Metabase 공유 링크: 설정 → 공유 및 임베딩 → 공개 링크에서 생성</div>
+                        <div style={{ fontSize: 12, color: "#16654E", marginTop: 4, fontFamily: FF }}>Metabase 공유 링크: 설정 → 공유 및 임베딩 → 공개 링크에서 생성</div>
                       </div>
                       <div>
                         <div style={{ fontSize: 14, fontWeight: 600, color: "#374151", marginBottom: 6, fontFamily: FF }}>인증 방식</div>
@@ -3710,7 +3710,7 @@ export default function AdminDashboard() {
                       onClick={() => { createIntegrationMutation.mutate(); setShowAddIntegrationForm(false); }}
                       disabled={createIntegrationMutation.isPending || !newIntegration.name}
                       data-testid="button-add-integration"
-                      style={{ padding: "8px 18px", background: "#2563EB", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF, opacity: (createIntegrationMutation.isPending || !newIntegration.name) ? 0.6 : 1 }}
+                      style={{ padding: "8px 18px", background: "#16654E", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF, opacity: (createIntegrationMutation.isPending || !newIntegration.name) ? 0.6 : 1 }}
                     >
                       {createIntegrationMutation.isPending ? "추가 중..." : "연계 설정 추가"}
                     </button>
@@ -3730,9 +3730,9 @@ export default function AdminDashboard() {
                   type="button"
                   onClick={() => setShowAddIntegrationForm(true)}
                   data-testid="button-toggle-add-integration"
-                  style={{ display: "inline-flex", alignItems: "center", gap: 6, height: 40, padding: "0 18px", flexShrink: 0, backgroundColor: "#246BEB", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF }}
+                  style={{ display: "inline-flex", alignItems: "center", gap: 6, height: 40, padding: "0 18px", flexShrink: 0, backgroundColor: "#16654E", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF }}
                   onMouseEnter={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#1A56D3")}
-                  onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#246BEB")}
+                  onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#16654E")}
                 >
                   <Plus style={{ width: 15, height: 15 }} />
                   연계 설정 추가
@@ -3784,7 +3784,7 @@ export default function AdminDashboard() {
                               {setting.description && <div style={{ fontSize: 12, color: "#9CA3AF", marginTop: 2 }}>{setting.description}</div>}
                             </td>
                             <td style={{ padding: "13px 10px" }}>
-                              <span style={{ fontSize: 11, fontWeight: 600, padding: "2px 8px", borderRadius: 4, background: isAPI ? "#EFF6FF" : "#F0FDF4", color: isAPI ? "#1D4ED8" : "#065F46", border: isAPI ? "1px solid #BFDBFE" : "1px solid #A7F3D0" }}>
+                              <span style={{ fontSize: 11, fontWeight: 600, padding: "2px 8px", borderRadius: 4, background: isAPI ? "#EFF6FF" : "#F0FDF4", color: isAPI ? "#104C3B" : "#065F46", border: isAPI ? "1px solid #BFDBFE" : "1px solid #A7F3D0" }}>
                                 {isAPI ? "API 연계" : "DB 연계"}
                               </span>
                             </td>
@@ -3804,7 +3804,7 @@ export default function AdminDashboard() {
                                   disabled={testIntegrationMutation.isPending}
                                   data-testid={`button-test-${setting.id}`}
                                   style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "5px 10px", fontSize: 12, fontWeight: 500, border: "1px solid #E5E7EB", borderRadius: 5, background: "#fff", color: "#374151", cursor: "pointer", fontFamily: FF }}
-                                  onMouseEnter={e => ((e.currentTarget as HTMLElement).style.borderColor = "#246BEB")}
+                                  onMouseEnter={e => ((e.currentTarget as HTMLElement).style.borderColor = "#16654E")}
                                   onMouseLeave={e => ((e.currentTarget as HTMLElement).style.borderColor = "#E5E7EB")}
                                 >
                                   <Network style={{ width: 13, height: 13 }} />테스트
@@ -3866,9 +3866,9 @@ export default function AdminDashboard() {
                           toast({ title: "이상치 탐지 완료", description: `${data.outliers?.length || 0}개의 이상치가 탐지되었습니다.` });
                         }}
                         data-testid="button-detect-outliers"
-                        style={{ display: "inline-flex", alignItems: "center", gap: 6, height: 40, padding: "0 18px", backgroundColor: "#246BEB", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF, flexShrink: 0 }}
+                        style={{ display: "inline-flex", alignItems: "center", gap: 6, height: 40, padding: "0 18px", backgroundColor: "#16654E", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF, flexShrink: 0 }}
                         onMouseEnter={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#1A56D3")}
-                        onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#246BEB")}
+                        onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#16654E")}
                       >
                         <AlertCircle style={{ width: 15, height: 15 }} />
                         이상치 자동 탐지
@@ -3891,18 +3891,18 @@ export default function AdminDashboard() {
                         <div style={{ padding: "16px 20px 20px", borderTop: "1px solid #E5E7EB", background: "#F9FAFB" }}>
                           {/* 3단계 스텝 */}
                           <div style={{ position: "relative", display: "flex", marginBottom: 20 }}>
-                            <div style={{ position: "absolute", top: 11, left: 11, right: "calc(33.33% - 11px)", height: 2, background: "#246BEB", zIndex: 0 }} />
+                            <div style={{ position: "absolute", top: 11, left: 11, right: "calc(33.33% - 11px)", height: 2, background: "#16654E", zIndex: 0 }} />
                             {([
                               { step: "1단계", title: "자동 이상치 탐지", items: ['아래 "이상치 자동 탐지" 버튼을 클릭합니다.', "시스템이 Z-score, 특수문자 비율, 반복 문자 패턴 등을 분석합니다.", '탐지된 이상치는 자동으로 "학습 제외" 상태로 표시됩니다.'] },
                               { step: "2단계", title: "데이터 품질 현황 확인", items: ["전체 피드백 수, 이상치 수, 승인/대기/거부 상태를 확인합니다.", "데이터 품질 점수(0~100점)를 확인합니다."] },
                               { step: "3단계", title: "수동 관리", items: ["개별 피드백의 이상치 여부를 수동으로 표시/해제할 수 있습니다.", "필요시 이상치를 완전히 삭제할 수 있습니다."] },
                             ] as const).map(({ step, title, items }) => (
                               <div key={step} style={{ flex: 1, position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
-                                <div style={{ width: 22, height: 22, borderRadius: "50%", background: "#246BEB", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 8, flexShrink: 0 }}>
+                                <div style={{ width: 22, height: 22, borderRadius: "50%", background: "#16654E", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 8, flexShrink: 0 }}>
                                   <Check style={{ width: 13, height: 13, color: "#fff" }} />
                                 </div>
                                 <div style={{ fontSize: 12, color: "#9CA3AF", marginBottom: 2 }}>{step}</div>
-                                <div style={{ fontSize: 14, fontWeight: 700, color: "#246BEB", marginBottom: 8 }}>{title}</div>
+                                <div style={{ fontSize: 14, fontWeight: 700, color: "#16654E", marginBottom: 8 }}>{title}</div>
                                 <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: "#374151", lineHeight: 1.7, listStyleType: "disc" }}>
                                   {items.map((item, i) => <li key={i}>{item}</li>)}
                                 </ul>
@@ -3929,7 +3929,7 @@ export default function AdminDashboard() {
                         {([
                           { label: "전체 피드백", value: trainingQuality?.totalFeedbacks ?? 0, color: "#111827" },
                           { label: "이상치 수",   value: trainingQuality?.outlierCount    ?? 0, color: "#DC2626" },
-                          { label: "품질 점수",   value: trainingQuality?.qualityScore    ?? 0, color: "#246BEB" },
+                          { label: "품질 점수",   value: trainingQuality?.qualityScore    ?? 0, color: "#16654E" },
                         ] as const).map(({ label, value, color }) => (
                           <div key={label} style={{ background: "#F9FAFB", border: "1px solid #E5E7EB", borderRadius: 8, padding: "20px 24px", textAlign: "center" }}>
                             <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 8 }}>{label}</div>
@@ -3946,7 +3946,7 @@ export default function AdminDashboard() {
                         {([
                           { label: "대기 중", value: trainingQuality?.pendingCount   ?? 0, color: "#111827" },
                           { label: "거부됨",  value: trainingQuality?.rejectedCount  ?? 0, color: "#DC2626" },
-                          { label: "승인됨",  value: trainingQuality?.approvedCount  ?? 0, color: "#246BEB" },
+                          { label: "승인됨",  value: trainingQuality?.approvedCount  ?? 0, color: "#16654E" },
                         ] as const).map(({ label, value, color }) => (
                           <div key={label} style={{ background: "#F9FAFB", border: "1px solid #E5E7EB", borderRadius: 8, padding: "20px 24px", textAlign: "center" }}>
                             <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 8 }}>{label}</div>
@@ -3984,11 +3984,11 @@ export default function AdminDashboard() {
                 const now = new Date();
                 const expired = license.expiresAt && new Date(license.expiresAt) < now;
                 if (expired) return { label: "만료", bg: "#F3F4F6", color: "#6B7280", border: "#E5E7EB" };
-                if (license.isActive === "true") return { label: "활성", bg: "#EFF6FF", color: "#1D4ED8", border: "#BFDBFE" };
+                if (license.isActive === "true") return { label: "활성", bg: "#EFF6FF", color: "#104C3B", border: "#BFDBFE" };
                 return { label: "비활성", bg: "#FFFBEB", color: "#D97706", border: "#FDE68A" };
               };
               const getLicenseTypeInfo = (type: string) => {
-                if (type === "enterprise") return { label: "Enterprise (GPU)", bg: "#EFF6FF", color: "#1D4ED8" };
+                if (type === "enterprise") return { label: "Enterprise (GPU)", bg: "#EFF6FF", color: "#104C3B" };
                 if (type === "lite") return { label: "Lite (CPU)", bg: "#F3F4F6", color: "#6B7280" };
                 return { label: "평가판", bg: "#FFFBEB", color: "#D97706" };
               };
@@ -4014,7 +4014,7 @@ export default function AdminDashboard() {
                         onClick={() => activateLicenseMutation.mutate()}
                         disabled={!licenseKey || activateLicenseMutation.isPending}
                         data-testid="button-activate-license"
-                        style={{ padding: "9px 18px", background: "#246BEB", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 500, cursor: !licenseKey || activateLicenseMutation.isPending ? "not-allowed" : "pointer", opacity: !licenseKey || activateLicenseMutation.isPending ? 0.6 : 1, whiteSpace: "nowrap", fontFamily: FF, display: "flex", alignItems: "center", gap: 6 }}
+                        style={{ padding: "9px 18px", background: "#16654E", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, fontWeight: 500, cursor: !licenseKey || activateLicenseMutation.isPending ? "not-allowed" : "pointer", opacity: !licenseKey || activateLicenseMutation.isPending ? 0.6 : 1, whiteSpace: "nowrap", fontFamily: FF, display: "flex", alignItems: "center", gap: 6 }}
                       >
                         {activateLicenseMutation.isPending ? <><Loader2 style={{ width: 14, height: 14 }} className="animate-spin" />등록 중...</> : "라이선스 등록"}
                       </button>
@@ -4038,7 +4038,7 @@ export default function AdminDashboard() {
                           return (
                             <tr key={license.id}
                               data-testid={`license-item-${license.id}`}
-                              style={{ borderBottom: "1px solid #F3F4F6", borderLeft: isActive ? "3px solid #246BEB" : "3px solid transparent" }}
+                              style={{ borderBottom: "1px solid #F3F4F6", borderLeft: isActive ? "3px solid #16654E" : "3px solid transparent" }}
                             >
                               <td style={{ padding: "12px 12px" }}>
                                 <span style={{ fontSize: 11, fontWeight: 600, padding: "3px 8px", borderRadius: 4, background: status.bg, color: status.color, border: `1px solid ${status.border}` }}>

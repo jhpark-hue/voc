@@ -17,8 +17,8 @@ const pageBtn = (active = false, disabled = false): React.CSSProperties => ({
   height: 32, minWidth: 32, padding: "0 10px", borderRadius: 6,
   fontSize: 14, fontWeight: active ? 600 : 400,
   color: active ? "#fff" : disabled ? "#D1D5DB" : "#374151",
-  backgroundColor: active ? "#246BEB" : "transparent",
-  border: `1px solid ${active ? "#246BEB" : "#E5E7EB"}`,
+  backgroundColor: active ? "#16654E" : "transparent",
+  border: `1px solid ${active ? "#16654E" : "#E5E7EB"}`,
   cursor: disabled ? "not-allowed" : "pointer",
   fontFamily: FF, display: "inline-flex", alignItems: "center", justifyContent: "center",
   opacity: disabled ? 0.5 : 1, lineHeight: 1,
@@ -166,12 +166,12 @@ export default function ApprovalLineManagement({ currentUser }: ApprovalLineMana
           style={{
             display: "inline-flex", alignItems: "center", gap: 6,
             height: 40, padding: "0 18px", flexShrink: 0,
-            backgroundColor: "#246BEB", color: "#fff",
+            backgroundColor: "#16654E", color: "#fff",
             border: "none", borderRadius: 6,
             fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FF,
           }}
           onMouseEnter={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#1A56D3")}
-          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#246BEB")}
+          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#16654E")}
         >
           <Plus size={15} />
           결재라인 추가
@@ -262,7 +262,7 @@ export default function ApprovalLineManagement({ currentUser }: ApprovalLineMana
                         onClick={() => openEdit(line)}
                         data-testid={`button-edit-${line.id}`}
                         style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "#6B7280", display: "flex", alignItems: "center" }}
-                        onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "#246BEB")}
+                        onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "#16654E")}
                         onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = "#6B7280")}
                       >
                         <Pencil size={15} />
@@ -395,7 +395,7 @@ export default function ApprovalLineManagement({ currentUser }: ApprovalLineMana
                 onClick={handleSubmit}
                 disabled={createMutation.isPending || updateMutation.isPending || !formData.department}
                 data-testid="button-submit"
-                style={{ backgroundColor: "#2563EB", color: "#fff", fontFamily: FF, fontSize: 14, border: "none" }}
+                style={{ backgroundColor: "#16654E", color: "#fff", fontFamily: FF, fontSize: 14, border: "none" }}
               >
                 {editingLine ? "수정" : "추가"}
               </Button>

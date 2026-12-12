@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import "./login.css";
+import AtenaBrand from "@/components/AtenaBrand";
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
@@ -40,23 +41,18 @@ export default function LoginPage() {
         로그인 폼으로 바로가기
       </a>
 
-      <aside className="aat-login-rail" aria-label="A²T• AI-PMP">
+      <aside className="aat-login-rail" aria-label="AI ATENA 민원관리">
         <div className="aat-login-brand">
-          <span className="aat-login-wordmark" aria-label="A²T•">
-            A<sup>2</sup>T<span className="aat-login-brand-dot">•</span>
-          </span>
-          <span className="aat-login-product">AI-PMP</span>
+          <AtenaBrand inverse />
         </div>
         <div className="aat-login-rail-rule" />
-        <p className="aat-login-rail-caption">계정으로 로그인하세요</p>
+        <p className="aat-login-rail-caption">현장을 이해하는 AI,<br />민원 업무를 연결하는 기술.</p>
+        <div className="aat-login-rail-signature">THINK. BUILD. CONNECT.<span>AI-PMP · 통합 민원관리</span></div>
       </aside>
 
       <section className="aat-login-workspace" aria-label="로그인">
         <header className="aat-login-mobile-brand">
-          <span className="aat-login-wordmark" aria-label="A²T•">
-            A<sup>2</sup>T<span className="aat-login-brand-dot">•</span>
-          </span>
-          <span className="aat-login-product">AI-PMP</span>
+          <AtenaBrand inverse />
         </header>
 
         <div className="aat-login-content">
@@ -126,8 +122,7 @@ export default function LoginPage() {
         </div>
 
         <footer className="aat-login-footer">
-          <span className="aat-login-footer-mark">A²T•</span>
-          <span>AI-PMP</span>
+          <span>© {new Date().getFullYear()} AI ATENA</span><span>AI-PMP · 통합 민원관리</span>
         </footer>
       </section>
     </main>

@@ -109,7 +109,7 @@ function fmt(d?: string | Date | null) {
 function StatusBadge({ status }: { status: string }) {
   const cfg: Record<string, { border: string; color: string; bg: string }> = {
     "접수":   { border: "1px solid #6C6C6C", color: "#6C6C6C", bg: "transparent" },
-    "처리중": { border: "1px solid #246BEB", color: "#246BEB", bg: "transparent" },
+    "처리중": { border: "1px solid #16654E", color: "#16654E", bg: "transparent" },
     "재배정": { border: "none",              color: "#fff",    bg: "#F48613"      },
   };
   const s = cfg[status] ?? cfg["접수"];
@@ -159,7 +159,7 @@ function InlineDropdown({
           width: "100%", height: 40,
           display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6,
           padding: "0 12px",
-          border: `1px solid ${open ? "#246BEB" : "#E5E7EB"}`,
+          border: `1px solid ${open ? "#16654E" : "#E5E7EB"}`,
           borderRadius: 6, backgroundColor: disabled ? "#F9FAFB" : "#fff",
           cursor: disabled ? "default" : "pointer",
           fontSize: 14, color: value ? "#111827" : "#9CA3AF", fontFamily: FF,
@@ -196,7 +196,7 @@ function InlineDropdown({
               onMouseLeave={e => { if (opt !== value) (e.currentTarget as HTMLElement).style.backgroundColor = opt === value ? "#EFF6FF" : "transparent"; }}
             >
               <span>{opt}</span>
-              {opt === value && <Check size={13} color="#246BEB" />}
+              {opt === value && <Check size={13} color="#16654E" />}
             </button>
           ))}
         </div>
@@ -291,7 +291,7 @@ function DeptSelectPanel({
               <button key={g.label} onClick={() => setActiveTab(g.label)} style={{
                 width: "100%", textAlign: "left", padding: "10px 16px",
                 fontSize: 14, fontWeight: isActive ? 600 : 400,
-                color: isActive ? "#246BEB" : "#374151",
+                color: isActive ? "#16654E" : "#374151",
                 backgroundColor: isActive ? "#EFF6FF" : "transparent",
                 border: "none", cursor: "pointer",
                 display: "flex", alignItems: "center", justifyContent: "space-between",
@@ -300,7 +300,7 @@ function DeptSelectPanel({
                 <span>{g.label}</span>
                 {selCount > 0 && (
                   <span style={{
-                    width: 18, height: 18, backgroundColor: "#246BEB", color: "#fff",
+                    width: 18, height: 18, backgroundColor: "#16654E", color: "#fff",
                     borderRadius: 99, fontSize: 11, fontWeight: 700,
                     display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
                   }}>{selCount > 99 ? "99+" : selCount}</span>
@@ -319,14 +319,14 @@ function DeptSelectPanel({
                 <label key={dept} onClick={() => toggleDept(dept)} style={{
                   display: "flex", alignItems: "center", gap: 8,
                   cursor: "pointer", fontSize: 13, fontFamily: FF,
-                  color: checked ? "#246BEB" : "#374151",
+                  color: checked ? "#16654E" : "#374151",
                   fontWeight: checked ? 500 : 400,
                   whiteSpace: "nowrap",
                 }}>
                   <span style={{
                     width: 15, height: 15, borderRadius: 3, flexShrink: 0,
-                    border: `1.5px solid ${checked ? "#246BEB" : "#D1D5DB"}`,
-                    backgroundColor: checked ? "#246BEB" : "#fff",
+                    border: `1.5px solid ${checked ? "#16654E" : "#D1D5DB"}`,
+                    backgroundColor: checked ? "#16654E" : "#fff",
                     display: "flex", alignItems: "center", justifyContent: "center",
                     transition: "all 0.1s",
                   }}>
@@ -346,7 +346,7 @@ function DeptSelectPanel({
       <div style={{ padding: "10px 16px", borderTop: "1px solid #F3F4F6", display: "flex", justifyContent: "flex-end" }}>
         <button onClick={handleConfirm} style={{
           padding: "7px 28px", fontSize: 14, fontWeight: 600,
-          color: "#fff", backgroundColor: "#246BEB",
+          color: "#fff", backgroundColor: "#16654E",
           border: "none", borderRadius: 6, cursor: "pointer", fontFamily: FF,
         }}>확인</button>
       </div>
@@ -485,9 +485,9 @@ function AiAssignCard({
               onClick={() => setCollabPanelOpen(true)}
               style={{
                 display: "inline-flex", alignItems: "center", gap: 5,
-                border: "1px dashed #246BEB", borderRadius: 4,
+                border: "1px dashed #16654E", borderRadius: 4,
                 height: 40, padding: "0 14px", background: "transparent",
-                cursor: "pointer", fontSize: 13, color: "#246BEB", fontFamily: FF,
+                cursor: "pointer", fontSize: 13, color: "#16654E", fontFamily: FF,
               }}
             >
               <Plus size={13} />추가
@@ -619,7 +619,7 @@ function SimpleSelect({
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.backgroundColor = opt.value === value ? "#EFF6FF" : "transparent"; }}
             >
               <span>{opt.label}</span>
-              {opt.value === value && <Check size={13} color="#246BEB" />}
+              {opt.value === value && <Check size={13} color="#16654E" />}
             </button>
           ))}
         </div>
@@ -837,12 +837,12 @@ function DepartmentUserPetitionView({ petition }: { petition: Petition }) {
   const phaseIcon = (phase: string, done: boolean) => {
     if (done) return <CheckCircle2 size={13} color="#15803D" />;
     switch (phase) {
-      case "analysis":     return <Brain size={13} color="#246BEB" />;
-      case "context":      return <Database size={13} color="#246BEB" />;
+      case "analysis":     return <Brain size={13} color="#16654E" />;
+      case "context":      return <Database size={13} color="#16654E" />;
       case "template":
-      case "template_done":return <FileText size={13} color="#246BEB" />;
-      case "generating":   return <Sparkles size={13} color="#246BEB" />;
-      default:             return <Loader2 size={13} color="#246BEB" style={{ animation: "spin 1s linear infinite" }} />;
+      case "template_done":return <FileText size={13} color="#16654E" />;
+      case "generating":   return <Sparkles size={13} color="#16654E" />;
+      default:             return <Loader2 size={13} color="#16654E" style={{ animation: "spin 1s linear infinite" }} />;
     }
   };
 
@@ -855,7 +855,7 @@ function DepartmentUserPetitionView({ petition }: { petition: Petition }) {
   const getStepLabel = (step: number): { label: string; color: string; bg: string; border: string } => {
     if (currentApprovalStep === -1) return { label: "반려", color: "#DC2626", bg: "#FEF2F2", border: "#FECACA" };
     if (step < currentApprovalStep) return { label: "승인", color: "#15803D", bg: "#DCFCE7", border: "#BBF7D0" };
-    if (step === currentApprovalStep && currentApprovalStep > 0) return { label: "검토 중", color: "#1D4ED8", bg: "#EFF6FF", border: "#BFDBFE" };
+    if (step === currentApprovalStep && currentApprovalStep > 0) return { label: "검토 중", color: "#104C3B", bg: "#EFF6FF", border: "#BFDBFE" };
     return { label: "요청 전", color: "#6B7280", bg: "#F9FAFB", border: "#D1D5DB" };
   };
 
@@ -1088,7 +1088,7 @@ function DepartmentUserPetitionView({ petition }: { petition: Petition }) {
                       <span style={{
                         display: "inline-flex", alignItems: "center", gap: 6,
                         fontSize: 12, padding: "4px 12px", borderRadius: 9999,
-                        backgroundColor: "#EFF6FF", color: "#1D4ED8",
+                        backgroundColor: "#EFF6FF", color: "#104C3B",
                         border: "1px solid #BFDBFE", fontFamily: FF,
                       }}>
                         <Loader2 size={12} style={{ animation: "spin 1s linear infinite" }} />
@@ -1100,7 +1100,7 @@ function DepartmentUserPetitionView({ petition }: { petition: Petition }) {
                           display: "inline-flex", alignItems: "center", gap: 5,
                           fontSize: 12, padding: "3px 10px", borderRadius: 9999,
                           backgroundColor: p.done ? "#DCFCE7" : "#EFF6FF",
-                          color: p.done ? "#15803D" : "#1D4ED8",
+                          color: p.done ? "#15803D" : "#104C3B",
                           border: `1px solid ${p.done ? "#BBF7D0" : "#BFDBFE"}`,
                           fontFamily: FF,
                         }}>
@@ -1231,12 +1231,12 @@ function DepartmentUserPetitionView({ petition }: { petition: Petition }) {
               disabled={requestApprovalMutation.isPending || !response}
               style={{
                 height: 36, padding: "0 28px", fontSize: 14, fontWeight: 600, fontFamily: FF,
-                backgroundColor: "#246BEB", color: "#fff",
+                backgroundColor: "#16654E", color: "#fff",
                 border: "none", borderRadius: 6, cursor: "pointer",
                 opacity: (!response) ? 0.5 : 1,
               }}
               onMouseEnter={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#1A56D3")}
-              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#246BEB")}
+              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.backgroundColor = "#16654E")}
             >
               {requestApprovalMutation.isPending ? "요청 중…" : "결재요청"}
             </button>
@@ -1268,7 +1268,7 @@ function DepartmentUserPetitionView({ petition }: { petition: Petition }) {
                 value={extendDays}
                 onChange={e => setExtendDays(Number(e.target.value))}
                 style={{ width: "100%", height: 38, padding: "0 12px", fontSize: 13, fontFamily: FF, border: "1px solid #D1D5DB", borderRadius: 6, outline: "none", backgroundColor: "#fff", color: "#111827", cursor: "pointer" }}
-                onFocus={e => (e.currentTarget.style.borderColor = "#246BEB")}
+                onFocus={e => (e.currentTarget.style.borderColor = "#16654E")}
                 onBlur={e => (e.currentTarget.style.borderColor = "#D1D5DB")}
               >
                 {[3, 5, 7, 10, 14, 30].map(d => (
@@ -1288,7 +1288,7 @@ function DepartmentUserPetitionView({ petition }: { petition: Petition }) {
                 placeholder="연장이 필요한 사유를 상세히 입력해 주세요."
                 rows={4}
                 style={{ width: "100%", padding: "10px 12px", fontSize: 13, fontFamily: FF, border: "1px solid #D1D5DB", borderRadius: 6, outline: "none", resize: "vertical", boxSizing: "border-box", lineHeight: 1.6 }}
-                onFocus={e => (e.currentTarget.style.borderColor = "#246BEB")}
+                onFocus={e => (e.currentTarget.style.borderColor = "#16654E")}
                 onBlur={e => (e.currentTarget.style.borderColor = "#D1D5DB")}
               />
             </div>
@@ -1304,7 +1304,7 @@ function DepartmentUserPetitionView({ petition }: { petition: Petition }) {
               <button
                 onClick={() => extendMutation.mutate()}
                 disabled={!extendReason.trim() || extendMutation.isPending}
-                style={{ height: 36, padding: "0 20px", fontSize: 13, fontFamily: FF, border: "none", borderRadius: 6, backgroundColor: !extendReason.trim() || extendMutation.isPending ? "#93C5FD" : "#246BEB", color: "#fff", cursor: !extendReason.trim() || extendMutation.isPending ? "not-allowed" : "pointer", fontWeight: 600 }}
+                style={{ height: 36, padding: "0 20px", fontSize: 13, fontFamily: FF, border: "none", borderRadius: 6, backgroundColor: !extendReason.trim() || extendMutation.isPending ? "#93C5FD" : "#16654E", color: "#fff", cursor: !extendReason.trim() || extendMutation.isPending ? "not-allowed" : "pointer", fontWeight: 600 }}
               >
                 {extendMutation.isPending ? "신청 중..." : "연장 신청"}
               </button>
@@ -1449,7 +1449,7 @@ export default function PetitionDetail() {
   if (!petition) return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", gap: 16, fontFamily: FF }}>
       <span style={{ color: "#6B7280" }}>민원을 찾을 수 없습니다.</span>
-      <button onClick={() => setLocation("/")} style={{ color: "#246BEB", background: "none", border: "none", cursor: "pointer", fontSize: 14 }}>목록으로</button>
+      <button onClick={() => setLocation("/")} style={{ color: "#16654E", background: "none", border: "none", cursor: "pointer", fontSize: 14 }}>목록으로</button>
     </div>
   );
 
@@ -1562,7 +1562,7 @@ export default function PetitionDetail() {
             onClick={handleSave}
             disabled={saveMutation.isPending}
             style={{
-              backgroundColor: "#246BEB", color: "#fff",
+              backgroundColor: "#16654E", color: "#fff",
               border: "none", borderRadius: 6,
               padding: "0 48px", height: 44,
               fontSize: 15, fontWeight: 700,
@@ -1570,7 +1570,7 @@ export default function PetitionDetail() {
               opacity: saveMutation.isPending ? 0.7 : 1,
             }}
             onMouseEnter={e => { (e.currentTarget as HTMLElement).style.backgroundColor = "#1A56D3"; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.backgroundColor = "#246BEB"; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.backgroundColor = "#16654E"; }}
           >
             {saveMutation.isPending ? "저장 중…" : getBtnLabel()}
           </button>
