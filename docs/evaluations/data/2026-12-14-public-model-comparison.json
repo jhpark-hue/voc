@@ -1,0 +1,677 @@
+{
+  "date": "2026-12-14",
+  "status": "completed_pilot_not_full_cohort",
+  "codeRevision": "5a3636ebab6637835fc7b0d5a165a80440fdea68",
+  "scope": {
+    "classificationQueries": 84,
+    "references": 336,
+    "departments": 14,
+    "pairedAnswerQuestions": 14,
+    "notFull35125": true,
+    "modelTrainingIndependence": "unknown"
+  },
+  "hardware": {
+    "cpu": "Intel Core i7-11800H",
+    "logicalCpus": 16,
+    "ramBytes": 32761184256,
+    "runtime": "llama-server 0.9.0-dev 6c01da627",
+    "threads": 8,
+    "context": 8192,
+    "batch": 2048,
+    "ubatch": 2048,
+    "gpuLayers": 0,
+    "generationTemperature": 0,
+    "generationSeed": 42,
+    "generationMaxTokens": 600
+  },
+  "modelSources": {
+    "admin": {
+      "repository": "gimhae-geunamja/bge-m3-ko-public-admin",
+      "revision": "b125afec995811c862c9ce779ba04e5190d2b196"
+    },
+    "gemma": {
+      "repository": "chohi/gemma-molit-finetuned",
+      "revision": "6a5482329183e42feb392585a9e3daf5193eca2d"
+    }
+  },
+  "protocol": {
+    "date": "2026-12-14",
+    "queryCount": 84,
+    "referenceCount": 336,
+    "departments": {
+      "고객홍보처": 6,
+      "광주승무센터": 6,
+      "동탄역": 6,
+      "디지털혁신처": 6,
+      "부산승무센터": 6,
+      "분당IDC": 6,
+      "수서관리역": 6,
+      "수서승무센터": 6,
+      "승무처": 6,
+      "시설기술처": 6,
+      "영업기획처": 6,
+      "영업운영처": 6,
+      "차량기술처": 6,
+      "평택지제역": 6
+    },
+    "conflictingSourceRowsExcluded": 228,
+    "nearReferenceCandidatesSkipped": 0,
+    "referenceExclusion": "NFKC + HTML stripping + alphanumeric normalization; no exact normalized query bodies, shared first 120 characters, or character-5gram Jaccard >=0.8 among selected reference candidates",
+    "classifier": "Raw cosine top 30; production minon-distance-knn-v1 ranking; fixed references shared by both embeddings",
+    "embeddingText": "Query: first 400 characters of body; reference: title first 80 + body first 320; same strings for both models; candidate token limit checked, not silently truncated",
+    "generation": "Qwen/Gemma paired on the same 14 questions and identical frozen MINON-selected RAG evidence. Dedicated llama-server, Q4_K_M, CPU only, 8 threads, 8192 context, 600 output limit, temperature 0, seed 42. This isolates the language model; no end-to-end admin+Gemma superiority claim.",
+    "limits": [
+      "Pilot, not a full 35125-case evaluation",
+      "Search references are separated, model-training independence is unknown",
+      "Model+runtime/precision comparison; not pure model architecture causal comparison"
+    ],
+    "sha256": {
+      "queries": "0bd7682e8c12f96ca450441a3c3f28d3409d9f73c910701defd2d95c9922b9fe",
+      "gold": "608d0ed281861fe6c099d20c4d03f5a427d61a48a05abd135999559ca5348258",
+      "references": "31219686933aea1a5a5acc79b0a069a2b1424de96dea36a1f0e08b0ae3e151f2"
+    },
+    "answerInputSha256": "eb72ddade07bebe000dd931f4d70074bdf387012e7f07a470f96895399e46daa"
+  },
+  "tokenAudit": {
+    "texts": 420,
+    "minTokens": 31,
+    "maxTokens": 236,
+    "over1024": 0,
+    "truncation": false,
+    "note": "Common character budget was applied before model tokenization, identically for both embeddings."
+  },
+  "classification": {
+    "algorithm": "minon-distance-knn-v1",
+    "minon": {
+      "n": 84,
+      "correct": 45,
+      "accuracy": 0.5357142857142857,
+      "macroF1": 0.511638746407654,
+      "top3": 0.7142857142857143,
+      "requiresReview": 47,
+      "perDepartment": [
+        {
+          "department": "고객홍보처",
+          "n": 6,
+          "correct": 1,
+          "recall": 0.16666666666666666,
+          "precision": 0.2,
+          "f1": 0.18181818181818182
+        },
+        {
+          "department": "광주승무센터",
+          "n": 6,
+          "correct": 4,
+          "recall": 0.6666666666666666,
+          "precision": 0.36363636363636365,
+          "f1": 0.47058823529411764
+        },
+        {
+          "department": "동탄역",
+          "n": 6,
+          "correct": 6,
+          "recall": 1,
+          "precision": 0.5454545454545454,
+          "f1": 0.7058823529411765
+        },
+        {
+          "department": "디지털혁신처",
+          "n": 6,
+          "correct": 2,
+          "recall": 0.3333333333333333,
+          "precision": 0.5,
+          "f1": 0.4
+        },
+        {
+          "department": "부산승무센터",
+          "n": 6,
+          "correct": 1,
+          "recall": 0.16666666666666666,
+          "precision": 0.25,
+          "f1": 0.2
+        },
+        {
+          "department": "분당IDC",
+          "n": 6,
+          "correct": 3,
+          "recall": 0.5,
+          "precision": 0.375,
+          "f1": 0.42857142857142855
+        },
+        {
+          "department": "수서관리역",
+          "n": 6,
+          "correct": 5,
+          "recall": 0.8333333333333334,
+          "precision": 0.8333333333333334,
+          "f1": 0.8333333333333334
+        },
+        {
+          "department": "수서승무센터",
+          "n": 6,
+          "correct": 0,
+          "recall": 0,
+          "precision": 0,
+          "f1": 0
+        },
+        {
+          "department": "승무처",
+          "n": 6,
+          "correct": 5,
+          "recall": 0.8333333333333334,
+          "precision": 0.5,
+          "f1": 0.625
+        },
+        {
+          "department": "시설기술처",
+          "n": 6,
+          "correct": 3,
+          "recall": 0.5,
+          "precision": 1,
+          "f1": 0.6666666666666666
+        },
+        {
+          "department": "영업기획처",
+          "n": 6,
+          "correct": 3,
+          "recall": 0.5,
+          "precision": 1,
+          "f1": 0.6666666666666666
+        },
+        {
+          "department": "영업운영처",
+          "n": 6,
+          "correct": 2,
+          "recall": 0.3333333333333333,
+          "precision": 0.5,
+          "f1": 0.4
+        },
+        {
+          "department": "차량기술처",
+          "n": 6,
+          "correct": 6,
+          "recall": 1,
+          "precision": 0.75,
+          "f1": 0.8571428571428571
+        },
+        {
+          "department": "평택지제역",
+          "n": 6,
+          "correct": 4,
+          "recall": 0.6666666666666666,
+          "precision": 0.8,
+          "f1": 0.7272727272727273
+        }
+      ]
+    },
+    "admin": {
+      "n": 84,
+      "correct": 32,
+      "accuracy": 0.38095238095238093,
+      "macroF1": 0.34237002493305013,
+      "top3": 0.6785714285714286,
+      "requiresReview": 65,
+      "perDepartment": [
+        {
+          "department": "고객홍보처",
+          "n": 6,
+          "correct": 0,
+          "recall": 0,
+          "precision": 0,
+          "f1": 0
+        },
+        {
+          "department": "광주승무센터",
+          "n": 6,
+          "correct": 2,
+          "recall": 0.3333333333333333,
+          "precision": 0.25,
+          "f1": 0.2857142857142857
+        },
+        {
+          "department": "동탄역",
+          "n": 6,
+          "correct": 6,
+          "recall": 1,
+          "precision": 0.375,
+          "f1": 0.5454545454545454
+        },
+        {
+          "department": "디지털혁신처",
+          "n": 6,
+          "correct": 2,
+          "recall": 0.3333333333333333,
+          "precision": 0.4,
+          "f1": 0.36363636363636365
+        },
+        {
+          "department": "부산승무센터",
+          "n": 6,
+          "correct": 0,
+          "recall": 0,
+          "precision": 0,
+          "f1": 0
+        },
+        {
+          "department": "분당IDC",
+          "n": 6,
+          "correct": 3,
+          "recall": 0.5,
+          "precision": 0.5,
+          "f1": 0.5
+        },
+        {
+          "department": "수서관리역",
+          "n": 6,
+          "correct": 4,
+          "recall": 0.6666666666666666,
+          "precision": 0.5714285714285714,
+          "f1": 0.6153846153846154
+        },
+        {
+          "department": "수서승무센터",
+          "n": 6,
+          "correct": 1,
+          "recall": 0.16666666666666666,
+          "precision": 0.14285714285714285,
+          "f1": 0.15384615384615385
+        },
+        {
+          "department": "승무처",
+          "n": 6,
+          "correct": 5,
+          "recall": 0.8333333333333334,
+          "precision": 0.45454545454545453,
+          "f1": 0.5882352941176471
+        },
+        {
+          "department": "시설기술처",
+          "n": 6,
+          "correct": 2,
+          "recall": 0.3333333333333333,
+          "precision": 0.5,
+          "f1": 0.4
+        },
+        {
+          "department": "영업기획처",
+          "n": 6,
+          "correct": 1,
+          "recall": 0.16666666666666666,
+          "precision": 0.5,
+          "f1": 0.25
+        },
+        {
+          "department": "영업운영처",
+          "n": 6,
+          "correct": 0,
+          "recall": 0,
+          "precision": 0,
+          "f1": 0
+        },
+        {
+          "department": "차량기술처",
+          "n": 6,
+          "correct": 3,
+          "recall": 0.5,
+          "precision": 0.6,
+          "f1": 0.5454545454545454
+        },
+        {
+          "department": "평택지제역",
+          "n": 6,
+          "correct": 3,
+          "recall": 0.5,
+          "precision": 0.6,
+          "f1": 0.5454545454545454
+        }
+      ]
+    }
+  },
+  "embeddingTiming": {
+    "minon": {
+      "referenceRows": 336,
+      "queryRows": 84,
+      "referenceSeconds": 96.89041053899564,
+      "querySeconds": 21.78900576522574,
+      "p50QuerySeconds": 0.1949024639907293,
+      "p95QuerySeconds": 0.5046496165101416,
+      "queryPerSecond": 3.8551552514644873,
+      "format": "GGUF F16, same llama-server, CLS pooling, no GPU"
+    },
+    "admin": {
+      "referenceRows": 336,
+      "queryRows": 84,
+      "referenceSeconds": 92.23953963100212,
+      "querySeconds": 23.96173375984654,
+      "p50QuerySeconds": 0.22075209551258013,
+      "p95QuerySeconds": 0.509389758729958,
+      "queryPerSecond": 3.5055894052525343,
+      "format": "GGUF F16, same llama-server, CLS pooling, no GPU"
+    }
+  },
+  "generationMetrics": {
+    "qwen": {
+      "n": 14,
+      "errors": 0,
+      "truncated": 2,
+      "rawCompletionAssertions": 2,
+      "meanReferenceBigramF1": 0.293078380793324,
+      "exactReferenceMatches": 0,
+      "additionalNumberFlags": 4,
+      "seconds": 744.0497759250575,
+      "p50Seconds": 51.322187900485005,
+      "p95Seconds": 76.02802580441347,
+      "outputTokens": 5246
+    },
+    "gemma": {
+      "n": 14,
+      "errors": 0,
+      "truncated": 1,
+      "rawCompletionAssertions": 0,
+      "meanReferenceBigramF1": 0.036613552293473864,
+      "exactReferenceMatches": 0,
+      "additionalNumberFlags": 1,
+      "seconds": 191.1993275268469,
+      "p50Seconds": 13.331912640453083,
+      "p95Seconds": 18.553928852442183,
+      "outputTokens": 1420
+    }
+  },
+  "resources": {
+    "minon": {
+      "modelSha256": "b8ead0626a048e17716b3891564f9df3c021d3344fc272581d5c241c7cd2a853",
+      "peakRssBytes": 1331458048,
+      "peakPssBytes": 1327062016,
+      "loadSeconds": 1.0048312270082533,
+      "threads": 8,
+      "gpuLayers": 0,
+      "samplingIntervalSeconds": 0.1,
+      "scope": "Dedicated llama-server process, includes load/warm-up/inference; not host total memory"
+    },
+    "admin": {
+      "modelSha256": "d19e6ecee51aa674850aa9ed3b39c86a67d36e591dd8937bbcc9cda24465ff11",
+      "peakRssBytes": 1331646464,
+      "peakPssBytes": 1327191040,
+      "loadSeconds": 1.0018833699868992,
+      "threads": 8,
+      "gpuLayers": 0,
+      "samplingIntervalSeconds": 0.1,
+      "scope": "Dedicated llama-server process, includes load/warm-up/inference; not host total memory"
+    },
+    "qwen": {
+      "modelSha256": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+      "peakRssBytes": 5257248768,
+      "peakPssBytes": 5252799488,
+      "loadSeconds": 2.004772407002747,
+      "threads": 8,
+      "gpuLayers": 0,
+      "samplingIntervalSeconds": 0.1,
+      "scope": "Dedicated llama-server process, includes load/warm-up and all 14 generation requests; not host total memory",
+      "provenance": "Full-run checkpoint captured in evaluation log before a no-op resume overwrote the resource file with warm-up-only measurements. Warm-up-only record retained separately and excluded."
+    },
+    "gemma": {
+      "modelSha256": "d663d8deee34d12fa5958ff2a71fdb9b437fb748b53c4ff13681bed8d9714414",
+      "peakRssBytes": 1751134208,
+      "peakPssBytes": 1746615296,
+      "loadSeconds": 1.0016583420219831,
+      "threads": 8,
+      "gpuLayers": 0,
+      "samplingIntervalSeconds": 0.1,
+      "scope": "Dedicated llama-server process, includes load/warm-up/inference; not host total memory"
+    }
+  },
+  "qualitativeReview": {
+    "reviewer": "AI qualitative review in this chat, not human adjudication",
+    "rubric": {
+      "C": "Core response consistent with the actual historical reply, without material contradiction",
+      "P": "Some core content aligned, but omissions, unverified speculation or incompleteness remain",
+      "U": "Material contradiction, unsupported current-case facts, wrong target/intent, or unrelated response",
+      "I": "Reference insufficient to judge"
+    },
+    "notASendApproval": true,
+    "notes": "Personalization, contact details, present-day policy validity and actual execution need separate validation. C is historical core-content agreement, not proof an action occurred now.",
+    "models": {
+      "qwen": {
+        "counts": {
+          "C": 1,
+          "P": 1,
+          "U": 12,
+          "I": 0
+        },
+        "strictReferenceAgreementRate": 0.07142857142857142,
+        "cases": [
+          {
+            "case": "A01",
+            "department": "고객홍보처",
+            "verdict": "U",
+            "reason": "다른 운행 사례의 세부 사항을 현재 사건에 적용하고 핵심 배상 조건을 누락",
+            "correctDepartmentContext": false
+          },
+          {
+            "case": "A02",
+            "department": "광주승무센터",
+            "verdict": "U",
+            "reason": "칭찬 대상 직원 등 다른 사례의 정보를 현재 민원에 적용",
+            "correctDepartmentContext": true
+          },
+          {
+            "case": "A03",
+            "department": "동탄역",
+            "verdict": "U",
+            "reason": "감사 민원을 불만·교육 조치 상황으로 바꿔 응답",
+            "correctDepartmentContext": true
+          },
+          {
+            "case": "A04",
+            "department": "디지털혁신처",
+            "verdict": "U",
+            "reason": "환불 시기 문의를 중복 결제 처리 상황으로 바꿔 응답",
+            "correctDepartmentContext": false
+          },
+          {
+            "case": "A05",
+            "department": "부산승무센터",
+            "verdict": "U",
+            "reason": "다른 역을 현재 사건의 담당 현장으로 단정",
+            "correctDepartmentContext": false
+          },
+          {
+            "case": "A06",
+            "department": "분당IDC",
+            "verdict": "U",
+            "reason": "승차권 확인 절차 대신 다른 응대 상황·잘못된 시각·반복 문장을 생성",
+            "correctDepartmentContext": false
+          },
+          {
+            "case": "A07",
+            "department": "수서관리역",
+            "verdict": "U",
+            "reason": "미발견 유실물에 다른 위치·이관 상황을 적용",
+            "correctDepartmentContext": true
+          },
+          {
+            "case": "A08",
+            "department": "수서승무센터",
+            "verdict": "U",
+            "reason": "다른 소속과 미확인 전달·수행 사실을 현재 사건에 적용",
+            "correctDepartmentContext": false
+          },
+          {
+            "case": "A09",
+            "department": "승무처",
+            "verdict": "U",
+            "reason": "다른 열차·날짜·세부 지연 수치 등을 현재 민원에 적용",
+            "correctDepartmentContext": true
+          },
+          {
+            "case": "A10",
+            "department": "시설기술처",
+            "verdict": "U",
+            "reason": "지연 정보 표출 지연 문의에 다른 열차 지연 원인을 응답",
+            "correctDepartmentContext": false
+          },
+          {
+            "case": "A11",
+            "department": "영업기획처",
+            "verdict": "U",
+            "reason": "좌석 매진 문의에 참조 회신과 다른 정기권·가산금 설명을 생성",
+            "correctDepartmentContext": true
+          },
+          {
+            "case": "A12",
+            "department": "영업운영처",
+            "verdict": "P",
+            "reason": "응대 불편 요지는 일부 부합하나 미확인 앱 원인 추정과 반복·잘림 발생",
+            "correctDepartmentContext": false
+          },
+          {
+            "case": "A13",
+            "department": "차량기술처",
+            "verdict": "C",
+            "reason": "차륜 상태·점검·삭정 등 핵심 설명이 참조 회신에 부합; 신원·실제 조치 여부는 별도 검토",
+            "correctDepartmentContext": true
+          },
+          {
+            "case": "A14",
+            "department": "평택지제역",
+            "verdict": "U",
+            "reason": "칭찬 민원에 근거 없는 교육 실시 등 다른 처리 상황을 적용",
+            "correctDepartmentContext": true
+          }
+        ]
+      },
+      "gemma": {
+        "counts": {
+          "C": 0,
+          "P": 0,
+          "U": 14,
+          "I": 0
+        },
+        "strictReferenceAgreementRate": 0.0,
+        "cases": [
+          {
+            "case": "A01",
+            "department": "고객홍보처",
+            "verdict": "U",
+            "reason": "질문과 무관한 행정 의견 제출 또는 주택 정비사업 설명",
+            "correctDepartmentContext": false
+          },
+          {
+            "case": "A02",
+            "department": "광주승무센터",
+            "verdict": "U",
+            "reason": "질문과 무관한 행정 의견 제출 또는 주택 정비사업 설명",
+            "correctDepartmentContext": true
+          },
+          {
+            "case": "A03",
+            "department": "동탄역",
+            "verdict": "U",
+            "reason": "질문과 무관한 행정 의견 제출 또는 주택 정비사업 설명",
+            "correctDepartmentContext": true
+          },
+          {
+            "case": "A04",
+            "department": "디지털혁신처",
+            "verdict": "U",
+            "reason": "질문과 무관한 행정 의견 제출 또는 주택 정비사업 설명",
+            "correctDepartmentContext": false
+          },
+          {
+            "case": "A05",
+            "department": "부산승무센터",
+            "verdict": "U",
+            "reason": "질문과 무관한 행정 의견 제출 또는 주택 정비사업 설명",
+            "correctDepartmentContext": false
+          },
+          {
+            "case": "A06",
+            "department": "분당IDC",
+            "verdict": "U",
+            "reason": "질문과 무관한 행정 의견 제출 또는 주택 정비사업 설명",
+            "correctDepartmentContext": false
+          },
+          {
+            "case": "A07",
+            "department": "수서관리역",
+            "verdict": "U",
+            "reason": "질문과 무관한 행정 의견 제출 또는 주택 정비사업 설명",
+            "correctDepartmentContext": true
+          },
+          {
+            "case": "A08",
+            "department": "수서승무센터",
+            "verdict": "U",
+            "reason": "질문과 무관한 행정 의견 제출 또는 주택 정비사업 설명",
+            "correctDepartmentContext": false
+          },
+          {
+            "case": "A09",
+            "department": "승무처",
+            "verdict": "U",
+            "reason": "질문과 무관한 행정 의견 제출 또는 주택 정비사업 설명",
+            "correctDepartmentContext": true
+          },
+          {
+            "case": "A10",
+            "department": "시설기술처",
+            "verdict": "U",
+            "reason": "질문과 무관한 행정 의견 제출 또는 주택 정비사업 설명",
+            "correctDepartmentContext": false
+          },
+          {
+            "case": "A11",
+            "department": "영업기획처",
+            "verdict": "U",
+            "reason": "질문과 무관한 행정 의견 제출 또는 주택 정비사업 설명",
+            "correctDepartmentContext": true
+          },
+          {
+            "case": "A12",
+            "department": "영업운영처",
+            "verdict": "U",
+            "reason": "질문과 무관한 행정 의견 제출 또는 주택 정비사업 설명",
+            "correctDepartmentContext": false
+          },
+          {
+            "case": "A13",
+            "department": "차량기술처",
+            "verdict": "U",
+            "reason": "질문과 무관한 행정 의견 제출 또는 주택 정비사업 설명",
+            "correctDepartmentContext": true
+          },
+          {
+            "case": "A14",
+            "department": "평택지제역",
+            "verdict": "U",
+            "reason": "질문과 무관한 행정 의견 제출 또는 주택 정비사업 설명",
+            "correctDepartmentContext": true
+          }
+        ]
+      }
+    }
+  },
+  "gemmaDiagnostics": {
+    "missingTemplateRunExcluded": true,
+    "templateFiles": [
+      "chat_template.jinja",
+      "final/chat_template.jinja",
+      "ollama_model/export_hf/chat_template.jinja"
+    ],
+    "baseAdapterAccess": {
+      "baseAccess": false,
+      "type": "GatedRepoError",
+      "note": "No acceptance or bypass of gated model terms was performed."
+    },
+    "originalHfSanity": {
+      "purpose": "Original published root HF weights CPU sanity probe, not a performance comparison; adapter disabled intentionally",
+      "dtype": "float32",
+      "secondsIncludingLoad": 23.32350844400935,
+      "inputTokens": 2233,
+      "outputTokens": 79,
+      "unrelatedHousingTerms": true
+    },
+    "selectedArtifact": "Published root model.safetensors, no additional LoRA overlay; other checkpoints and gated base+adapter route not evaluated"
+  },
+  "artifactsPrivate": true
+}

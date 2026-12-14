@@ -68,6 +68,8 @@ Noncommercial research, education, evaluation, and personal study are permitted.
 
 ### MINON 부서 분류
 
+공개 모델 비교: [2026-12-14 BGE 행정·Gemma 후보와 MINON·Qwen의 CPU 비교 평가](docs/evaluations/2026-12-14-public-model-comparison.md). 동일 질문으로 분류·실제 회신 정합성·처리 시간·메모리를 비교한 예비 평가이며, 전수 평가와 구분합니다.
+
 평가 기록: [2026-12-12 MINON 부서 분류·답변 생성 속도 및 정합성 예비 평가](docs/evaluations/2026-12-12-minon-answer-performance.md). 동일 표본의 수정 전후 결과와 전수 평가 미완료 범위, 지표의 한계를 구분해 기록했습니다.
 
 CPU의 토큰 제한 대응은 [단계별 답변 생성 기술 검증](docs/evaluations/2026-12-12-cpu-staged-generation.md)을 참고하세요. 인사·요지·근거별 답변·법령 출처를 조립하는 선택 기능이며 기본값은 비활성화입니다. 합성 CPU 검사에서 기존 방식보다 느려 전수 배치의 기본 방식으로 전환하지 않았습니다.
