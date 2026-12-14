@@ -21,6 +21,7 @@ export interface OllamaResponse {
 export interface OllamaRequest {
   model: string;
   prompt: string;
+  format?: Record<string,unknown>;
   stream?: boolean;
   options?: {
     temperature?: number;
@@ -179,6 +180,7 @@ export class OllamaClient {
       stop?: string[];
       num_ctx?: number;
       num_gpu?: number;
+      format?: Record<string,unknown>;
     } = {}
   ): Promise<OllamaResponse> {
     // Check if Ollama is available
@@ -196,6 +198,7 @@ export class OllamaClient {
         model: this.model,
         prompt: prompt,
         stream: false,
+        ...(options.format ? {format:options.format} : {}),
         options: {
           // V3: CPU 최적화 기본값 적용 후 호출자 옵션으로 덮어쓰기
           ...CPU_OPTIMIZED_OPTIONS,

@@ -296,7 +296,7 @@ export class LocalLLM {
     return truncated.substring(0, breakPoint).trim();
   }
 
-  async generateText(prompt: string, maxLength: number = 512): Promise<string> {
+  async generateText(prompt: string, maxLength: number = 512, options: {temperature?:number;context?:number;cpuOnly?:boolean;format?:Record<string,unknown>} = {}): Promise<string> {
     const remote = await generateWithRegisteredLLM(prompt, maxLength);
     if (remote !== null) return remote;
     if (!this.initialized) {
@@ -313,7 +313,7 @@ export class LocalLLM {
       try {
         console.log('[local-llm] vLLM으로 텍스트 생성 시도...');
         const response = await vllmClient.generateText(prompt, {
-          temperature: 0.2,
+          temperature: options.temperature ?? 0.2,
           maxTokens: Math.min(maxLength, 2048)
         });
         if (response && response.length > 0) {
@@ -331,9 +331,12 @@ export class LocalLLM {
       try {
         console.log('[local-llm] Using Ollama for text generation...');
         const response = await ollamaClient.generateText(prompt, {
-          temperature: 0.7,
+          temperature: options.temperature ?? 0.7,
           top_p: 0.9,
-          num_predict: Math.min(maxLength, 2048)
+          num_predict: Math.min(maxLength, 2048),
+          ...(options.context ? {num_ctx:options.context} : {}),
+          ...(options.cpuOnly ? {num_gpu:0} : {}),
+          ...(options.format ? {format:options.format} : {})
         });
         
         if (response && response.length > 0) {

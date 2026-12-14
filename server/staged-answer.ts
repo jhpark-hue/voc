@@ -1,6 +1,7 @@
 import {guardDraftActions,exactPolicyAnswer} from './answer-safety';
 import type {OllamaResponse} from './ollama-client';
-export const STAGED_VERSION='cpu-sections-v1';
+import {prepareBoundEvidence} from './evidence-bound-answer';
+export const STAGED_VERSION='cpu-sections-v2-source-filter';
 export function byteChunks(text:string,max:number){const chunks:string[]=[];let current='';for(const char of text){if(Buffer.byteLength(current+char)>max){chunks.push(current);current='';}current+=char;}if(current)chunks.push(current);return chunks;}
 type Input={question:string;department:string;cases:Array<{response?:string}>;documents:Array<{text:string}>;templateText:string;exactPolicy?:string};
 type Generate=(prompt:string,tokens:number)=>Promise<OllamaResponse>;
@@ -34,10 +35,11 @@ export async function generateStagedAnswer(input:Input,generate:Generate,context
   if(!quoted)trace.push({stage:'민원 요지',attempt:0,inputBytes:Buffer.byteLength(chunk),status:'original_question_fallback'});
  }
  const summary=summaries.join('\n');
- const sources=[...input.cases.filter(c=>c.response?.trim()).map((c,i)=>({id:'case-'+(i+1),text:c.response!})),...input.documents.map((d,i)=>({id:'document-'+(i+1),text:d.text})),...(input.templateText.trim()?[{id:'template',text:input.templateText}]:[])];
- const answers:string[]=input.exactPolicy?[input.exactPolicy]:[];
- if(input.exactPolicy)trace.push({stage:'민원 답변',attempt:0,inputBytes:0,status:'exact-policy'});
- for(const questionSummary of summaries)for(const source of input.exactPolicy?[]:sources)for(const chunk of source.text.split(/(?<=[.!?。])\s+|\n+/).filter(s=>s.trim())){
+ const safe = prepareBoundEvidence({...input,cases:input.cases.map(c=>({...c,department:input.department}))});
+ const sources=safe.units.map(u=>({id:u.id,text:u.text}));
+ if(!sources.length)incomplete=true;
+ const answers:string[]=[];
+ for(const questionSummary of summaries)for(const source of sources)for(const chunk of [source.text]){
   if(Buffer.byteLength(chunk)>Math.min(1200,context-1700)){incomplete=true;trace.push({stage:'민원 답변',attempt:0,inputBytes:Buffer.byteLength(chunk),status:'evidence_sentence_too_long'});if(!answers.includes(pending))answers.push(pending);continue;}
   let answer=await section('민원 답변',{department:input.department,questionSummary,sourceId:source.id,evidence:chunk});
   if(/^관련 근거 없음[.。]?$/.test(answer))continue;

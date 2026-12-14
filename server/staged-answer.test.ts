@@ -15,7 +15,7 @@ test('hallucinated summary and deadline cannot contaminate later sections',async
  assert.doesNotMatch(r.response,/1~2주|입원 서류/);assert.match(r.response,/3~5영업일/);assert.match(r.response,/보험 접수 절차/);
  assert.ok(r.trace.some(t=>t.status==='source_quote_fallback'));
 });
-test('source legal labels are quoted without making an applicability claim',async()=>{
+test('unrelated source legal labels are not promoted into an applicable law',async()=>{
  const r=await generateStagedAnswer({...input,documents:[{text:'예시법 제3조는 검증용 가상 법령 표기입니다.'}]},async()=>({model:'fake',created_at:'',response:'담당 부서 확인이 필요합니다.',done:true,done_reason:'stop'}));
- assert.match(r.response,/예시법 제3조/);assert.match(r.response,/적용 여부는 담당 부서 확인 필요/);
+ assert.doesNotMatch(r.response,/예시법 제3조/);assert.match(r.response,/법적 근거를 확인하지 못/);
 });

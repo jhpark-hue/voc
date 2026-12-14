@@ -112,6 +112,10 @@ scripts/
 !scripts/
 scripts/*
 !scripts/verify-cpu-sections.ts
+!scripts/evaluations/
+scripts/evaluations/*
+!scripts/evaluations/build-civil-cohort.mjs
+!scripts/evaluations/benchmark-cpu-generation.py
 !scripts/install-minon.sh
 !scripts/migrations/
 scripts/migrations/*

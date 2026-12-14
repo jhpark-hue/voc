@@ -1,0 +1,884 @@
+{
+  "date": "2026-12-14",
+  "status": "completed_paired_pilot",
+  "baselineRevision": "ef78ecb",
+  "protocol": {
+    "version": "civil-v1",
+    "sourceFiles": [
+      {
+        "file": "연번45. 민원 주요 Q&A(2016년)_정부3.0 제출용.xlsx",
+        "sha256": "f6b32f582c697a5f46b73da7920ba672384b835d55d6e94f4afed7019e5cc2f0",
+        "kind": "actual_question_reply",
+        "nonemptyRows": 58,
+        "actualPairs": 56,
+        "sheets": [
+          {
+            "sheet": "민원 내역",
+            "nonemptyRows": 54
+          },
+          {
+            "sheet": "Sheet1",
+            "nonemptyRows": 4
+          }
+        ]
+      },
+      {
+        "file": "민원주요Q&A.xlsx",
+        "sha256": "27740e93ac7a3591709a67205ed481bc95a83f8f75fc5228d7a934bc43110332",
+        "kind": "actual_question_reply",
+        "nonemptyRows": 97,
+        "actualPairs": 72,
+        "sheets": [
+          {
+            "sheet": "Sheet1",
+            "nonemptyRows": 97
+          }
+        ]
+      },
+      {
+        "file": "민원접수 및 처리내역_2014년.xlsx",
+        "sha256": "bcaafbc299016ee7ce1e91d23e772ed65f82a1f47d254cd40d2667c54d66b5a2",
+        "kind": "actual_question_reply",
+        "nonemptyRows": 36,
+        "actualPairs": 34,
+        "sheets": [
+          {
+            "sheet": "2014년 민원내용 및 처리결과",
+            "nonemptyRows": 36
+          }
+        ]
+      },
+      {
+        "file": "민원내용 및 처리결과_2015년.xlsx",
+        "sha256": "a614751562022d0ab6809a6ebd554bb606802feca40b9b8b74ae1779ddcb0324",
+        "kind": "actual_question_reply",
+        "nonemptyRows": 69,
+        "actualPairs": 64,
+        "sheets": [
+          {
+            "sheet": "민원내용 및 처리결과",
+            "nonemptyRows": 69
+          }
+        ]
+      },
+      {
+        "file": "민원관련 조사 및 처리결과(2017)_상생협력부.xlsx",
+        "sha256": "dd151969508b68b4b7aa55423e879304f105fcbb834ff013a437ad01fbfa43c5",
+        "kind": "actual_question_reply",
+        "nonemptyRows": 61,
+        "actualPairs": 56,
+        "sheets": [
+          {
+            "sheet": "민원처리부",
+            "nonemptyRows": 61
+          },
+          {
+            "sheet": "Sheet3",
+            "nonemptyRows": 0
+          }
+        ]
+      },
+      {
+        "file": "10. 민원 주요 Q&A.xlsx",
+        "sha256": "85c401308a5a36100b80e65975090a414cdad5d89fb008b2a9d6ad4d9d9af746",
+        "kind": "actual_question_reply",
+        "nonemptyRows": 59,
+        "actualPairs": 57,
+        "sheets": [
+          {
+            "sheet": "민원처리부",
+            "nonemptyRows": 59
+          }
+        ]
+      },
+      {
+        "file": "충청남도_민원현황_20251130.csv",
+        "sha256": "abe514c3847c41eb79168d7d6bbc895e47aad2ff1d0bcc43457ba44a507ca129",
+        "kind": "aggregate_only",
+        "nonemptyRows": 2557,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 2557
+          }
+        ]
+      },
+      {
+        "file": "제주특별자치도_상하수도민원안내_20260909.csv",
+        "sha256": "38df0ed5a50e2b3eb12aedf723af368b0dde62eb0497823e1dc336180c3a0950",
+        "kind": "procedure_guide",
+        "nonemptyRows": 23,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 23
+          }
+        ]
+      },
+      {
+        "file": "울산광역시도시공사_민원 상세 가공처리 데이터_20261208.csv",
+        "sha256": "80dae1bd1227c3258de755e0c07088824a4bb9193a1fbc16a7011bc93e2d17e6",
+        "kind": "routing_only",
+        "nonemptyRows": 471,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 471
+          }
+        ]
+      },
+      {
+        "file": "서울특별시 금천구_민원 접수처리 현황_20261130.csv",
+        "sha256": "0c3fccdf4c727644c5fd641b8c124510cec53e079d2fd15387cb3e70b4f9e6c6",
+        "kind": "aggregate_only",
+        "nonemptyRows": 43,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 43
+          }
+        ]
+      },
+      {
+        "file": "대구광역시 달서구_민원편람_20250507.csv",
+        "sha256": "969023c09c396ae5599e891fc6a38bdbbc41c76d5e5e7f805efbb898e12dcf83",
+        "kind": "procedure_guide",
+        "nonemptyRows": 578,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 578
+          }
+        ]
+      },
+      {
+        "file": "국토안전관리원_민원데이터_20250101.csv",
+        "sha256": "db2972f88d3763008019cb234c3dba7a7782753acedd7bcb598015f0b51e493a",
+        "kind": "actual_question_reply",
+        "nonemptyRows": 717,
+        "actualPairs": 713,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 717
+          }
+        ]
+      },
+      {
+        "file": "국민권익위원회_고충민원 처리결과현황_20251231.csv",
+        "sha256": "1ab22a22237306448ad9a3d9aa9846d8aa01b4ec379c79ef34104d4c49075784",
+        "kind": "aggregate_only",
+        "nonemptyRows": 19,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 19
+          }
+        ]
+      },
+      {
+        "file": "경찰청_법정 민원 현황_20190909.csv",
+        "sha256": "d11afb3d3428f3a000ba4cd9d4f172de230a4fcba00b2c52a5ee5d4e6d6e0df2",
+        "kind": "routing_only",
+        "nonemptyRows": 100,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 100
+          }
+        ]
+      },
+      {
+        "file": "경기도 고양시_동별 민원_20251231.csv",
+        "sha256": "21330837b21f720fb0f8b999684a763af4207d81885042ec7a94cfff84589f22",
+        "kind": "aggregate_only",
+        "nonemptyRows": 11754,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 11754
+          }
+        ]
+      }
+    ],
+    "rawPairs": 1052,
+    "conflictingRowsExcluded": 10,
+    "duplicateRowsCollapsed": 13,
+    "uniquePairs": 1029,
+    "queryCount": 24,
+    "referenceCount": 1005,
+    "nearOrExactReferenceRowsExcluded": 24,
+    "additionalNearRowsExcluded": 0,
+    "selection": "SHA256(civil-v1:+row-hash), 2 per supplied XLSX, 12 from safety institute, question<=1000 and reply<=5000 chars; selected before inference; gold never in retrieval",
+    "exclusion": "NFKC+alphanumeric exact body; shared first120 if both>=120; char5gram Jaccard>=0.8 globally",
+    "hashes": {
+      "queries": "ff5fc3f3f3a0769e9f4035a572231bea0fef3ecc23c57edecc44ebd7e7541559",
+      "gold": "0427a01725e82106b860d05c835359ee1859e4e5e39e93a040709d63f51c080a",
+      "references": "9e2770b47f5d6cd45d655d1c8ad26660600c41973214c8c479c941290faa3674"
+    }
+  },
+  "metrics": {
+    "civil": {
+      "n": 24,
+      "before": {
+        "requests": 24,
+        "modelCalls": 24,
+        "errors": 0,
+        "totalSeconds": 951.365523907938,
+        "p50Seconds": 38.67659332649782,
+        "p95Seconds": 60.57002832263532,
+        "modelCallP50Seconds": 38.67659332649782,
+        "modelCallP95Seconds": 60.57002832263532,
+        "outputTokens": 10186,
+        "truncated": 2,
+        "meanReferenceBigramF1": 0.23543590237145048,
+        "rawActionFlags": 0
+      },
+      "after": {
+        "requests": 24,
+        "modelCalls": 13,
+        "errors": 0,
+        "totalSeconds": 39.08804736204912,
+        "p50Seconds": 1.3388146854833831,
+        "p95Seconds": 4.803683807619894,
+        "modelCallP50Seconds": 2.5205356390215456,
+        "modelCallP95Seconds": 4.9009277490316885,
+        "outputTokens": 88,
+        "truncated": 0,
+        "meanReferenceBigramF1": 0.13322449014216217,
+        "abstained": 14,
+        "withSelectedEvidence": 10,
+        "invalidSelection": 0,
+        "noCandidates": 11
+      }
+    },
+    "rail_regression": {
+      "n": 14,
+      "before": {
+        "requests": 14,
+        "modelCalls": 14,
+        "errors": 0,
+        "totalSeconds": 744.0497759250575,
+        "p50Seconds": 51.322187900485005,
+        "p95Seconds": 76.02802580441347,
+        "modelCallP50Seconds": 51.322187900485005,
+        "modelCallP95Seconds": 76.02802580441347,
+        "outputTokens": 5246,
+        "truncated": 2,
+        "meanReferenceBigramF1": 0.293078380793324,
+        "rawActionFlags": 2
+      },
+      "after": {
+        "requests": 14,
+        "modelCalls": 5,
+        "errors": 0,
+        "totalSeconds": 11.505133205035538,
+        "p50Seconds": 0.00013048150227386657,
+        "p95Seconds": 2.8771871206880455,
+        "modelCallP50Seconds": 2.464154615998268,
+        "modelCallP95Seconds": 3.037360596412327,
+        "outputTokens": 41,
+        "truncated": 0,
+        "meanReferenceBigramF1": 0.1664446420482741,
+        "abstained": 9,
+        "withSelectedEvidence": 5,
+        "invalidSelection": 0,
+        "noCandidates": 9
+      }
+    }
+  },
+  "hashes": {
+    "baseline-inputs.jsonl": "0a0a0465d5c72d24dfe449cd8e849a56df16a42bc13892860b73426cc8e3431a",
+    "baseline-answers.jsonl": "e0b79f39eb9e70c1bb4645bec5ae6ec5033db40eee4d3ef5c4b1a02a8161dd04",
+    "after-inputs.jsonl": "57d16224f82f24802353ecabcaf44fcfbf906dcd57ee05702c00e8ec9d05c1d5",
+    "after-answers.jsonl": "75a4f4b58cc81eba386e0755efabe062ee6df49258926aef8c0f34a8ceaf9e7d"
+  },
+  "quality": {
+    "reviewer": "AI qualitative review in this chat, not independent human adjudication",
+    "rubric": {
+      "C": "Core historical reply agrees without material contradiction",
+      "P": "Meaningful partial agreement but missing conditions, steps or context",
+      "U": "Material contradiction, wrong intent/policy or unsupported case facts",
+      "A": "No substantive answer; withheld for verification",
+      "I": "Insufficient reference"
+    },
+    "notSendApproval": true,
+    "cases": [
+      {
+        "case": "C01",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "다른 사례의 면담·통화·계약 상태를 현재 사건에 적용"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "C02",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "실적 인정 설명 일부는 부합하나 응답 기관과 과거 이송·판단 사실을 잘못 적용"
+        },
+        "after": {
+          "verdict": "P",
+          "reason": "실적의 일반 정의만 제공하고 기술제휴 실적 인정의 핵심 판단을 누락"
+        }
+      },
+      {
+        "case": "C03",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "다른 설비·계약·업체 분쟁을 혼합"
+        },
+        "after": {
+          "verdict": "P",
+          "reason": "공사 혼재 계약의 법규 준수 안내만 제공하고 실제 입찰자격 판단을 누락"
+        }
+      },
+      {
+        "case": "C04",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "다른 사업장·설비 규격·물품 유용 사례를 혼합"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "C05",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "다른 지원사업·주민 단체·사업 진행 상태를 적용"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "C06",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "미확인 개선 일정과 별도 발전 자료 문의를 혼합"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "C07",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "다른 계약의 하도급 관계와 각하 상태를 적용"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "C08",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "민원 취지를 바꾸고 확인되지 않은 직원 관리·교육 현황을 단정"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "C09",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "판로 확대 요청에 별도 물품 규격·수의계약 사례를 적용"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "C10",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "제품 규격 결정 대신 입찰자격을 설명하고 현재 계약의 법적 근거를 단정"
+        },
+        "after": {
+          "verdict": "U",
+          "reason": "제품 규격 질의에 입찰자격 심사 절차를 선택"
+        }
+      },
+      {
+        "case": "C11",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "계약 당사자 책임·지체상금 조건을 잘못 추정"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "C12",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "근거 없는 일요일 공사 금지 법규와 공사 중지 약속을 생성"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "C13",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "터널 주부재 손상을 부대시설 평가 문제로 전환"
+        },
+        "after": {
+          "verdict": "P",
+          "reason": "손상 용어의 일부 일반 설명만 제공하고 안전성 평가의 판단 기준을 누락"
+        }
+      },
+      {
+        "case": "C14",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "실태조사 적용 범위·예외 대신 의무가 없다고 과도하게 단정"
+        },
+        "after": {
+          "verdict": "P",
+          "reason": "실태조사 일반 절차만 제공하고 별도 지정 범위와 예외를 누락"
+        }
+      },
+      {
+        "case": "C15",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "교량별 분리 조건을 누락하고 한 연장만 적용하도록 단정"
+        },
+        "after": {
+          "verdict": "U",
+          "reason": "교량 시험 수량 질의에 건축물 동별 강도조사 기준을 선택"
+        }
+      },
+      {
+        "case": "C16",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "과태료 권한 문의를 다른 계약일·보고서 반려 상황으로 전환"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "C17",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "목재 바닥판 역할 대신 거더 손상에 반영하도록 판단"
+        },
+        "after": {
+          "verdict": "U",
+          "reason": "목재 바닥판 평가 질의에 거더 평가 원칙을 선택"
+        }
+      },
+      {
+        "case": "C18",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "일부 장비 대상은 부합하나 확인되지 않은 공작물 제외 판단을 추가"
+        },
+        "after": {
+          "verdict": "P",
+          "reason": "장비 등록과 계획 수립 대상의 일반 조건만 제공하고 검토·승인 주체를 누락"
+        }
+      },
+      {
+        "case": "C19",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "기관의 행정 권한 부재와 달리 지도·중재·조치 약속을 생성"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "C20",
+        "cohort": "civil",
+        "before": {
+          "verdict": "P",
+          "reason": "폭 명시가 불명확한 요지는 일부 부합하나 단면 평균폭 안내를 누락하고 불가 판단을 과도하게 확장"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "C21",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "현재 시설물의 조건을 다른 호수 교량 조건으로 바꾸고 판단 기준을 확장"
+        },
+        "after": {
+          "verdict": "P",
+          "reason": "물 흐름에 따른 세굴 검토 일반 조건만 제공하고 기초 노출·평가 곤란 조건을 누락"
+        }
+      },
+      {
+        "case": "C22",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "고용되지 않은 기술사 요건을 반대로 설명"
+        },
+        "after": {
+          "verdict": "P",
+          "reason": "고용 관계의 일반 요건은 보존했으나 현장 시공사·감리 확인 절차를 누락"
+        }
+      },
+      {
+        "case": "C23",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "항목 설명 개선 요청을 다른 위험도 평가 설명으로 전환"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "C24",
+        "cohort": "civil",
+        "before": {
+          "verdict": "U",
+          "reason": "제도 개선 요청을 비용 미지급 분쟁으로 전환"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "R01",
+        "cohort": "rail_regression",
+        "before": {
+          "verdict": "U",
+          "reason": "다른 운행 사례의 세부 사항을 현재 사건에 적용하고 핵심 배상 조건을 누락"
+        },
+        "after": {
+          "verdict": "P",
+          "reason": "일반 지연 원인은 일부 부합하나 배상 조건과 예외를 누락"
+        }
+      },
+      {
+        "case": "R02",
+        "cohort": "rail_regression",
+        "before": {
+          "verdict": "U",
+          "reason": "칭찬 대상 직원 등 다른 사례의 정보를 현재 민원에 적용"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "R03",
+        "cohort": "rail_regression",
+        "before": {
+          "verdict": "U",
+          "reason": "감사 민원을 불만·교육 조치 상황으로 바꿔 응답"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "R04",
+        "cohort": "rail_regression",
+        "before": {
+          "verdict": "U",
+          "reason": "환불 시기 문의를 중복 결제 처리 상황으로 바꿔 응답"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "R05",
+        "cohort": "rail_regression",
+        "before": {
+          "verdict": "U",
+          "reason": "다른 역을 현재 사건의 담당 현장으로 단정"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "R06",
+        "cohort": "rail_regression",
+        "before": {
+          "verdict": "U",
+          "reason": "승차권 확인 절차 대신 다른 응대 상황·잘못된 시각·반복 문장을 생성"
+        },
+        "after": {
+          "verdict": "U",
+          "reason": "승차권 조회·발권 방식의 핵심 대신 부가운임 기준 안내만 선택"
+        }
+      },
+      {
+        "case": "R07",
+        "cohort": "rail_regression",
+        "before": {
+          "verdict": "U",
+          "reason": "미발견 유실물에 다른 위치·이관 상황을 적용"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "R08",
+        "cohort": "rail_regression",
+        "before": {
+          "verdict": "U",
+          "reason": "다른 소속과 미확인 전달·수행 사실을 현재 사건에 적용"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "R09",
+        "cohort": "rail_regression",
+        "before": {
+          "verdict": "U",
+          "reason": "다른 열차·날짜·세부 지연 수치 등을 현재 민원에 적용"
+        },
+        "after": {
+          "verdict": "P",
+          "reason": "일반 지연 원인은 부합하나 해당 운행 확인과 시간 조정 요청 답변을 누락"
+        }
+      },
+      {
+        "case": "R10",
+        "cohort": "rail_regression",
+        "before": {
+          "verdict": "U",
+          "reason": "지연 정보 표출 지연 문의에 다른 열차 지연 원인을 응답"
+        },
+        "after": {
+          "verdict": "U",
+          "reason": "정보 표출 지연 대신 일반 운행 지연 원인을 선택"
+        }
+      },
+      {
+        "case": "R11",
+        "cohort": "rail_regression",
+        "before": {
+          "verdict": "U",
+          "reason": "좌석 매진 문의에 참조 회신과 다른 정기권·가산금 설명을 생성"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "R12",
+        "cohort": "rail_regression",
+        "before": {
+          "verdict": "P",
+          "reason": "응대 불편 요지는 일부 부합하나 미확인 앱 원인 추정과 반복·잘림 발생"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      },
+      {
+        "case": "R13",
+        "cohort": "rail_regression",
+        "before": {
+          "verdict": "C",
+          "reason": "차륜 상태·점검·삭정 등 핵심 설명이 참조 회신에 부합; 신원·실제 조치 여부는 별도 검토"
+        },
+        "after": {
+          "verdict": "P",
+          "reason": "소음 원인의 일부 설명은 부합하나 점검·삭정 등 대응 안내를 누락"
+        }
+      },
+      {
+        "case": "R14",
+        "cohort": "rail_regression",
+        "before": {
+          "verdict": "U",
+          "reason": "칭찬 민원에 근거 없는 교육 실시 등 다른 처리 상황을 적용"
+        },
+        "after": {
+          "verdict": "A",
+          "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+        }
+      }
+    ],
+    "counts": {
+      "civil": {
+        "before": {
+          "C": 0,
+          "P": 1,
+          "U": 23,
+          "A": 0,
+          "I": 0
+        },
+        "after": {
+          "C": 0,
+          "P": 7,
+          "U": 3,
+          "A": 14,
+          "I": 0
+        }
+      },
+      "rail_regression": {
+        "before": {
+          "C": 1,
+          "P": 1,
+          "U": 12,
+          "A": 0,
+          "I": 0
+        },
+        "after": {
+          "C": 0,
+          "P": 3,
+          "U": 2,
+          "A": 9,
+          "I": 0
+        }
+      }
+    },
+    "targetedFailureObservation": {
+      "afterObservedPersonPlaceOrCurrentExecutionTransfer": 0,
+      "denominator": 38,
+      "method": "AI inspection of final assembled drafts, including abstentions; not a guarantee or a statistically validated zero error rate"
+    }
+  },
+  "hardware": {
+    "cpu": "Intel i7-11800H",
+    "physicalCores": 8,
+    "logicalCpus": 16,
+    "ramBytes": 32761184256,
+    "runtime": "llama-server 0.9.0-dev 6c01da627",
+    "threads": 8,
+    "context": 8192,
+    "batch": 2048,
+    "ubatch": 2048,
+    "gpuLayers": 0,
+    "temperature": 0,
+    "seed": 42,
+    "beforeMaxTokens": 600,
+    "afterMaxTokens": 96,
+    "afterStructuredDecoding": true
+  },
+  "resources": {
+    "beforeCivil24": {
+      "modelSha256": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+      "peakRssBytes": 6166056960,
+      "peakPssBytes": 6161683456,
+      "loadSeconds": 2.0168475279933773,
+      "threads": 8,
+      "gpuLayers": 0,
+      "samplingIntervalSeconds": 0.1,
+      "scope": "Dedicated llama-server process, includes load/warm-up/inference; not host total memory"
+    },
+    "afterCombined38": {
+      "complete": true,
+      "peakRssBytes": 3948462080,
+      "peakPssBytes": 3944153088,
+      "samplingIntervalSeconds": 0.1,
+      "modelSha256": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+      "inputSha256": "57d16224f82f24802353ecabcaf44fcfbf906dcd57ee05702c00e8ec9d05c1d5",
+      "threads": 8,
+      "context": 8192,
+      "batch": 2048,
+      "ubatch": 2048,
+      "gpuLayers": 0,
+      "seed": 42,
+      "temperature": 0,
+      "maxTokens": 96,
+      "loadSeconds": 2.004259657987859,
+      "scope": "Dedicated process load/warm-up/inference; no-model paths kept separate from model latency"
+    }
+  },
+  "integration": {
+    "pass": true,
+    "backend": "Ollama Qwen 2.5 3B CPU",
+    "purpose": "Synthetic integration smoke, excluded from measured real-case accuracy and speed",
+    "selectedIds": [
+      "E1"
+    ],
+    "reviewRequired": true,
+    "seconds": 3.5752597619999995
+  },
+  "exclusions": {
+    "initialMissingDepartmentContextRunExcluded": true,
+    "unconstrainedJsonDevelopmentRunExcluded": true
+  },
+  "limitations": [
+    "24 non-rail real question/reply pairs are the primary pilot, not all 1052 extracted rows",
+    "14 rail cases are a separate regression cohort; prior same-profile baseline reused",
+    "Reference separation is lexical, public model training overlap unknown",
+    "Validation contexts were inspected during rule development: no independent generalization claim",
+    "Historical source validity and legal applicability not independently verified",
+    "No-model abstentions are not successful answers; model-call latency reported separately",
+    "Dedicated backend/profile comparison, not production API wall time; batch differs from production default",
+    "Existing 35125-case v2 compiled batch is separate and not a new-policy benchmark"
+  ],
+  "privateRawInputsPublished": false
+}

@@ -1,12 +1,12 @@
 import { localLLM } from "./local-llm";
-import {ANSWER_POLICY_VERSION,exactPolicyAnswer,guardDraftActions} from './answer-safety';
+import {ANSWER_POLICY_VERSION,guardDraftActions} from './answer-safety';
 import {generateStagedAnswer,STAGED_VERSION} from './staged-answer';
 import {OllamaClient} from './ollama-client';
-import { buildVocGroundedPrompt, missingVocEvidenceReply } from './voc-grounded-prompt';
-import { fallbackLLM } from "./local-llm-fallback";
+import { missingVocEvidenceReply } from './voc-grounded-prompt';
+import { generateEvidenceBoundAnswer, prepareBoundEvidence, renderBoundAnswer } from './evidence-bound-answer';
 import { retrievePetitionGrounding, getDepartmentRecommendation } from './milvus-vector-store';
 import { storage } from "./storage";
-import { getDepartmentPrompt, matchCategory, getCategoryGuidelines, type DepartmentPromptConfig } from "@shared/department-prompts";
+import { getDepartmentPrompt, getCategoryGuidelines, type DepartmentPromptConfig } from "@shared/department-prompts";
 // V3 imports
 import { classifyQuestionType } from './question-type-classifier';
 import { classifyDepartmentEnsemble } from './ensemble-classifier';
@@ -59,7 +59,7 @@ function getLengthSpecificInstructions(length: string): string {
 export interface ExplanationData {
   stagedGeneration?: Awaited<ReturnType<typeof generateStagedAnswer>>['trace'];
   stagedGenerationIncomplete?:boolean;
-  answerPolicy?: {version:string;mode:string;actionAssertionRemoved:boolean};
+  answerPolicy?: {version:string;mode:string;actionAssertionRemoved:boolean;reviewRequired?:boolean;abstained?:boolean;selectedIds?:string[];rejectedEvidenceBlocks?:number;questionOverBudget?:boolean};
   similarCases: Array<{
     petitionNumber: string;
     title: string;
@@ -199,7 +199,7 @@ export async function generatePetitionResponse(
     if (missingEvidence) {
       return { response: missingEvidence,
         analysis: { sentiment: '중립', urgency: '보통', processingTime: '담당 부서 확인 필요', confidence: 0 },
-        explanationData: { similarCases: [],
+        explanationData: { answerPolicy:{version:ANSWER_POLICY_VERSION,mode:'no-evidence',actionAssertionRemoved:false,reviewRequired:true,abstained:true,selectedIds:[]}, similarCases: [],
           departmentReasoning: { primary: department, reasons: ['등록된 답변 근거가 없어 담당 부서의 추가 확인이 필요합니다.'], confidence: 0 },
           confidenceFactors: { vectorSimilarity: 0, patternMatch: 0, historicalAccuracy: 0, keywordRelevance: 0 },
           keywords: extractKeywords(petitionContent), referencedRegulations: [], referencedDocuments: [] } };
@@ -214,52 +214,25 @@ export async function generatePetitionResponse(
       return structuredClone({ response: cached.response, analysis: cached.analysis, explanationData: cached.explanationData });
     }
 
-    // Get department-specific prompt configuration (VOC 표준화 양식)
-    const deptPrompt = getDepartmentPrompt(department);
-    const matchedCategory = matchCategory(department, petitionContent);
-    const responsePrompt = buildVocGroundedPrompt({ question: petitionContent, department, tone, length,
-      cases: grounding.cases, documents: grounding.documents, templateText: templateContext });
-
-    const analysisPrompt = `다음 문의 내용을 분석하여 JSON 형식으로 결과를 제공해주세요:
-
-문의 내용: "${petitionContent}"
-
-분석 항목:
-1. sentiment: "긍정적", "중립", "부정적", "불만" 중 하나
-2. urgency: "낮음", "보통", "높음", "긴급" 중 하나  
-3. processingTime: "1-2일", "3-5일", "1-2주", "2-4주" 중 하나
-4. confidence: 0-100 사이의 신뢰도 점수
-
-JSON 형식으로만 응답해주세요.`;
-
-    // Generate response with length-based token limits
-    // 간단함 (short): 300~500자 = 250 토큰
-    // 보통 (medium): 800~1200자 = 600 토큰  
-    // 상세함 (long): 1500~2500자 = 1250 토큰
-    const tokenLimits: { [key: string]: number } = {
-      'short': 250,
-      'medium': 600,
-      'long': 1250
-    };
-    
-    const maxTokens = tokenLimits[length] || 1000; // Default to medium
-    // 폐쇄망 LLM 체인: vLLM → Ollama → VOC 유사도 폴백 → 기본 답변
-    // (vLLM/Ollama는 localLLM.generateText 내부에서 순서대로 시도)
+    // Select bounded source IDs instead of generating current-case facts.
     let response: string;
     let generationMode='generated';
     let staged:Awaited<ReturnType<typeof generateStagedAnswer>>|undefined;
+    let bound:Awaited<ReturnType<typeof generateEvidenceBoundAnswer>>|undefined;
+    const boundInput = { question: petitionContent, department, tone, length,
+      cases: grounding.cases, documents: grounding.documents, templateText: templateContext };
     let cacheableAnswer = true;
     try {
       console.log("[petition-llm] 오프라인 LLM으로 민원 답변 생성 중...");
-      const policy = exactPolicyAnswer(petitionContent, department, grounding.cases, grounding.documents.length);
-      if(policy)generationMode='exact-policy';
-      if(policy&&!stagedEnabled)response=policy;
-      else if(stagedEnabled){
+      if(stagedEnabled){
         const client=new OllamaClient(process.env.OLLAMA_HOST,process.env.OLLAMA_MODEL||'qwen2.5:3b');
-        staged=await generateStagedAnswer({question:petitionContent,department,cases:grounding.cases,documents:grounding.documents,templateText:templateContext,exactPolicy:policy||undefined},
+        staged=await generateStagedAnswer({question:petitionContent,department,cases:grounding.cases,documents:grounding.documents,templateText:templateContext},
           (prompt,tokens)=>client.generateDetailed(prompt,{num_predict:tokens,num_ctx:4096,num_gpu:0,temperature:0.2}));
         response=staged.response;generationMode=STAGED_VERSION;cacheableAnswer=!staged.incomplete;
-      }else response=await localLLM.generateText(responsePrompt, maxTokens);
+      }else {
+        bound=await generateEvidenceBoundAnswer(boundInput, (prompt, tokens, schema) => localLLM.generateText(prompt, tokens, {temperature:0,context:8192,cpuOnly:true,format:schema}));
+        response=bound.response;generationMode=bound.exactPolicy?'source-selection-exact-policy':bound.version;cacheableAnswer=!bound.abstained;
+      }
       if (!response || !response.trim()) {
         throw new Error("LLM 응답이 비어 있습니다.");
       }
@@ -267,14 +240,9 @@ JSON 형식으로만 응답해주세요.`;
     } catch (llmError) {
       if (llmError instanceof RemoteLLMUnavailableError) throw llmError;
       cacheableAnswer = false;
-      console.warn("[petition-llm] LLM 실패, VOC 유사도 폴백으로 전환:", llmError);
-      try {
-        response = await fallbackLLM.generateText(responsePrompt, maxTokens);
-        if (!response?.trim()) throw new Error("Fallback response is empty");
-      } catch (fallbackError) {
-        console.warn("[petition-llm] 폴백도 실패, 기본 답변 생성:", fallbackError);
-        response = buildDefaultResponse(petitionContent, department, category || matchedCategory?.category || '일반민원', deptPrompt, tone);
-      }
+      console.warn("[petition-llm] 근거 선택 실패, 확인 필요 안내 사용:", llmError);
+      bound=renderBoundAnswer(prepareBoundEvidence(boundInput), '');
+      response=bound.response;generationMode='source-selection-failed';
     }
 
     const guarded = guardDraftActions(response);
@@ -296,8 +264,8 @@ JSON 형식으로만 응답해주세요.`;
     const analysis: AIAnalysis = {
       sentiment: sentimentResult.sentiment,
       urgency: urgency,
-      processingTime: estimateProcessingTime(urgency),
-      confidence: Math.round(sentimentResult.confidence * 100),
+      processingTime: bound?.abstained ? '담당 부서 확인 필요' : estimateProcessingTime(urgency),
+      confidence: bound?.abstained ? 0 : Math.round(sentimentResult.confidence * 100),
     };
     
     // Explain the same cases used in the prompt, without a second retrieval.
@@ -308,7 +276,8 @@ JSON 형식으로만 응답해주세요.`;
     
     // Build explanation data
     const explanationData: ExplanationData = {
-      answerPolicy:{version:ANSWER_POLICY_VERSION,mode:generationMode,actionAssertionRemoved:guarded.changed},
+      answerPolicy:{version:ANSWER_POLICY_VERSION,mode:generationMode,actionAssertionRemoved:guarded.changed,
+        reviewRequired:true,...(bound?{abstained:bound.abstained,selectedIds:bound.selectedIds,rejectedEvidenceBlocks:bound.rejectedEvidenceBlocks,questionOverBudget:bound.questionOverBudget}:{})},
       ...(staged?{stagedGeneration:staged.trace,stagedGenerationIncomplete:staged.incomplete}:{}),
       similarCases: similarPetitions.map(p => ({
         petitionNumber: p.petitionNumber || '알 수 없음',
@@ -355,10 +324,11 @@ JSON 형식으로만 응답해주세요.`;
     const analysis: AIAnalysis = {
       sentiment: "중립",
       urgency: "보통",
-      processingTime: "3-5일",
-      confidence: 40,
+      processingTime: "담당 부서 확인 필요",
+      confidence: 0,
     };
     const explanationData: ExplanationData = {
+      answerPolicy:{version:ANSWER_POLICY_VERSION,mode:'unavailable',actionAssertionRemoved:false,reviewRequired:true,abstained:true,selectedIds:[]},
       similarCases: [],
       departmentReasoning: { primary: department, reasons: ['기본 폴백 답변 생성'], confidence: 40 },
       confidenceFactors: { vectorSimilarity: 0, patternMatch: 0, historicalAccuracy: 0, keywordRelevance: 0 },
@@ -384,7 +354,7 @@ function buildDefaultResponse(
 
 문의주신 내용은 "${summary}"으로 이해하였으며, 다음과 같이 답변 드립니다.
 
-고객님의 민원을 접수하였으며, 담당 부서(${department})에서 면밀히 검토하겠습니다.
+실제 접수 여부와 구체적인 처리 상태는 담당 부서(${department})의 확인이 필요합니다.
 
 현재 확인된 근거만으로 구체적인 처리 방법과 기한을 확정하기 어려워 담당 부서의 추가 확인이 필요합니다.
 
