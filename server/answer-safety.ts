@@ -1,4 +1,6 @@
-export const ANSWER_POLICY_VERSION = 'draft-evidence-v3-source-selection';
+export const ANSWER_POLICY_VERSION = process.env.VOC_RAG_HYBRID_EVIDENCE === '1'
+  ? process.env.VOC_RAG_SCOPE_CHECK === '1' ? 'draft-evidence-v6-unit-scope' : 'draft-evidence-v4-hybrid-policy-bundles'
+  : 'draft-evidence-v3-source-selection';
 const normalize = (s:string) => s.normalize('NFKC').replace(/\s+/g,' ').trim();
 const completed = /(?:접수|신청|지급|보상|조치|전달|처리|등록|환불|반영|승인)[을를이가]?\s*(?:이미\s*)?(?:완료(?:했|하였|되었|됐|해)|하였|했|해드렸|해\s*드렸)|(?:완료|지급)되었/;
 /** Draft generation does not execute actions. Never assert that it did. */

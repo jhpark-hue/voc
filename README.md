@@ -72,6 +72,8 @@ Noncommercial research, education, evaluation, and personal study are permitted.
 
 답변 생성 개선: [철도 외 첨부 민원 데이터와 Qwen 근거 선택 평가](docs/evaluations/2026-12-14-qwen-grounding-improvement.md). 기본 답변은 일반 안내 근거 ID를 선택한 뒤 서버가 원문을 조립합니다. 근거가 부족하면 보류하며, 보류율과 실제 회신 부합률을 구분합니다.
 
+후속 검증: [RAG 검색·정책 묶음·CPU 근거별 선택 실험](docs/evaluations/2026-12-14-rag-retrieval-followup.md). 동일 철도 외 24건과 CSV 12건 부분집합을 비교합니다. 검증 정답은 검색에서 제외했으며, 실패한 후보 확대·불리언 판정과 공식 자료 보강 실험도 구분합니다. 품질 기준을 통과하지 못한 실험 경로는 기본 비활성화입니다.
+
 평가 기록: [2026-12-12 MINON 부서 분류·답변 생성 속도 및 정합성 예비 평가](docs/evaluations/2026-12-12-minon-answer-performance.md). 동일 표본의 수정 전후 결과와 전수 평가 미완료 범위, 지표의 한계를 구분해 기록했습니다.
 
 CPU의 토큰 제한 대응은 [단계별 답변 생성 기술 검증](docs/evaluations/2026-12-12-cpu-staged-generation.md)을 참고하세요. 인사·요지·근거별 답변·법령 출처를 조립하는 선택 기능이며 기본값은 비활성화입니다. 합성 CPU 검사에서 기존 방식보다 느려 전수 배치의 기본 방식으로 전환하지 않았습니다.

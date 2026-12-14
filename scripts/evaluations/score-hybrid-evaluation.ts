@@ -1,0 +1,20 @@
+import fs from 'node:fs';import {createHash} from 'node:crypto';import {renderScopeCheckedAnswer} from '../../server/evidence-scope-check';
+import {renderBoundAnswer as renderSelectionAnswer} from '../../server/evidence-bound-answer-hybrid';
+const [root,old,cache,mode='selection']=process.argv.slice(2);
+if(!root||!old||!cache||!['selection','scope-check'].includes(mode))throw Error('Usage: tsx score-hybrid-evaluation.ts <prediction-dir> <frozen-cohort-dir> <dense-cache-dir> [selection|scope-check]');
+const renderBoundAnswer=mode==='scope-check'?renderScopeCheckedAnswer:renderSelectionAnswer;
+const read=(p:string)=>fs.readFileSync(p,'utf8').trim().split('\n').map(s=>JSON.parse(s));
+const contexts=read(root+'/contexts-private.jsonl'),answers=read(root+'/answers-private.jsonl');
+if(answers.length!==24||new Set(answers.map(r=>r.id)).size!==24)throw Error('Refuse incomplete evaluation');
+// Seal all blind search/selection predictions before opening scoring-only gold.
+const seal=Object.fromEntries(['contexts-private.jsonl','inputs-private.jsonl','answers-private.jsonl'].map(f=>[f,createHash('sha256').update(fs.readFileSync(root+'/'+f)).digest('hex')]));
+fs.writeFileSync(root+'/prediction-seal.json',JSON.stringify(seal,null,2));
+const gold=new Map(read(old+'/gold-private.jsonl').map(r=>[r.id,r]));
+const timing=new Map(JSON.parse(fs.readFileSync(cache+'/query-timing.json','utf8')).map((r:any)=>[r.id,r]));
+const rows=contexts.map(c=>{const a=answers.find(r=>r.id===c.id),start=performance.now(),rendered=renderBoundAnswer(c.prepared,a.content||'',!!a.error||a.finishReason==='length'),renderMs=performance.now()-start;
+ return {case:c.case,id:c.id,question:c.question,reference:gold.get(c.id).response,cases:c.cases,prepared:c.prepared,raw:a.content,...rendered,seconds:a.seconds+(c.retrievalMs+c.preparationMs+renderMs)/1000,vectorQuerySeconds:timing.get(c.id).seconds,modelSeconds:a.seconds,usage:a.usage,error:a.error,finishReason:a.finishReason,noCandidates:!c.prepared.units.length};});
+fs.writeFileSync(root+'/review-private.json',JSON.stringify(rows,null,2));
+const q=(xs:number[],p:number)=>{if(!xs.length)return null;const a=[...xs].sort((a,b)=>a-b),i=(a.length-1)*p;return a[Math.floor(i)]+(a[Math.ceil(i)]-a[Math.floor(i)])*(i-Math.floor(i));};
+const sum=(xs:number[])=>xs.reduce((a,b)=>a+b,0),times=rows.map(r=>r.seconds),calls=rows.filter(r=>!r.noCandidates);
+const metrics={n:rows.length,modelCalls:calls.length,withSelectedEvidence:rows.filter(r=>!r.abstained).length,abstained:rows.filter(r=>r.abstained).length,noCandidates:rows.filter(r=>r.noCandidates).length,invalidSelection:rows.filter(r=>r.invalidSelection).length,errors:rows.filter(r=>r.error).length,totalSeconds:sum(times),p50Seconds:q(times,.5),p95Seconds:q(times,.95),modelCallP50Seconds:q(calls.map(r=>r.modelSeconds),.5),modelCallP95Seconds:q(calls.map(r=>r.modelSeconds),.95),vectorQuerySeconds:sum(rows.map(r=>r.vectorQuerySeconds)),retrievalInclusiveTotalSeconds:sum(rows.map(r=>r.seconds+r.vectorQuerySeconds)),outputTokens:sum(rows.map(r=>r.usage?.completion_tokens||0)),maxPromptTokens:Math.max(...rows.map(r=>r.usage?.prompt_tokens||0)),truncated:rows.filter(r=>r.finishReason==='length').length};
+fs.writeFileSync(root+'/automatic-metrics.json',JSON.stringify({metrics,predictionSeal:seal},null,2));console.log(JSON.stringify(metrics));

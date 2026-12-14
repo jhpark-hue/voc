@@ -18,7 +18,7 @@ test.before(async () => {
     await build({
       stdin: { contents: `
         export { generatePetitionResponse } from './server/gemini';
-        export { MilvusVectorStore, milvusVectorStore, getSimilarPetitionContext } from './server/milvus-vector-store';
+        export { MilvusVectorStore, milvusVectorStore, getSimilarPetitionContext, normalizeToCanonicalDepartment } from './server/milvus-vector-store';
         export * from './server/response-cache';
         export * from './server/hybrid-search';
         export { handleDeleteRagData, handleRagDataUpload } from './server/rag-api';
@@ -105,6 +105,12 @@ test("answer generation selects immutable policy evidence and never uses arbitra
   assert.equal(state.prompts[0].options.format.type,'object');assert.equal(state.prompts[0].options.format.additionalProperties,false);
   assert.equal(result.explanationData.answerPolicy.reviewRequired,true);
   assert.equal(result.explanationData.answerPolicy.abstained,false);
+});
+test('external agency departments are preserved rather than reassigned to rail departments',()=>{
+ assert.equal(api.normalizeToCanonicalDepartment('건설안전관리실'),'건설안전관리실');
+ assert.equal(api.normalizeToCanonicalDepartment('상하수도과'),'상하수도과');
+ assert.equal(api.normalizeToCanonicalDepartment('수서역'),'수서관리역');
+ assert.equal(api.normalizeToCanonicalDepartment('  '),'미지정');
 });
 
 test("registered RAG document text and source reach the response prompt", async t => {

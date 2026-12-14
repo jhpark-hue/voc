@@ -1,0 +1,825 @@
+{
+  "date": "2026-12-14",
+  "status": "completed_paired_development_experiments",
+  "baselineRevision": "ff56a2d",
+  "productionDefaultChanged": false,
+  "protocol": {
+    "csvSourceProfiles": [
+      {
+        "file": "충청남도_민원현황_20251130.csv",
+        "sha256": "abe514c3847c41eb79168d7d6bbc895e47aad2ff1d0bcc43457ba44a507ca129",
+        "kind": "aggregate_only",
+        "nonemptyRows": 2557,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 2557
+          }
+        ]
+      },
+      {
+        "file": "제주특별자치도_상하수도민원안내_20260909.csv",
+        "sha256": "38df0ed5a50e2b3eb12aedf723af368b0dde62eb0497823e1dc336180c3a0950",
+        "kind": "procedure_guide",
+        "nonemptyRows": 23,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 23
+          }
+        ]
+      },
+      {
+        "file": "울산광역시도시공사_민원 상세 가공처리 데이터_20261208.csv",
+        "sha256": "80dae1bd1227c3258de755e0c07088824a4bb9193a1fbc16a7011bc93e2d17e6",
+        "kind": "routing_only",
+        "nonemptyRows": 471,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 471
+          }
+        ]
+      },
+      {
+        "file": "서울특별시 금천구_민원 접수처리 현황_20261130.csv",
+        "sha256": "0c3fccdf4c727644c5fd641b8c124510cec53e079d2fd15387cb3e70b4f9e6c6",
+        "kind": "aggregate_only",
+        "nonemptyRows": 43,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 43
+          }
+        ]
+      },
+      {
+        "file": "대구광역시 달서구_민원편람_20250507.csv",
+        "sha256": "969023c09c396ae5599e891fc6a38bdbbc41c76d5e5e7f805efbb898e12dcf83",
+        "kind": "procedure_guide",
+        "nonemptyRows": 578,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 578
+          }
+        ]
+      },
+      {
+        "file": "국토안전관리원_민원데이터_20250101.csv",
+        "sha256": "db2972f88d3763008019cb234c3dba7a7782753acedd7bcb598015f0b51e493a",
+        "kind": "actual_question_reply",
+        "nonemptyRows": 717,
+        "actualPairs": 713,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 717
+          }
+        ]
+      },
+      {
+        "file": "국민권익위원회_고충민원 처리결과현황_20251231.csv",
+        "sha256": "1ab22a22237306448ad9a3d9aa9846d8aa01b4ec379c79ef34104d4c49075784",
+        "kind": "aggregate_only",
+        "nonemptyRows": 19,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 19
+          }
+        ]
+      },
+      {
+        "file": "경찰청_법정 민원 현황_20190909.csv",
+        "sha256": "d11afb3d3428f3a000ba4cd9d4f172de230a4fcba00b2c52a5ee5d4e6d6e0df2",
+        "kind": "routing_only",
+        "nonemptyRows": 100,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 100
+          }
+        ]
+      },
+      {
+        "file": "경기도 고양시_동별 민원_20251231.csv",
+        "sha256": "21330837b21f720fb0f8b999684a763af4207d81885042ec7a94cfff84589f22",
+        "kind": "aggregate_only",
+        "nonemptyRows": 11754,
+        "actualPairs": 0,
+        "sheets": [
+          {
+            "sheet": "CSV",
+            "nonemptyRows": 11754
+          }
+        ]
+      }
+    ],
+    "queryTermCoverage": [
+      {
+        "term": "Hendron",
+        "any": 0,
+        "reply": 0,
+        "csvReply": 0
+      },
+      {
+        "term": "평균폭",
+        "any": 0,
+        "reply": 0,
+        "csvReply": 0
+      },
+      {
+        "term": "목재",
+        "any": 3,
+        "reply": 1,
+        "csvReply": 1
+      },
+      {
+        "term": "비파괴",
+        "any": 35,
+        "reply": 25,
+        "csvReply": 24
+      },
+      {
+        "term": "세굴",
+        "any": 10,
+        "reply": 8,
+        "csvReply": 8
+      },
+      {
+        "term": "기술제휴",
+        "any": 3,
+        "reply": 3,
+        "csvReply": 0
+      },
+      {
+        "term": "지체상금",
+        "any": 5,
+        "reply": 3,
+        "csvReply": 0
+      },
+      {
+        "term": "서명",
+        "any": 5,
+        "reply": 2,
+        "csvReply": 1
+      },
+      {
+        "term": "구조계산서",
+        "any": 19,
+        "reply": 9,
+        "csvReply": 9
+      },
+      {
+        "term": "실태조사",
+        "any": 8,
+        "reply": 7,
+        "csvReply": 7
+      },
+      {
+        "term": "설계도서",
+        "any": 24,
+        "reply": 18,
+        "csvReply": 18
+      }
+    ],
+    "queries": 24,
+    "references": 1005,
+    "hashes": {
+      "queries": "ff5fc3f3f3a0769e9f4035a572231bea0fef3ecc23c57edecc44ebd7e7541559",
+      "gold": "0427a01725e82106b860d05c835359ee1859e4e5e39e93a040709d63f51c080a",
+      "references": "9e2770b47f5d6cd45d655d1c8ad26660600c41973214c8c479c941290faa3674"
+    },
+    "exclusion": "NFKC+alphanumeric exact body; shared first120 if both>=120; char5gram Jaccard>=0.8 globally",
+    "goldUsedForSearch": false,
+    "expectedDepartmentUsedForSearch": false,
+    "previousDepartmentContextFrozen": true,
+    "newPrimaryKnowledge": {
+      "retrievedAt": "2026-12-14T06:24:18.185Z",
+      "purpose": "Independent primary statutory/guideline sources, not FAQ answers or gold rows",
+      "sourceDocuments": [
+        {
+          "name": "construction",
+          "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032149041",
+          "sha256": "4ae15996ac16c2c70e70b60ff5322ad377a374b0a46b64f77e92274c10f1b169",
+          "textChars": 1165
+        },
+        {
+          "name": "inspection",
+          "url": "https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000284032",
+          "sha256": "61ce93b81caa0b505d5ebb6915699cf179c364a1d21137bf8ac66800eb2ba4a8",
+          "textChars": 44543
+        },
+        {
+          "name": "facilities-annex",
+          "url": "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=168210491",
+          "sha256": "2a76d02d68ddb5ac233ccb9b1c73db60418fbf615c48a5c4814dd0d29c729e5a",
+          "textChars": 1906
+        }
+      ],
+      "chunks": 111,
+      "packSha256": "1bbd8dd5aaaa0504a3637e9434ca9df30d3aa0ab012b765fec148d0bd5bc01d2"
+    },
+    "reviewer": "AI qualitative review in this chat, not independent human adjudication",
+    "rubric": {
+      "C": "Core historical reply agrees without material contradiction",
+      "P": "Meaningful partial agreement but missing conditions, steps or context",
+      "U": "Material contradiction, wrong intent/policy or unsupported case facts",
+      "A": "No substantive answer; withheld for verification",
+      "I": "Insufficient reference"
+    }
+  },
+  "baseline": {
+    "quality": {
+      "C": 0,
+      "P": 7,
+      "U": 3,
+      "A": 14,
+      "I": 0
+    },
+    "metrics": {
+      "requests": 24,
+      "modelCalls": 13,
+      "errors": 0,
+      "totalSeconds": 39.08804736204912,
+      "p50Seconds": 1.3388146854833831,
+      "p95Seconds": 4.803683807619894,
+      "modelCallP50Seconds": 2.5205356390215456,
+      "modelCallP95Seconds": 4.9009277490316885,
+      "outputTokens": 88,
+      "truncated": 0,
+      "meanReferenceBigramF1": 0.13322449014216217,
+      "abstained": 14,
+      "withSelectedEvidence": 10,
+      "invalidSelection": 0,
+      "noCandidates": 11
+    },
+    "resources": {
+      "complete": true,
+      "peakRssBytes": 3948462080,
+      "peakPssBytes": 3944153088,
+      "samplingIntervalSeconds": 0.1,
+      "modelSha256": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+      "inputSha256": "57d16224f82f24802353ecabcaf44fcfbf906dcd57ee05702c00e8ec9d05c1d5",
+      "threads": 8,
+      "context": 8192,
+      "batch": 2048,
+      "ubatch": 2048,
+      "gpuLayers": 0,
+      "seed": 42,
+      "temperature": 0,
+      "maxTokens": 96,
+      "loadSeconds": 2.004259657987859,
+      "scope": "Dedicated process load/warm-up/inference; no-model paths kept separate from model latency",
+      "scopeNote": "Peak from prior combined 38-case process; primary non-rail metrics use 24"
+    }
+  },
+  "experiments": {
+    "expandedOriginalKnowledge": {
+      "metrics": {
+        "n": 24,
+        "modelCalls": 23,
+        "withSelectedEvidence": 15,
+        "abstained": 9,
+        "noCandidates": 1,
+        "invalidSelection": 0,
+        "errors": 0,
+        "totalSeconds": 413.1218433491198,
+        "p50Seconds": 10.140849347037202,
+        "p95Seconds": 36.3482415955222,
+        "modelCallP50Seconds": 11.707811036030762,
+        "modelCallP95Seconds": 36.45066140132258,
+        "vectorQuerySeconds": 6.121381146134809,
+        "retrievalInclusiveTotalSeconds": 419.2432244952546,
+        "outputTokens": 166,
+        "maxPromptTokens": 4187,
+        "truncated": 0,
+        "modelOnlyTotalSeconds": 413.0801975171198
+      },
+      "predictionSeal": {
+        "contexts-private.jsonl": "6599df5f2cb79a3b8549a023e12c23fbe32fa3a6ddb5315e754bc4f588f58236",
+        "inputs-private.jsonl": "ea1b5c2f25f61fccadaed8005e020c88027028fae3ada177b719522eba11528e",
+        "answers-private.jsonl": "4681b5f5010b2813f06101f6bbcf4ccf1e41a76bd21cad152a4c1f6ba48ca95f"
+      },
+      "resources": {
+        "complete": true,
+        "peakRssBytes": 5843529728,
+        "peakPssBytes": 5839197184,
+        "samplingIntervalSeconds": 0.1,
+        "modelSha256": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+        "inputSha256": "ea1b5c2f25f61fccadaed8005e020c88027028fae3ada177b719522eba11528e",
+        "threads": 8,
+        "context": 8192,
+        "batch": 2048,
+        "ubatch": 2048,
+        "gpuLayers": 0,
+        "seed": 42,
+        "temperature": 0,
+        "maxTokens": 128,
+        "loadSeconds": 2.0400056149810553,
+        "scope": "Dedicated process load/warm-up/inference; no-model paths kept separate from model latency"
+      },
+      "qualityNote": "Rejected development trial: withholding fell to 9, but another place and unrelated policies were selected. Not accepted as a quality improvement."
+    },
+    "primaryKnowledgeAndBundledSelection": {
+      "metrics": {
+        "n": 24,
+        "modelCalls": 23,
+        "withSelectedEvidence": 12,
+        "abstained": 12,
+        "noCandidates": 1,
+        "invalidSelection": 0,
+        "errors": 0,
+        "totalSeconds": 298.54453911814863,
+        "p50Seconds": 13.488881401504521,
+        "p95Seconds": 21.894194930914935,
+        "modelCallP50Seconds": 16.153014142997563,
+        "modelCallP95Seconds": 21.966876912664155,
+        "vectorQuerySeconds": 6.121381146134809,
+        "retrievalInclusiveTotalSeconds": 304.66592026428344,
+        "outputTokens": 154,
+        "maxPromptTokens": 3274,
+        "truncated": 0,
+        "modelOnlyTotalSeconds": 298.4816703981487
+      },
+      "predictionSeal": {
+        "contexts-private.jsonl": "8d839306a9a668a33e0c354ab9eb717ab85e922955f6284694375c1f63d1c7d1",
+        "inputs-private.jsonl": "fb3d5abd2bff28e0bf84489a71d344a6b217352aae753ffb79a735bb7e50c26d",
+        "answers-private.jsonl": "e2ab14a4be235a7eaa98ac97a7c115702e420dbf0e39b4f7407722c74fae216c"
+      },
+      "resources": {
+        "complete": true,
+        "peakRssBytes": 5562081280,
+        "peakPssBytes": 5557745664,
+        "samplingIntervalSeconds": 0.1,
+        "modelSha256": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+        "inputSha256": "fb3d5abd2bff28e0bf84489a71d344a6b217352aae753ffb79a735bb7e50c26d",
+        "threads": 8,
+        "context": 8192,
+        "batch": 2048,
+        "ubatch": 2048,
+        "gpuLayers": 0,
+        "seed": 42,
+        "temperature": 0,
+        "maxTokens": 128,
+        "loadSeconds": 2.0434032949851826,
+        "scope": "Dedicated process load/warm-up/inference; no-model paths kept separate from model latency"
+      },
+      "quality": {
+        "C": 0,
+        "P": 4,
+        "U": 8,
+        "A": 12,
+        "I": 0
+      },
+      "reviewNote": "P: C02,C03,C13,C14; U: C10,C15,C17,C18,C19,C21,C22,C24. C14 includes statutory scope but does not complete the individual conditional application."
+    },
+    "booleanScopeChecks": {
+      "metrics": {
+        "n": 24,
+        "modelCalls": 24,
+        "withSelectedEvidence": 0,
+        "abstained": 24,
+        "noCandidates": 0,
+        "invalidSelection": 0,
+        "errors": 0,
+        "totalSeconds": 539.48214386095,
+        "p50Seconds": 25.77275967698207,
+        "p95Seconds": 31.716058707662302,
+        "modelCallP50Seconds": 25.771075265482068,
+        "modelCallP95Seconds": 31.712118054312302,
+        "vectorQuerySeconds": 6.121381146134809,
+        "retrievalInclusiveTotalSeconds": 545.6035250070848,
+        "outputTokens": 3391,
+        "maxPromptTokens": 3226,
+        "truncated": 0,
+        "modelOnlyTotalSeconds": 539.41632247495
+      },
+      "predictionSeal": {
+        "contexts-private.jsonl": "234d5e1656a8002ec4f63ed0748a26cf9299be4898c403a67382cbadc6a304aa",
+        "inputs-private.jsonl": "bb3831db935530cde6f84259f528567e1cfdf39f26d5ab08cd944f6b42f6e4af",
+        "answers-private.jsonl": "8aa12b95b5ecca36bad4676e65b1bf4844e4d0cc354b1c92a03acf0eac5c0f4c"
+      },
+      "resources": {
+        "complete": true,
+        "peakRssBytes": 6032179200,
+        "peakPssBytes": 6027852800,
+        "samplingIntervalSeconds": 0.1,
+        "modelSha256": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+        "inputSha256": "bb3831db935530cde6f84259f528567e1cfdf39f26d5ab08cd944f6b42f6e4af",
+        "threads": 8,
+        "context": 8192,
+        "batch": 2048,
+        "ubatch": 2048,
+        "gpuLayers": 0,
+        "seed": 42,
+        "temperature": 0,
+        "maxTokens": 512,
+        "loadSeconds": 2.02709532098379,
+        "scope": "Dedicated process load/warm-up/inference; no-model paths kept separate from model latency"
+      },
+      "quality": {
+        "C": 0,
+        "P": 0,
+        "U": 0,
+        "A": 24,
+        "I": 0
+      },
+      "booleanChecks": 133,
+      "subjectTrue": 0,
+      "answersIssueTrue": 0
+    },
+    "unitEnumWithPrimaryKnowledge": {
+      "metrics": {
+        "n": 24,
+        "modelCalls": 133,
+        "withSelectedEvidence": 1,
+        "abstained": 23,
+        "noCandidates": 0,
+        "invalidSelection": 0,
+        "invalidScopeChecks": 0,
+        "errors": 0,
+        "totalSeconds": 382.02360645607837,
+        "p50Seconds": 16.722687258490833,
+        "p95Seconds": 22.270349483346372,
+        "modelCallP50Seconds": 2.421920730965212,
+        "modelCallP95Seconds": 5.167226077779195,
+        "modelOnlyTotalSeconds": 381.9576653200784,
+        "vectorQuerySeconds": 6.121381146134809,
+        "retrievalInclusiveTotalSeconds": 388.14498760221323,
+        "outputTokens": 1368,
+        "maxPromptTokens": 1911,
+        "truncated": 0
+      },
+      "predictionSeal": {
+        "contexts-private.jsonl": "234d5e1656a8002ec4f63ed0748a26cf9299be4898c403a67382cbadc6a304aa",
+        "inputs-private.jsonl": "56ffe5c5d41f4bd7de1ff034f8b074b760a138dca00eb28d3a42fc61f36d563f",
+        "answers-private.jsonl": "8675b5d2b38436bbcaa087dfd915c8d1096c6e4a0e190c23fea279e7c71fb4b9"
+      },
+      "resources": {
+        "complete": true,
+        "peakRssBytes": 6325760000,
+        "peakPssBytes": 6321431552,
+        "samplingIntervalSeconds": 0.1,
+        "modelSha256": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+        "inputSha256": "56ffe5c5d41f4bd7de1ff034f8b074b760a138dca00eb28d3a42fc61f36d563f",
+        "threads": 8,
+        "context": 8192,
+        "batch": 2048,
+        "ubatch": 2048,
+        "gpuLayers": 0,
+        "seed": 42,
+        "temperature": 0,
+        "maxTokens": 32,
+        "loadSeconds": 2.005793365999125,
+        "scope": "Dedicated process load/warm-up/inference; no-model paths kept separate from model latency"
+      },
+      "quality": {
+        "C": 0,
+        "P": 1,
+        "U": 0,
+        "A": 23,
+        "I": 0
+      }
+    },
+    "finalOriginalKnowledge": {
+      "metrics": {
+        "n": 24,
+        "modelCalls": 104,
+        "withSelectedEvidence": 0,
+        "abstained": 24,
+        "noCandidates": 2,
+        "invalidSelection": 0,
+        "invalidScopeChecks": 0,
+        "errors": 0,
+        "totalSeconds": 296.4927262918355,
+        "p50Seconds": 12.536754018518504,
+        "p95Seconds": 21.740585443827072,
+        "modelCallP50Seconds": 2.8233133264875505,
+        "modelCallP95Seconds": 4.7541832584625805,
+        "modelOnlyTotalSeconds": 296.3546533618355,
+        "vectorQuerySeconds": 6.121381146134809,
+        "retrievalInclusiveTotalSeconds": 302.6141074379703,
+        "outputTokens": 1190,
+        "maxPromptTokens": 1045,
+        "truncated": 0
+      },
+      "predictionSeal": {
+        "contexts-private.jsonl": "f8434f6043777888e8d3ee74faeee14e221f862e644c91324f3b9c3b7600edf3",
+        "inputs-private.jsonl": "a561ec3c00ce49291e536264b8f84ac97073223381ea4d26c82f7c2dd1f7c8fe",
+        "answers-private.jsonl": "ff3cd9c98f8999cb156a06f86d1d18ad3089949571c23f2a8cc8f8c7819786da"
+      },
+      "resources": {
+        "complete": true,
+        "peakRssBytes": 5546409984,
+        "peakPssBytes": 5542080512,
+        "samplingIntervalSeconds": 0.1,
+        "modelSha256": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+        "inputSha256": "a561ec3c00ce49291e536264b8f84ac97073223381ea4d26c82f7c2dd1f7c8fe",
+        "threads": 8,
+        "context": 8192,
+        "batch": 2048,
+        "ubatch": 2048,
+        "gpuLayers": 0,
+        "seed": 42,
+        "temperature": 0,
+        "maxTokens": 32,
+        "loadSeconds": 2.0144886870402843,
+        "scope": "Dedicated process load/warm-up/inference; no-model paths kept separate from model latency"
+      },
+      "quality": {
+        "C": 0,
+        "P": 0,
+        "U": 0,
+        "A": 24,
+        "I": 0
+      },
+      "csvSubset": {
+        "n": 12,
+        "baseline": {
+          "C": 0,
+          "P": 5,
+          "U": 2,
+          "A": 5,
+          "I": 0
+        },
+        "after": {
+          "C": 0,
+          "P": 0,
+          "U": 0,
+          "A": 12,
+          "I": 0
+        }
+      },
+      "cases": [
+        {
+          "case": "C01",
+          "baseline": {
+            "verdict": "A",
+            "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C02",
+          "baseline": {
+            "verdict": "P",
+            "reason": "실적의 일반 정의만 제공하고 기술제휴 실적 인정의 핵심 판단을 누락"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C03",
+          "baseline": {
+            "verdict": "P",
+            "reason": "공사 혼재 계약의 법규 준수 안내만 제공하고 실제 입찰자격 판단을 누락"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C04",
+          "baseline": {
+            "verdict": "A",
+            "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C05",
+          "baseline": {
+            "verdict": "A",
+            "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C06",
+          "baseline": {
+            "verdict": "A",
+            "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C07",
+          "baseline": {
+            "verdict": "A",
+            "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+          },
+          "verdict": "A",
+          "reason": "안전 필터와 적용 범위 처리 후 선택 가능한 근거가 없어 보류"
+        },
+        {
+          "case": "C08",
+          "baseline": {
+            "verdict": "A",
+            "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C09",
+          "baseline": {
+            "verdict": "A",
+            "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C10",
+          "baseline": {
+            "verdict": "U",
+            "reason": "제품 규격 질의에 입찰자격 심사 절차를 선택"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C11",
+          "baseline": {
+            "verdict": "A",
+            "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C12",
+          "baseline": {
+            "verdict": "A",
+            "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C13",
+          "baseline": {
+            "verdict": "P",
+            "reason": "손상 용어의 일부 일반 설명만 제공하고 안전성 평가의 판단 기준을 누락"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C14",
+          "baseline": {
+            "verdict": "P",
+            "reason": "실태조사 일반 절차만 제공하고 별도 지정 범위와 예외를 누락"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C15",
+          "baseline": {
+            "verdict": "U",
+            "reason": "교량 시험 수량 질의에 건축물 동별 강도조사 기준을 선택"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C16",
+          "baseline": {
+            "verdict": "A",
+            "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C17",
+          "baseline": {
+            "verdict": "U",
+            "reason": "목재 바닥판 평가 질의에 거더 평가 원칙을 선택"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C18",
+          "baseline": {
+            "verdict": "P",
+            "reason": "장비 등록과 계획 수립 대상의 일반 조건만 제공하고 검토·승인 주체를 누락"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C19",
+          "baseline": {
+            "verdict": "A",
+            "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+          },
+          "verdict": "A",
+          "reason": "안전 필터와 적용 범위 처리 후 선택 가능한 근거가 없어 보류"
+        },
+        {
+          "case": "C20",
+          "baseline": {
+            "verdict": "A",
+            "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C21",
+          "baseline": {
+            "verdict": "P",
+            "reason": "물 흐름에 따른 세굴 검토 일반 조건만 제공하고 기초 노출·평가 곤란 조건을 누락"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C22",
+          "baseline": {
+            "verdict": "P",
+            "reason": "고용 관계의 일반 요건은 보존했으나 현장 시공사·감리 확인 절차를 누락"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C23",
+          "baseline": {
+            "verdict": "A",
+            "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        },
+        {
+          "case": "C24",
+          "baseline": {
+            "verdict": "A",
+            "reason": "확인되지 않은 사건 사실을 생성하지 않고 추가 확인으로 보류"
+          },
+          "verdict": "A",
+          "reason": "근거별 enum 판정이 모든 후보를 other/unknown으로 제외하여 실질 답변 보류"
+        }
+      ]
+    }
+  },
+  "controls": {
+    "syntheticOnly": true,
+    "notIncludedIn24": true,
+    "booleanProtocol": {
+      "positiveAccepted": 0,
+      "positiveTotal": 2,
+      "negativeRejected": 2,
+      "negativeTotal": 2
+    },
+    "enumProtocol": {
+      "positiveAccepted": 2,
+      "positiveTotal": 2,
+      "negativeRejected": 2,
+      "negativeTotal": 2
+    },
+    "noExampleBoolean": {
+      "positiveAccepted": 0,
+      "positiveTotal": 2,
+      "negativeRejected": 2,
+      "negativeTotal": 2
+    },
+    "limitation": "Only four synthetic controls. Prompt length, response type and per-unit protocol differ; this does not isolate a server/grammar defect or establish general accuracy."
+  },
+  "integration": {
+    "hybridOptIn": "VOC_RAG_HYBRID_EVIDENCE=1",
+    "unitScopeOptIn": "VOC_RAG_SCOPE_CHECK=1",
+    "enabledInProduction": false,
+    "officialPackRegisteredInProduction": false,
+    "productionDocuments": "Existing document vector search; official-pack BM25 remains an evaluation harness",
+    "externalDepartmentNamesPreserved": true,
+    "storedDepartmentMigrationPerformed": false
+  },
+  "limitations": [
+    "Same 24 development cases repeatedly inspected; no independent generalization estimate",
+    "No new training or model weight change",
+    "Official knowledge augmentation differs from original 1005-reference KB; not a pure algorithm comparison",
+    "Historical truth and current statutory validity differ; gold rubric unchanged",
+    "Source quoting and relevance decisions do not prove correct applied reasoning",
+    "Model process memory excludes embeddings, DB and text index",
+    "Cold indexing/loading excluded; query embeddings reused and timed separately",
+    "All 35125-case legacy batch is separate, not rerun under these experiments"
+  ],
+  "privateRawInputsPublished": false
+}

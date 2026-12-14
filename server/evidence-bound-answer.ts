@@ -114,6 +114,10 @@ export function renderBoundAnswer(prepared: ReturnType<typeof prepareBoundEviden
 }
 
 export async function generateEvidenceBoundAnswer(input: BoundInput, generate: (prompt: string, maxTokens: number, schema:Record<string,unknown>) => Promise<string>) {
+  // The wider-recall experiment is opt-in until its paired quality gate passes.
+  if (process.env.VOC_RAG_HYBRID_EVIDENCE === '1') {
+    return (await import('./evidence-bound-answer-hybrid')).generateEvidenceBoundAnswer(input,generate);
+  }
   // Retain the CPU fast path only if the entire exact policy survives the new
   // filter. Never turn a partially filtered historical reply into an answer.
   if (!input.templateText.trim()) {
