@@ -75,9 +75,9 @@ import type { WordCloudResponse } from "@shared/schema";
 import "@/components/data-screens.css";
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8'];
-const PIE_COLORS = ['#16654E', '#10B981', '#F59E0B', '#8B5CF6', '#9CA3AF'];
+const PIE_COLORS = ['#2563EB', '#10B981', '#F59E0B', '#8B5CF6', '#9CA3AF'];
 const DIST_COLORS = [
-  "#16654E","#10b981","#f59e0b","#ef4444","#8b5cf6",
+  "#2563EB","#10b981","#f59e0b","#ef4444","#8b5cf6",
   "#ec4899","#06b6d4","#84cc16","#f97316","#6366f1",
   "#14b8a6","#a855f7","#22c55e","#eab308","#0ea5e9",
 ];
@@ -161,7 +161,7 @@ export default function Dashboard() {
   });
 
   // 지식 그래프 데이터 가져오기 (Lazy Loading - 지식 그래프 탭 활성화 시에만)
-  const { data: knowledgeGraphData, isLoading: knowledgeGraphLoading, isError: knowledgeGraphError, isFetching: knowledgeGraphFetching, refetch: refetchKnowledgeGraph } = useQuery<{
+  const { data: knowledgeGraphData, isLoading: knowledgeGraphLoading, refetch: refetchKnowledgeGraph } = useQuery<{
     success: boolean;
     data: {
       nodes: any[];
@@ -485,8 +485,8 @@ export default function Dashboard() {
                   fontFamily: FF,
                   fontSize: 17,
                   fontWeight: activeTab === tab.v ? 600 : 400,
-                  color: activeTab === tab.v ? "#16654E" : "#6B7280",
-                  borderBottom: activeTab === tab.v ? "2px solid #16654E" : "2px solid transparent",
+                  color: activeTab === tab.v ? "#2563EB" : "#6B7280",
+                  borderBottom: activeTab === tab.v ? "2px solid #2563EB" : "2px solid transparent",
                   paddingBottom: 12,
                   paddingTop: 12,
                   paddingLeft: 0,
@@ -515,8 +515,8 @@ export default function Dashboard() {
                   onClick={() => setDateRange(item.k)}
                   style={{
                     height: 32, padding: "0 14px", fontSize: 13, borderRadius: 6,
-                    border: `1px solid ${dateRange === item.k ? "#16654E" : "#E5E7EB"}`,
-                    backgroundColor: dateRange === item.k ? "#16654E" : "#fff",
+                    border: `1px solid ${dateRange === item.k ? "#2563EB" : "#E5E7EB"}`,
+                    backgroundColor: dateRange === item.k ? "#2563EB" : "#fff",
                     color: dateRange === item.k ? "#fff" : "#374151",
                     cursor: "pointer", fontFamily: FF, fontWeight: dateRange === item.k ? 600 : 400,
                     lineHeight: "32px",
@@ -532,8 +532,8 @@ export default function Dashboard() {
                     onClick={() => { setDateRange("custom"); setCalendarOpen(true); }}
                     style={{
                       height: 32, padding: "0 14px", fontSize: 13, borderRadius: 6,
-                      border: `1px solid ${dateRange === "custom" ? "#16654E" : "#E5E7EB"}`,
-                      backgroundColor: dateRange === "custom" ? "#16654E" : "#fff",
+                      border: `1px solid ${dateRange === "custom" ? "#2563EB" : "#E5E7EB"}`,
+                      backgroundColor: dateRange === "custom" ? "#2563EB" : "#fff",
                       color: dateRange === "custom" ? "#fff" : "#374151",
                       cursor: "pointer", fontFamily: FF, fontWeight: dateRange === "custom" ? 600 : 400,
                       lineHeight: "32px", display: "flex", alignItems: "center", gap: 5,
@@ -578,8 +578,8 @@ export default function Dashboard() {
               <div style={{ backgroundColor: "#fff", border: "1px solid #E5E7EB", borderRadius: 8, padding: "18px 20px", display: "flex", flexDirection: "column", gap: 4 }}>
                 <span style={{ fontSize: 15, color: "#6B7280", fontWeight: 500 }}>전체민원</span>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 2 }}>
-                  <span style={{ fontSize: 32, fontWeight: 700, color: "#16654E", lineHeight: 1.1 }}>{stats.totalPetitions.toLocaleString()}</span>
-                  <span style={{ fontSize: 14, fontWeight: 500, color: "#16654E" }}>건</span>
+                  <span style={{ fontSize: 32, fontWeight: 700, color: "#2563EB", lineHeight: 1.1 }}>{stats.totalPetitions.toLocaleString()}</span>
+                  <span style={{ fontSize: 14, fontWeight: 500, color: "#2563EB" }}>건</span>
                 </div>
               </div>
               <div style={{ backgroundColor: "#fff", border: "1px solid #E5E7EB", borderRadius: 8, padding: "18px 20px", display: "flex", flexDirection: "column", gap: 4 }}>
@@ -622,7 +622,7 @@ export default function Dashboard() {
                         접수
                       </div>
                       <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13, color: "#6B7280" }}>
-                        <span style={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: "#16654E", display: "inline-block", flexShrink: 0 }} />
+                        <span style={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: "#2563EB", display: "inline-block", flexShrink: 0 }} />
                         처리중
                       </div>
                       <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13, color: "#6B7280" }}>
@@ -683,7 +683,7 @@ export default function Dashboard() {
                           contentStyle={{ fontFamily: FF, fontSize: 12, borderRadius: 6, border: "1px solid #E5E7EB" }}
                         />
                         <Bar dataKey="pending" name="접수" stackId="a" fill="#9CA3AF" />
-                        <Bar dataKey="processing" name="처리중" stackId="a" fill="#16654E" />
+                        <Bar dataKey="processing" name="처리중" stackId="a" fill="#2563EB" />
                         <Bar dataKey="completed" name="완료" stackId="a" fill="#10B981" radius={[0, 3, 3, 0]}>
                           <LabelList
                             dataKey="total"
@@ -703,7 +703,7 @@ export default function Dashboard() {
                   <div style={{ fontSize: 17, fontWeight: 700, color: "#111827", marginBottom: 10 }}>월별 처리 추이</div>
                   <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13, color: "#6B7280" }}>
-                      <span style={{ width: 20, height: 2, backgroundColor: "#16654E", display: "inline-block" }} />
+                      <span style={{ width: 20, height: 2, backgroundColor: "#2563EB", display: "inline-block" }} />
                       접수
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13, color: "#6B7280" }}>
@@ -721,8 +721,8 @@ export default function Dashboard() {
                       formatter={(v: number, name: string) => [`${v.toLocaleString()}건`, name === "petitions" ? "접수" : "답변"]}
                       contentStyle={{ fontFamily: FF, fontSize: 12, borderRadius: 6, border: "1px solid #E5E7EB" }}
                     />
-                    <Line type="monotone" dataKey="petitions" name="접수" stroke="#16654E" strokeWidth={2}
-                      dot={{ r: 4, fill: "#16654E", strokeWidth: 0 }}
+                    <Line type="monotone" dataKey="petitions" name="접수" stroke="#2563EB" strokeWidth={2}
+                      dot={{ r: 4, fill: "#2563EB", strokeWidth: 0 }}
                       label={{ position: "top", fontSize: 11, fill: "#6B7280", fontFamily: FF }} />
                     <Line type="monotone" dataKey="responses" name="답변" stroke="#10B981" strokeWidth={2}
                       dot={{ r: 4, fill: "#10B981", strokeWidth: 0 }}
@@ -741,7 +741,7 @@ export default function Dashboard() {
                   <div style={{ fontSize: 17, fontWeight: 700, color: "#111827", marginBottom: 10 }}>민원 처리 소요일 분포</div>
                   <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13, color: "#6B7280" }}>
-                      <span style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: "#16654E", display: "inline-block" }} />
+                      <span style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: "#2563EB", display: "inline-block" }} />
                       처리 건수
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13, color: "#6B7280" }}>
@@ -765,7 +765,7 @@ export default function Dashboard() {
                         formatter={(v: number, name: string) => name === "count" ? [`${v}건`, "처리 건수"] : [`${v}%`, "누적 비율"]}
                         contentStyle={{ fontFamily: FF, fontSize: 12, borderRadius: 6, border: "1px solid #E5E7EB" }}
                       />
-                      <Bar yAxisId="left" dataKey="count" fill="#16654E" radius={[4, 4, 0, 0]} maxBarSize={40}>
+                      <Bar yAxisId="left" dataKey="count" fill="#2563EB" radius={[4, 4, 0, 0]} maxBarSize={40}>
                         <LabelList dataKey="count" position="top" style={{ fontSize: 11, fill: "#374151", fontFamily: FF }} />
                       </Bar>
                       <Line yAxisId="right" type="monotone" dataKey="cumulative" stroke="#F59E0B" strokeWidth={2} dot={{ r: 4, fill: "#F59E0B", strokeWidth: 0 }} />
@@ -1310,8 +1310,7 @@ export default function Dashboard() {
               {/* 타이틀 + 설명 */}
               <div style={{ marginBottom: 16 }}>
                 <div style={{ fontSize: 17, fontWeight: 700, color: "#111827", marginBottom: 4 }}>민원 연관 관계 시각화</div>
-                <div style={{ fontSize: 13, color: "#6B7280" }}>부서·키워드·처리 단계 사이의 집계 관계를 탐색합니다. 검색하거나 항목을 선택해 연결의 맥락을 확인하세요.</div>
-                <button type="button" onClick={() => refetchKnowledgeGraph()} disabled={knowledgeGraphFetching} style={{ marginTop: 10, padding: '6px 10px', border: '1px solid #d5e4da', borderRadius: 6, background: '#f5faf7', color: '#327257', fontSize: 12, cursor: 'pointer' }}>{knowledgeGraphFetching ? '데이터 불러오는 중…' : '연관 데이터 새로고침'}</button>
+                <div style={{ fontSize: 13, color: "#6B7280" }}>항목을 클릭하여 상세 정보 확인, 드래그하여 위치 조정, 마우스 휠로 확대/축소하세요.</div>
               </div>
               {knowledgeGraphLoading ? (
                 <div style={{ height: 600, display: "flex", alignItems: "center", justifyContent: "center", color: "#9CA3AF", fontSize: 15 }}>
@@ -1320,18 +1319,32 @@ export default function Dashboard() {
                     <div>그래프 데이터 로딩 중...</div>
                   </div>
                 </div>
-              ) : knowledgeGraphError ? (
-                <div role="alert" style={{ padding: '64px 20px', textAlign: 'center', color: '#7c5448', fontSize: 14 }}>연관 관계 데이터를 불러오지 못했습니다. 위의 새로고침 버튼으로 다시 시도해 주세요.</div>
               ) : knowledgeGraphNodes.length > 0 ? (
                 <>
+                  {/* 범례 */}
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginBottom: 16 }}>
+                    {[
+                      { label: "민원유형",     color: "#3B82F6", count: knowledgeGraphData?.data?.metadata?.node_types?.petition_type },
+                      { label: "부서",         color: "#10B981", count: knowledgeGraphData?.data?.metadata?.node_types?.department },
+                      { label: "민원 키워드",   color: "#F59E0B", count: knowledgeGraphData?.data?.metadata?.node_types?.keyword },
+                      { label: "민원 처리 기준", color: "#8B5CF6", count: knowledgeGraphData?.data?.metadata?.node_types?.regulation },
+                      { label: "민원 처리 단계", color: "#EF4444", count: knowledgeGraphData?.data?.metadata?.node_types?.process_step },
+                      { label: "지역",          color: "#14B8A6", count: knowledgeGraphData?.data?.metadata?.node_types?.location },
+                    ].map(({ label, color, count }) => (
+                      <div key={label} style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13, color: "#6B7280" }}>
+                        <span style={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: color, display: "inline-block", flexShrink: 0 }} />
+                        {label} ({count ?? 0})
+                      </div>
+                    ))}
+                  </div>
                   {/* 그래프 — overflow 없이 직접 렌더링 */}
                   <KnowledgeGraph
-                    snapshotId={knowledgeGraphData?.data?.metadata?.snapshot_id}
-                    onRefreshGraph={() => { refetchKnowledgeGraph(); }}
                     nodes={knowledgeGraphNodes}
                     links={knowledgeGraphLinks}
                     width={graphWidth}
                     height={700}
+                    onNodeClick={() => {}}
+                    onLinkClick={() => {}}
                   />
                 </>
               ) : (
@@ -1383,7 +1396,7 @@ export default function Dashboard() {
                   {/* KPI 4개 카드 */}
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}>
                     {[
-                      { label: "전체 민원 수",    value: (tStats.summary?.totalPetitions ?? 0).toLocaleString(), unit: "건", color: "#16654E" },
+                      { label: "전체 민원 수",    value: (tStats.summary?.totalPetitions ?? 0).toLocaleString(), unit: "건", color: "#2563EB" },
                       { label: "학습 가능 데이터", value: (tStats.trainableData?.total ?? 0).toLocaleString(), unit: "건", color: "#16A34A" },
                       { label: "부서 수",         value: String(tStats.summary?.uniqueDepartments ?? 0),         unit: "개", color: "#7C3AED" },
                       { label: "분류 카테고리",    value: String(tStats.summary?.uniqueCategories ?? 0),          unit: "개", color: "#D97706" },
@@ -1448,7 +1461,7 @@ export default function Dashboard() {
                     <div style={{ fontSize: 13, color: "#9CA3AF", marginBottom: 16 }}>AI 답변에 대한 사용자 피드백 통계</div>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}>
                       {[
-                        { label: "전체 피드백",   value: (tStats.summary?.totalFeedbacks ?? 0).toLocaleString(),    color: "#16654E" },
+                        { label: "전체 피드백",   value: (tStats.summary?.totalFeedbacks ?? 0).toLocaleString(),    color: "#2563EB" },
                         { label: "승인된 피드백",  value: (tStats.summary?.approvedFeedbacks ?? 0).toLocaleString(), color: "#16A34A" },
                         { label: "반려된 피드백",  value: (tStats.summary?.rejectedFeedbacks ?? 0).toLocaleString(), color: "#DC2626" },
                       ].map(({ label, value, color }) => (
@@ -1538,7 +1551,7 @@ export default function Dashboard() {
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                         {[
-                          { label: "등록된 데이터셋", value: `${tStats.summary?.totalDatasets ?? 0}개`, color: "#16654E" },
+                          { label: "등록된 데이터셋", value: `${tStats.summary?.totalDatasets ?? 0}개`, color: "#2563EB" },
                           {
                             label: "학습률", color: "#16A34A",
                             value: `${tStats.summary?.totalPetitions > 0
@@ -1617,7 +1630,7 @@ export default function Dashboard() {
                           {[
                             { label: "전체 VOC 레코드", value: vocStats.totalRecords?.toLocaleString() ?? "0", color: "#6366F1" },
                             { label: "벡터 저장소",     value: vocStats.vectorsInStore?.toLocaleString() ?? "0", color: "#16A34A" },
-                            { label: "파일 크기",       value: `${vocStats.fileSizeMB ?? 0} MB`,               color: "#16654E" },
+                            { label: "파일 크기",       value: `${vocStats.fileSizeMB ?? 0} MB`,               color: "#2563EB" },
                             { label: "벡터화율",        value: `${vocStats.totalRecords ? ((vocStats.vectorsInStore ?? 0) / vocStats.totalRecords * 100).toFixed(1) : 0}%`, color: "#7C3AED" },
                           ].map(({ label, value, color }) => (
                             <div key={label} style={{ border: "1px solid #E5E7EB", borderRadius: 8, padding: "14px 16px", display: "flex", flexDirection: "column", gap: 4 }}>
@@ -1691,7 +1704,7 @@ export default function Dashboard() {
                       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                         {[
                           { label: "부서 분류 정확도",  value: deptAccuracy,     color: "#16A34A", desc: "부서 분류 완료 민원 / 전체 민원" },
-                          { label: "답변 품질 점수",    value: answerQuality,    color: "#16654E", desc: (tStats?.summary?.totalFeedbacks ?? 0) > 0 ? `피드백 승인률 (${tStats.summary.approvedFeedbacks}/${tStats.summary.totalFeedbacks}건)` : "답변 완료율" },
+                          { label: "답변 품질 점수",    value: answerQuality,    color: "#2563EB", desc: (tStats?.summary?.totalFeedbacks ?? 0) > 0 ? `피드백 승인률 (${tStats.summary.approvedFeedbacks}/${tStats.summary.totalFeedbacks}건)` : "답변 완료율" },
                           { label: "VOC 벡터 커버리지", value: vocCoverage,      color: "#7C3AED", desc: `임베딩 벡터 ${vocVectorCount.toLocaleString()}개 / 전체 민원 ${_total.toLocaleString()}건` },
                           { label: "데이터 완전성",     value: dataCompleteness, color: "#D97706", desc: "부서·유형·대분류·답변 4개 필드 평균 완전율" },
                         ].map(({ label, value, color, desc }) => (
@@ -1705,7 +1718,7 @@ export default function Dashboard() {
                           </div>
                         ))}
                         <div style={{ backgroundColor: "#EFF6FF", border: "1px solid #DBEAFE", borderRadius: 8, padding: 14, marginTop: 4 }}>
-                          <div style={{ fontSize: 14, fontWeight: 600, color: "#104C3B", marginBottom: 8, display: "flex", alignItems: "center", gap: 6 }}>
+                          <div style={{ fontSize: 14, fontWeight: 600, color: "#1D4ED8", marginBottom: 8, display: "flex", alignItems: "center", gap: 6 }}>
                             {deptAccuracy >= 85
                               ? <CheckCircle style={{ width: 15, height: 15, color: "#16A34A" }} />
                               : <AlertCircle style={{ width: 15, height: 15, color: "#D97706" }} />}

@@ -44,7 +44,7 @@ export default function DeptCombobox({
         }}
         onClick={() => { if (!disabled) setOpen(true); }}
         onFocus={e => {
-          e.currentTarget.style.borderColor = "#16654E";
+          e.currentTarget.style.borderColor = "#2563EB";
         }}
         onBlur={e => {
           e.currentTarget.style.borderColor = "#D1D5DB";

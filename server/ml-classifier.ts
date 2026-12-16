@@ -100,12 +100,6 @@ export async function classifyDepartmentML(petitionContent: string): Promise<MLC
  * ML 모델 기반 부서 추천 (기존 getDepartmentRecommendation 대체)
  */
 export async function getDepartmentRecommendationML(petitionContent: string) {
-  if (process.env.MINON_MODEL) {
-    const { getDepartmentRecommendation } = await import('./milvus-vector-store');
-    const result = await getDepartmentRecommendation(petitionContent);
-    return { ...result, collaborativeDepartments: result.collaborativeDepartments || [],
-      method: 'MINON distance-weighted nearest-neighbor recommendation' };
-  }
   const mlResult = await classifyDepartmentML(petitionContent);
   
   return {

@@ -1,4 +1,3 @@
-import { lstmTrainingReadiness } from "./ml-readiness";
 import { registerPetitionResponseRoutes } from "./petition-response-routes";
 import type { Express } from "express";
 import { createServer, type Server } from "http";
@@ -2837,8 +2836,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { getLSTMSystemInfo } = await import("./lstm-openvino-service");
       const info = await getLSTMSystemInfo();
-      const trainingReadiness = await lstmTrainingReadiness();
-      res.json({ success: true, data: { ...info, ...trainingReadiness } });
+      res.json({ success: true, data: info });
     } catch (error) {
       console.error("[lstm] Failed to get system info:", error);
       res.status(500).json({ 
@@ -2907,12 +2905,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { isLSTMAvailable, getLSTMSystemInfo } = await import("./lstm-openvino-service");
       const available = await isLSTMAvailable();
       const info = await getLSTMSystemInfo();
-      const trainingReadiness = await lstmTrainingReadiness();
       
       res.json({ 
         success: true, 
         available,
-        ...trainingReadiness,
         gpu_accelerated: info.nvidia_gpu_available || info.intel_gpu_available,
         device: info.nvidia_gpu_available
           ? `NVIDIA GPU${info.nvidia_gpu_name ? ` (${info.nvidia_gpu_name})` : ' (CUDA)'}`
@@ -2928,16 +2924,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  let lstmTrainingRunning = false;
   // LSTM 모델 학습 (CPU에서 실행)
   app.post("/api/admin/lstm/train", requireRole("admin"), async (req, res) => {
     try {
       const { spawn } = await import("child_process");
       const path = await import("path");
       
-      const readiness = await lstmTrainingReadiness();
-      if (!readiness.trainingAvailable) return res.status(503).json({ success: false, message: readiness.trainingReason });
-      if (lstmTrainingRunning) return res.status(409).json({ success: false, message: 'LSTM 학습이 이미 실행 중입니다.' });
       console.log("[lstm] Starting LSTM model training...");
       
       const trainingData = await storage.getAllPetitions();
@@ -2962,13 +2954,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       console.log(`[lstm] Training data saved: ${validData.length} items`);
       
-      lstmTrainingRunning = true;
-      trainingProgressBroadcaster.sendProgress("cpu", "started", { modelType: "lstm", message: "LSTM CPU 학습 프로세스를 시작합니다." });
-      const pythonProcess = spawn(process.env.LSTM_TRAINING_PYTHON || "python3", [
+      const pythonProcess = spawn("python3", [
         path.join(process.cwd(), "ml", "scripts", "train-lstm.py")
       ], {
         cwd: process.cwd(),
-        env: { ...process.env, PYTHONUNBUFFERED: "1", LSTM_AUTO_CONFIRM: "true", CUDA_VISIBLE_DEVICES: "" },
+        env: { ...process.env, PYTHONUNBUFFERED: "1", LSTM_AUTO_CONFIRM: "true" },
         stdio: ['pipe', 'pipe', 'pipe']
       });
       
@@ -2985,10 +2975,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error(`[lstm] stderr: ${data.toString()}`);
       });
       
-      pythonProcess.on("error", (error) => { lstmTrainingRunning = false; trainingProgressBroadcaster.sendProgress('cpu', 'failed', { modelType: 'lstm', message: error.message }); });
       pythonProcess.on("close", (code) => {
-        lstmTrainingRunning = false;
-        trainingProgressBroadcaster.sendProgress('cpu', code === 0 ? 'completed' : 'failed', { modelType: 'lstm', message: code === 0 ? 'LSTM 학습 프로세스가 종료되었습니다. 결과 모델 검증·등록을 진행하세요.' : `LSTM 학습 실패 (종료 코드 ${code}): ${stderr.slice(-300)}` });
         if (code === 0) {
           console.log("[lstm] Training completed successfully");
         } else {

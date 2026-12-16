@@ -1,4 +1,4 @@
-import type { Request, Response, RequestHandler } from "express";
+import type { Request, Response } from "express";
 import { storage } from "./storage";
 import multer from "multer";
 import { extractTextFromPdf, validatePdfFile } from "./pdf-utils";
@@ -11,8 +11,6 @@ import * as path from "path";
 import * as os from "os";
 import { parse as csvParse } from "csv-parse/sync";
 import { splitRagChunks } from "./rag-chunks";
-import { parseVocReplyCsv } from './voc-csv';
-import { extractRagTable, RagTableError } from './rag-table';
 
 async function embedTexts(texts: string[]): Promise<number[][]> {
   const embeddings: number[][] = [];
@@ -29,10 +27,10 @@ const upload = multer({
     fileSize: 200 * 1024 * 1024,
   },
   fileFilter: (req, file, cb) => {
-    if (/\.(pdf|csv|xlsx)$/i.test(file.originalname)) {
+    if (file.mimetype === 'application/pdf') {
       cb(null, true);
     } else {
-      cb(new Error('PDF, CSV, XLSX 파일을 업로드하세요. XLS는 XLSX로 저장 후 등록하세요.'));
+      cb(new Error('PDF 파일만 업로드 가능합니다.'));
     }
   },
 });
@@ -59,10 +57,7 @@ const csvUpload = multer({
   },
 });
 
-export const uploadMiddleware: RequestHandler = (req, res, next) => upload.single('file')(req, res, error => {
-  if (error) return void res.status(error.code === 'LIMIT_FILE_SIZE' ? 413 : 400).json({ success: false, message: error.message });
-  next();
-});
+export const uploadMiddleware = upload.single('file');
 export const parquetUploadMiddleware = parquetUpload.single('file');
 export const csvUploadMiddleware = csvUpload.single('file');
 
@@ -75,13 +70,11 @@ export async function handleRagDataUpload(req: Request, res: Response) {
       });
     }
 
-    if (!req.file.originalname || !/\.(pdf|csv|xlsx)$/i.test(req.file.originalname)) return res.status(400).json({ success: false, message: 'PDF, CSV, XLSX 파일을 등록하세요.' });
-    const isPdf = /\.pdf$/i.test(req.file.originalname);
-    const validation = isPdf ? validatePdfFile(req.file) : { valid: true, error: '' };
-    if (!validation.valid || (!isPdf && req.file.size > 20 * 1024 * 1024)) {
+    const validation = validatePdfFile(req.file);
+    if (!validation.valid) {
       return res.status(400).json({
         success: false,
-        message: validation.error || 'CSV·XLSX 파일은 20MB까지 등록할 수 있습니다.'
+        message: validation.error
       });
     }
 
@@ -93,19 +86,18 @@ export async function handleRagDataUpload(req: Request, res: Response) {
       });
     }
 
-    const pdfResult = isPdf ? await extractTextFromPdf(req.file.buffer) : await extractRagTable(req.file.buffer, req.file.originalname);
+    const pdfResult = await extractTextFromPdf(req.file.buffer);
     pdfResult.chunks = splitRagChunks(pdfResult.chunks);
 
     if (pdfResult.chunks.length === 0) {
       return res.status(400).json({
         success: false,
-        message: '파일에서 등록할 텍스트를 추출할 수 없습니다.'
+        message: 'PDF에서 텍스트를 추출할 수 없습니다.'
       });
     }
 
     const ragDataRecord = await storage.createRagData({
       fileName: req.file.originalname,
-      fileType: isPdf ? 'pdf' : req.file.originalname.toLowerCase().endsWith('.csv') ? 'csv' : 'xlsx',
       department,
       category,
       fileSize: req.file.size.toString(),
@@ -137,7 +129,6 @@ export async function handleRagDataUpload(req: Request, res: Response) {
       data: {
         id: ragDataRecord.id,
         fileName: ragDataRecord.fileName,
-        fileType: ragDataRecord.fileType,
         department: ragDataRecord.department,
         category: ragDataRecord.category,
         chunkCount: pdfResult.chunks.length,
@@ -148,9 +139,9 @@ export async function handleRagDataUpload(req: Request, res: Response) {
     });
   } catch (error) {
     console.error('[RAG Upload] 업로드 실패:', error);
-    return res.status(error instanceof RagTableError ? 400 : 500).json({
+    return res.status(500).json({
       success: false,
-      message: error instanceof RagTableError ? error.message : '파일 업로드 중 오류가 발생했습니다.',
+      message: '파일 업로드 중 오류가 발생했습니다.',
       error: error instanceof Error ? error.message : '알 수 없는 오류'
     });
   }
@@ -518,23 +509,19 @@ export async function handleVocCsvImport(req: Request, res: Response) {
     return res.status(400).json({ success: false, message: 'CSV 파일만 업로드 가능합니다.' });
   }
 
-  let parsed: ReturnType<typeof parseVocReplyCsv>;
-  try { parsed = parseVocReplyCsv(req.file.buffer, AI_PMP_DEPTS); }
-  catch(error) { return res.status(400).json({ success: false, message: error instanceof Error ? error.message : 'CSV 파싱 실패' }); }
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache');
   res.setHeader('Connection', 'keep-alive');
   res.flushHeaders();
 
-  let connected = true;
-  res.on('close', () => { connected = false; });
-  const send = (event: object) => { if (connected) res.write(`data: ${JSON.stringify(event)}\n\n`); };
-  try {
-    send({ type: 'status', total: parsed.records.length, message: `유효 ${parsed.records.length}건, 제외 ${parsed.rejected}건. MINON 임베딩 생성 중...` });
-    const result = await milvusVectorStore.bulkImportVocData(parsed.records, (processed,total) =>
-      send({ type:'progress',processed,total,percent:Math.floor(100*processed/Math.max(1,total)) }));
-    send({ type:'complete', total:parsed.total, imported:result.imported, failed:result.failed,
-      skipped:parsed.rejected+(result.skipped||0), message:`VOC 답변 임포트: ${result.imported}건 등록, ${result.failed}건 실패, ${parsed.rejected+(result.skipped||0)}건 제외/기등록` });
-  } catch(error) { send({type:'error',message:error instanceof Error?error.message:'VOC 임포트 실패'}); }
-  finally { if (connected) res.end(); }
+  const ts = Date.now();
+  const tmpInput = path.join(os.tmpdir(), `voc_csv_import_${ts}.csv`);
+  const tmpOutput = path.join(os.tmpdir(), `voc_csv_import_${ts}.json`);
+  fs.writeFileSync(tmpInput, req.file.buffer);
+
+  await runVocImportFromJson(
+    req, res, tmpInput, tmpOutput,
+    path.resolve('./scripts/convert-csv.py'), [],
+    [tmpInput, tmpOutput]
+  );
 }

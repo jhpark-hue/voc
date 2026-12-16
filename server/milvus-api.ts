@@ -1,6 +1,5 @@
 import { Request, Response } from 'express';
 import { vectorStore, reloadPetitionData } from './vector-store';
-import { localLLM } from './local-llm';
 
 // API endpoint to get vector store statistics
 export async function getVectorStoreStats(req: Request, res: Response) {
@@ -14,8 +13,7 @@ export async function getVectorStoreStats(req: Request, res: Response) {
         total_records: count,
         status: count > 0 ? 'loaded' : 'empty',
         database_type: 'in-memory-vector-store',
-        embedding_model: localLLM.getLoadedModelName() || process.env.MINON_MODEL || 'initializing',
-        embedding_dimension: localLLM.getEmbeddingDimension(),
+        embedding_model: 'gemini-text-embedding-004',
         description: 'Korea Infrastructure Safety Corporation petition database'
       }
     });

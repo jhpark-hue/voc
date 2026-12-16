@@ -121,7 +121,7 @@ export default function DepartmentMultiSelect({ selectedDepartments, onChange }:
           padding: "0 12px",
           fontSize: 14,
           fontWeight: 400,
-          color: isOpen ? "#fff" : selectedCount > 0 ? "#16654E" : "#374151",
+          color: isOpen ? "#fff" : selectedCount > 0 ? "#246BEB" : "#374151",
           backgroundColor: isOpen ? "#2A8EFF" : selectedCount > 0 ? "#EFF6FF" : "#fff",
           border: `1px solid ${isOpen ? "#2A8EFF" : selectedCount > 0 ? "#2A8EFF" : "#D1D5DB"}`,
           borderRadius: 6,
@@ -188,7 +188,7 @@ export default function DepartmentMultiSelect({ selectedDepartments, onChange }:
                     gap: 4,
                     padding: "3px 8px",
                     backgroundColor: "#EFF6FF",
-                    color: "#16654E",
+                    color: "#246BEB",
                     border: "1px solid #BFDBFE",
                     borderRadius: 99,
                     fontSize: 12,
@@ -204,7 +204,7 @@ export default function DepartmentMultiSelect({ selectedDepartments, onChange }:
                       next.delete(dept);
                       setPendingSelection(next);
                     }}
-                    style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "flex", alignItems: "center", color: "#16654E" }}
+                    style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "flex", alignItems: "center", color: "#246BEB" }}
                     aria-label={`${dept} 해제`}
                   >
                     <X style={{ width: 11, height: 11 }} />
@@ -257,7 +257,7 @@ export default function DepartmentMultiSelect({ selectedDepartments, onChange }:
                         style={{
                           width: 18,
                           height: 18,
-                          backgroundColor: "#16654E",
+                          backgroundColor: "#246BEB",
                           color: "#fff",
                           borderRadius: 99,
                           fontSize: 11,
@@ -295,7 +295,7 @@ export default function DepartmentMultiSelect({ selectedDepartments, onChange }:
                         gap: 8,
                         cursor: "pointer",
                         fontSize: 14,
-                        color: checked ? "#16654E" : "#374151",
+                        color: checked ? "#246BEB" : "#374151",
                         fontWeight: checked ? 500 : 400,
                         fontFamily: FF,
                       }}
@@ -308,8 +308,8 @@ export default function DepartmentMultiSelect({ selectedDepartments, onChange }:
                           width: 16,
                           height: 16,
                           borderRadius: 3,
-                          border: `1.5px solid ${checked ? "#16654E" : "#D1D5DB"}`,
-                          backgroundColor: checked ? "#16654E" : "#fff",
+                          border: `1.5px solid ${checked ? "#246BEB" : "#D1D5DB"}`,
+                          backgroundColor: checked ? "#246BEB" : "#fff",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -346,7 +346,7 @@ export default function DepartmentMultiSelect({ selectedDepartments, onChange }:
                 fontSize: 14,
                 fontWeight: 600,
                 color: "#fff",
-                backgroundColor: "#16654E",
+                backgroundColor: "#246BEB",
                 border: "none",
                 borderRadius: 6,
                 cursor: "pointer",

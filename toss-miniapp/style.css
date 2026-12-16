@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    16px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    "Malgun Gothic",
+    sans-serif;
+  color: #191f28;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  background: #fff;
+}
+.wrap {
+  max-width: 560px;
+  margin: auto;
+  padding: 20px 22px calc(36px + env(safe-area-inset-bottom));
+}
+header {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+i {
+  width: 18px;
+  height: 18px;
+  border: 5px solid var(--accent);
+  border-radius: 50% 50% 50% 3px;
+  transform: rotate(-16deg);
+}
+h1 {
+  font-size: 27px;
+  line-height: 1.35;
+  letter-spacing: -1px;
+  margin: 0 0 12px;
+}
+h2 {
+  font-size: 19px;
+  margin: 24px 0 9px;
+}
+p {
+  color: #4e5968;
+  margin: 8px 0 18px;
+}
+small {
+  display: block;
+  color: #596677;
+  font-size: 14px;
+  margin: 12px 0 19px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  margin: 16px 0;
+}
+textarea,
+input,
+select {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  margin: 6px 0;
+  padding: 13px;
+  border-radius: 14px;
+  background: #f4f6f8;
+  border: 1px solid transparent;
+  color: #191f28;
+}
+textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+textarea:focus,
+input:focus {
+  outline: 2px solid var(--accent);
+}
+button {
+  cursor: pointer;
+  border: 0;
+  font: inherit;
+  background: #f2f4f6;
+  color: #333d4b;
+  border-radius: 14px;
+  min-height: 46px;
+  padding: 11px 14px;
+}
+button:disabled {
+  cursor: default;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 22px;
+}
+button[aria-pressed="true"],
+.selected {
+  background: var(--accent);
+  color: white;
+}
+article {
+  padding: 18px;
+  background: #f2f5f9;
+  border-radius: 19px;
+  margin: 14px 0 20px;
+  white-space: pre-line;
+}
+strong {
+  font-size: 26px;
+  color: var(--accent);
+}
+.back {
+  width: 100%;
+  margin: 14px 0;
+}
+.option {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin: 10px 0;
+  min-height: 55px;
+}
+progress {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 10px;
+  margin: 6px 0 20px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.row > * {
+  flex: 1;
+}
+li {
+  margin-bottom: 12px;
+}
+.bar {
+  background: var(--accent);
+  border-radius: 8px;
+  min-width: 4px;
+  height: 10px;
+  margin: 6px 0 12px;
+}
+.output {
+  min-height: 290px;
+  line-height: 1.72;
+}
+a {
+  color: var(--accent);
+}

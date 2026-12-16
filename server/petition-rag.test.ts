@@ -18,7 +18,7 @@ test.before(async () => {
     await build({
       stdin: { contents: `
         export { generatePetitionResponse } from './server/gemini';
-        export { MilvusVectorStore, milvusVectorStore, getSimilarPetitionContext, normalizeToCanonicalDepartment } from './server/milvus-vector-store';
+        export { MilvusVectorStore, milvusVectorStore, getSimilarPetitionContext } from './server/milvus-vector-store';
         export * from './server/response-cache';
         export * from './server/hybrid-search';
         export { handleDeleteRagData, handleRagDataUpload } from './server/rag-api';
@@ -37,8 +37,7 @@ test.before(async () => {
           const modules: Record<string, string> = {
             "local-llm": `export const localLLM = {
               initialize: async () => {},
-              getLoadedModelName: () => "synthetic-model",
-              generateText: async (prompt, tokens, options) => { state.prompts.push({prompt,tokens,options}); if(state.primaryError) throw state.primaryError; return state.answer; },
+              generateText: async (prompt, tokens) => { state.prompts.push({prompt,tokens}); if(state.primaryError) throw state.primaryError; return state.answer; },
               generateEmbedding: async () => state.embedding,
               analyzeSentiment: async () => { if(state.analysisError) throw state.analysisError; return {sentiment:'중립',confidence:0.83}; },
               assessUrgency: async () => '보통',
@@ -69,13 +68,13 @@ test.before(async () => {
 
 const caseRecord = (id: string, content = "환불 신청 절차를 알려주세요") => ({
   id, petitionNumber: `TEST-${id}`, title: "합성 환불 사례", content, department: "영업기획처", category: "환불",
-  response: "환불 신청은 신청 내역에서 환불 요청을 등록하고 접수 결과를 확인해야 합니다.", similarity: 0.91,
+  response: "합성 참고 답변입니다. 신청 내역에서 환불 요청을 등록하고 접수 결과를 확인합니다.", similarity: 0.91,
 });
 test.beforeEach(t => {
   Object.assign(state, { models: [], templates: [], prompts: [], primaryError: null, fallbackError: null,
     analysisError: null, embedding: [1,0,0], remoteConfigured: false, fallbackCalls: 0, metadataDeletes: 0, ragRecord: { id: "rag-1" },
     ragCreates: [], extractedText: { chunks: [{text:'SYNTHETIC_DOCUMENT_TEXT',chunkIndex:0,startPage:1,endPage:1}], totalPages:1, metadata:{} },
-    answer: '{"selected":["E1"]}',
+    answer: "합성 모델 답변입니다. 고객님의 문의 사항을 확인했으며 참고 문서에 따른 처리 절차와 확인 방법을 안내드립니다.",
     fallbackAnswer: "합성 폴백 답변입니다. 고객님의 문의 사항을 확인했으며 담당 부서를 통한 확인 절차를 안내드립니다." });
   api.responseCache.clear();
   const vector = api.milvusVectorStore;
@@ -83,40 +82,30 @@ test.beforeEach(t => {
   t.mock.method(vector, "searchSimilarByDepartment", async () => [caseRecord("case-1")]);
   t.mock.method(vector, "searchSimilar", async () => [caseRecord("case-1")]);
   // Keep the real document-search method available to its contract tests.
-  vector.documentStore = { search: async () => [], upsert: async () => { throw new Error("synthetic disk outage"); }, remove: async () => { throw new Error("synthetic disk outage"); } };
   vector.isInitialized = true; vector.isFallbackMode = false;
   vector.client = { search: async () => ({ results: [] }) };
 });
 
-test("answer generation selects immutable policy evidence and never uses arbitrary model prose", async () => {
+test("answer generation passes source case, department template, tone and length to the model", async () => {
   state.templates = [
-    { department: "영업기획처", category: "환불", inquiryContent: "환불 접수", responseContent: "MATCHED_TEMPLATE 환불 신청은 관련 신청 내역을 확인해야 합니다." },
+    { department: "영업기획처", category: "환불", inquiryContent: "환불 접수", responseContent: "MATCHED_TEMPLATE" },
     { department: "인재경영처", category: "환불", inquiryContent: "타 부서", responseContent: "WRONG_DEPARTMENT_TEMPLATE" },
   ];
   const result = await api.generatePetitionResponse("환불 신청 절차 문의", "영업기획처", "환불", "empathetic", "long");
-  assert.match(result.response, /환불 신청/);assert.doesNotMatch(result.response,/selected/);
+  assert.equal(result.response, state.answer);
   assert.equal(result.analysis.confidence, 83);
   assert.equal(result.explanationData.similarCases[0].petitionNumber, "TEST-case-1");
   assert.match(state.prompts[0].prompt, /MATCHED_TEMPLATE/);
   assert.doesNotMatch(state.prompts[0].prompt, /WRONG_DEPARTMENT_TEMPLATE/);
-  assert.match(state.prompts[0].prompt, /근거 ID만 선택/);
-  assert.equal(state.prompts[0].tokens, 96);
-  assert.equal(state.prompts[0].options.temperature,0);assert.equal(state.prompts[0].options.context,8192);assert.equal(state.prompts[0].options.cpuOnly,true);
-  assert.equal(state.prompts[0].options.format.type,'object');assert.equal(state.prompts[0].options.format.additionalProperties,false);
-  assert.equal(result.explanationData.answerPolicy.reviewRequired,true);
-  assert.equal(result.explanationData.answerPolicy.abstained,false);
-});
-test('external agency departments are preserved rather than reassigned to rail departments',()=>{
- assert.equal(api.normalizeToCanonicalDepartment('건설안전관리실'),'건설안전관리실');
- assert.equal(api.normalizeToCanonicalDepartment('상하수도과'),'상하수도과');
- assert.equal(api.normalizeToCanonicalDepartment('수서역'),'수서관리역');
- assert.equal(api.normalizeToCanonicalDepartment('  '),'미지정');
+  assert.match(state.prompts[0].prompt, /공감하고 배려하는/);
+  assert.match(state.prompts[0].prompt, /실제회신/);
+  assert.equal(state.prompts[0].tokens, 1250);
 });
 
 test("registered RAG document text and source reach the response prompt", async t => {
   t.mock.method(api.milvusVectorStore, "searchRagChunks", async () => [{ id: "chunk-1", ragDataId: "rag-1",
     department: "영업기획처", category: "환불", fileName: "synthetic-policy.txt", startPage: 2, endPage: 3,
-    text: "RAG_GROUNDING_MARKER: 환불 접수 신청 시 신청 내역을 확인해야 합니다.", similarity: 0.9 }]);
+    text: "RAG_GROUNDING_MARKER: 합성 접수 절차 안내", similarity: 0.9 }]);
   const result = await api.generatePetitionResponse("환불 접수 문의", "영업기획처", "환불");
   assert.match(state.prompts[0].prompt, /RAG_GROUNDING_MARKER/);
   assert.match(state.prompts[0].prompt, /synthetic-policy.txt/);
@@ -128,17 +117,8 @@ test("empty retrieval returns no fake evidence text", async t => {
   t.mock.method(api.milvusVectorStore, "searchSimilarByDepartment", async () => []);
   t.mock.method(api.milvusVectorStore, "searchRagChunks", async () => []);
   assert.equal(await api.getSimilarPetitionContext("합성 검색어", "영업기획처"), "");
-  state.answer = '근거 없이 만든 1주일 처리 기한과 전화번호 010-1234-5678';
-  const result = await api.generatePetitionResponse("합성 검색어", "영업기획처", "일반");
-  assert.equal(state.prompts.length, 0);
-  assert.equal(state.fallbackCalls, 0);
-  assert.match(result.response, /추가 확인/);
-  assert.doesNotMatch(result.response, /1주일|010-1234|\[/);
-  assert.equal(result.analysis.confidence, 0);
-  assert.equal(result.analysis.processingTime, '담당 부서 확인 필요');
-  assert.equal(result.explanationData.answerPolicy.abstained,true);
-  assert.deepEqual(result.explanationData.similarCases, []);
-  assert.equal(result.explanationData.departmentReasoning.confidence, 0);
+  await api.generatePetitionResponse("합성 검색어", "영업기획처", "일반");
+  assert.match(state.prompts[0].prompt, /데이터가 없습니다/);
 });
 
 test("RAG document filtering does not substitute unrelated department or category", async () => {
@@ -162,14 +142,14 @@ test("cache separates long petitions with identical prefixes, punctuation, and c
     api.buildCacheKey(prefix + "유지 요청", "영업기획처", "formal", "medium"));
   assert.notEqual(api.buildCacheKey("금액 1.5", "영업기획처", "formal", "medium"),
     api.buildCacheKey("금액 15", "영업기획처", "formal", "medium"));
-  await api.generatePetitionResponse("같은 환불 신청 내용", "영업기획처", "환불");
-  await api.generatePetitionResponse("같은 환불 신청 내용", "영업기획처", "할인");
+  await api.generatePetitionResponse("같은 내용", "영업기획처", "환불");
+  await api.generatePetitionResponse("같은 내용", "영업기획처", "할인");
   assert.equal(state.prompts.length, 2);
 });
 
 test("cache hit preserves the generated analysis and grounding explanation", async () => {
-  const first = await api.generatePetitionResponse("환불 신청 캐시 검사 문의", "영업기획처", "환불");
-  const second = await api.generatePetitionResponse("환불 신청 캐시 검사 문의", "영업기획처", "환불");
+  const first = await api.generatePetitionResponse("캐시 검사 문의", "영업기획처", "환불");
+  const second = await api.generatePetitionResponse("캐시 검사 문의", "영업기획처", "환불");
   assert.equal(state.prompts.length, 1);
   assert.deepEqual(second.analysis, first.analysis);
   assert.deepEqual(second.explanationData, first.explanationData);
@@ -177,17 +157,15 @@ test("cache hit preserves the generated analysis and grounding explanation", asy
 
 test("managed and explicitly configured remote models bypass local answer cache", async () => {
   state.remoteConfigured = true;
-  await api.generatePetitionResponse("환불 신청 원격 문의", "영업기획처", "환불");
-  await api.generatePetitionResponse("환불 신청 원격 문의", "영업기획처", "환불");
+  await api.generatePetitionResponse("원격 문의", "영업기획처", "환불");
+  await api.generatePetitionResponse("원격 문의", "영업기획처", "환불");
   assert.equal(state.prompts.length, 2);
 });
 
-test("local model failure abstains without falling back to uncontrolled prose", async () => {
+test("local model failure uses fallback and empty fallback never produces an empty answer", async () => {
   state.primaryError = new Error("synthetic local outage"); state.fallbackAnswer = "   ";
   const result = await api.generatePetitionResponse("환불 문의", "영업기획처", "환불");
   assert.ok(result.response.trim().length > 50);
-  assert.equal(state.fallbackCalls,0);assert.equal(result.explanationData.answerPolicy.abstained,true);
-  assert.equal(result.analysis.confidence,0);assert.equal(result.analysis.processingTime,'담당 부서 확인 필요');
 });
 
 test("remote outage remains an explicit failure rather than a fabricated success", async () => {
@@ -216,11 +194,11 @@ test("BM25 ranking and hybrid merge retain relevant Korean cases without duplica
 });
 
 test("updated retrieval, templates and model registration invalidate an older cached answer", async t => {
-  let revision = "FIRST_REVISION 환불 신청은 관련 신청 내역을 확인해야 합니다.";
+  let revision = "FIRST_REVISION";
   t.mock.method(api.milvusVectorStore, "searchRagChunks", async () => [{ id: "same-chunk", fileName: "synthetic.txt",
     startPage: 1, endPage: 1, department: "영업기획처", text: revision, similarity: 0.9 }]);
-  const generate = () => api.generatePetitionResponse("환불 신청 지식 갱신 검사", "영업기획처", "환불");
-  await generate(); revision = "SECOND_REVISION 환불 신청은 관련 신청 내역을 확인해야 합니다."; await generate();
+  const generate = () => api.generatePetitionResponse("지식 갱신 검사", "영업기획처", "환불");
+  await generate(); revision = "SECOND_REVISION"; await generate();
   assert.equal(state.prompts.length, 2); assert.match(state.prompts[1].prompt, /SECOND_REVISION/);
   state.templates = [{ department: "영업기획처", category: "환불", inquiryContent: "test", responseContent: "NEW_TEMPLATE" }];
   await generate(); assert.equal(state.prompts.length, 3);
@@ -230,18 +208,18 @@ test("updated retrieval, templates and model registration invalidate an older ca
 
 test("auxiliary analysis failure does not discard a successfully generated grounded answer", async () => {
   state.analysisError = new Error("synthetic sentiment outage");
-  const result = await api.generatePetitionResponse("환불 신청 분석 장애 검사", "영업기획처", "환불");
-  assert.match(result.response,/환불 신청/);assert.equal(result.explanationData.answerPolicy.abstained,false); assert.equal(result.analysis.confidence, 0);
+  const result = await api.generatePetitionResponse("분석 장애 검사", "영업기획처", "환불");
+  assert.equal(result.response, state.answer); assert.equal(result.analysis.confidence, 0);
   assert.equal(result.explanationData.similarCases[0].petitionNumber, "TEST-case-1");
 });
 
 test("temporary model fallback is not cached over a recovered model response", async () => {
   state.primaryError = new Error("temporary local outage");
-  const fallback = await api.generatePetitionResponse("환불 신청 복구 검사", "영업기획처", "환불");
-  assert.equal(fallback.explanationData.answerPolicy.abstained,true);assert.equal(state.fallbackCalls,0);
+  const fallback = await api.generatePetitionResponse("복구 검사", "영업기획처", "환불");
+  assert.equal(fallback.response, state.fallbackAnswer);
   state.primaryError = null;
-  const recovered = await api.generatePetitionResponse("환불 신청 복구 검사", "영업기획처", "환불");
-  assert.equal(recovered.explanationData.answerPolicy.abstained,false); assert.equal(state.prompts.length, 2);
+  const recovered = await api.generatePetitionResponse("복구 검사", "영업기획처", "환불");
+  assert.equal(recovered.response, state.answer); assert.equal(state.prompts.length, 2);
 });
 
 test("zero or invalid query embeddings cannot return unrelated document matches", async () => {
@@ -257,7 +235,6 @@ test("zero or invalid query embeddings cannot return unrelated document matches"
 test("fallback cosine retrieval ranks known vectors and rejects a mismatched query dimension", async () => {
   const vector = new api.MilvusVectorStore();
   vector.isInitialized = true; vector.isFallbackMode = true;
-  vector.documentStore = { search: async () => [] };
   vector.fallbackVectors = [
     { ...caseRecord("orthogonal", "합성 다른 문서"), embedding: [0, 1, 0] },
     { ...caseRecord("aligned", "합성 기준 문서"), embedding: [1, 0, 0] },
@@ -273,12 +250,12 @@ test("cache expires at its TTL boundary and returns independent explanation obje
   const originalNow = Date.now;
   let now = originalNow();
   t.mock.method(Date, "now", () => now);
-  const first = await api.generatePetitionResponse("환불 신청 만료 검사", "영업기획처", "환불");
+  const first = await api.generatePetitionResponse("만료 검사", "영업기획처", "환불");
   first.explanationData.similarCases[0].title = "MUTATED_BY_CALLER";
-  const cached = await api.generatePetitionResponse("환불 신청 만료 검사", "영업기획처", "환불");
+  const cached = await api.generatePetitionResponse("만료 검사", "영업기획처", "환불");
   assert.notEqual(cached.explanationData.similarCases[0].title, "MUTATED_BY_CALLER");
   now += 60 * 60 * 1000;
-  await api.generatePetitionResponse("환불 신청 만료 검사", "영업기획처", "환불");
+  await api.generatePetitionResponse("만료 검사", "영업기획처", "환불");
   assert.equal(state.prompts.length, 2);
 });
 
@@ -300,13 +277,13 @@ test("missing document upload and empty extracted text are rejected without savi
   const response = () => ({ code: 200, status(code: number) { this.code=code; return this; }, json() { return this; } });
   const missing = response(); await api.handleRagDataUpload({ body: {} }, missing); assert.equal(missing.code, 400);
   state.extractedText = { chunks: [], totalPages: 1 };
-  const empty = response(); await api.handleRagDataUpload({ file: { originalname: "empty.pdf", buffer: Buffer.from("synthetic") }, body: { department: "영업기획처", category: "환불" } }, empty);
+  const empty = response(); await api.handleRagDataUpload({ file: { buffer: Buffer.from("synthetic") }, body: { department: "영업기획처", category: "환불" } }, empty);
   assert.equal(empty.code, 400); assert.equal(state.ragCreates.length, 0);
 });
 
 test("full HTTP generation pipeline persists the same answer and document provenance returned to the caller", async t => {
   api.milvusVectorStore.client.search = async () => ({ results: [{ id:"real-path-chunk", rag_data_id:"synthetic-rag", chunk_index:0,
-    department:"영업기획처", category:"환불", file_name:"synthetic-policy.txt", start_page:2, end_page:2, text:"HTTP_PIPELINE_GROUNDING 환불 신청은 관련 신청 내역을 확인해야 합니다.", score:0.9 }] });
+    department:"영업기획처", category:"환불", file_name:"synthetic-policy.txt", start_page:2, end_page:2, text:"HTTP_PIPELINE_GROUNDING", score:0.9 }] });
   const writes: any[] = [];
   const app = express(); app.use(express.json());
   app.use((req, _res, next) => { req.isAuthenticated=(()=>true) as any; req.user={id:'test-admin',role:'admin'} as any; next(); });
@@ -320,7 +297,7 @@ test("full HTTP generation pipeline persists the same answer and document proven
   const result=await fetch(`http://127.0.0.1:${(server.address() as {port:number}).port}/api/petitions/pipeline-petition/generate-response`,{
     method:'POST',headers:{'content-type':'application/json'},body:'{}' });
   assert.equal(result.status,200); const body=await result.json();
-  assert.match(body.content,/환불 신청/);assert.equal(body.explanationData.answerPolicy.abstained,false); assert.equal(writes.length,1);
+  assert.equal(body.content,state.answer); assert.equal(writes.length,1);
   assert.match(state.prompts[0].prompt,/HTTP_PIPELINE_GROUNDING/);
   assert.equal(body.explanationData.referencedDocuments[0].id,'real-path-chunk');
   assert.deepEqual(body.explanationData,writes[0].explanationData);

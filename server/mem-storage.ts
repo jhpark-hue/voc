@@ -298,11 +298,7 @@ export class MemStorage implements IStorage {
   private readonly schemaVersion = 1;
   private bootstrapCredentialVersion = 1;
   // Legacy approval payload encryption is separate from snapshot PII crypto.
-  private get encryptionKey(): string {
-    const key = process.env.APPROVAL_ENCRYPTION_KEY;
-    if (!key) throw new Error("APPROVAL_ENCRYPTION_KEY is required for approval encryption");
-    return key;
-  }
+  private readonly encryptionKey = process.env.APPROVAL_ENCRYPTION_KEY || 'default-approval-key-32chars!!';
   /** username → userId 인덱스 (O(1) 사용자 조회) */
   private usernameIndex = new Map<string, string>();
   /** 디바운스 저장 타이머 */
@@ -2020,7 +2016,6 @@ export class MemStorage implements IStorage {
     const newHistory: AccuracyHistory = {
       id,
       measurementType: history.measurementType,
-      evaluationContext: history.evaluationContext ?? null,
       overallAccuracy: history.overallAccuracy,
       totalPetitions: history.totalPetitions,
       totalCorrect: history.totalCorrect,
