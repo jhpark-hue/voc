@@ -1,0 +1,16 @@
+{
+  "referenceRows": 1005,
+  "referenceHash": "9e2770b47f5d6cd45d655d1c8ad26660600c41973214c8c479c941290faa3674",
+  "minonHash": "b8ead0626a048e17716b3891564f9df3c021d3344fc272581d5c241c7cd2a853",
+  "buildMs": 254773.82849999997,
+  "resumedAtRow": 232,
+  "indexDevice": "Vulkan",
+  "resources": {
+    "peakRssBytes": 1554792448,
+    "samples": 2093,
+    "startupMs": 34285.537100000016,
+    "device": "Vulkan offline indexing",
+    "threads": 8
+  },
+  "vectorHash": "0fad9c32c5e541f4c7b6fef22d50ec5847f5e78e3cef5bcc0f8f709c1a414bea"
+}
