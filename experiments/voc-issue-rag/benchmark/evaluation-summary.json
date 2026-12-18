@@ -1,0 +1,123 @@
+{
+  "methodology": "paired local CPU experiment, no gold access before both prediction seals",
+  "goldHash": "0427a01725e82106b860d05c835359ee1859e4e5e39e93a040709d63f51c080a",
+  "queryHash": "ff5fc3f3f3a0769e9f4035a572231bea0fef3ecc23c57edecc44ebd7e7541559",
+  "referenceHash": "9e2770b47f5d6cd45d655d1c8ad26660600c41973214c8c479c941290faa3674",
+  "qwenHash": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+  "minonHash": "b8ead0626a048e17716b3891564f9df3c021d3344fc272581d5c241c7cd2a853",
+  "report": [
+    {
+      "name": "before",
+      "total": 24,
+      "holds": 23,
+      "modelCalls": 103,
+      "embeddingInputs": 26,
+      "issues": 24,
+      "issuesWithExcerpts": 1,
+      "invalidChecks": 0,
+      "splitFallbacks": 0,
+      "qwenPromptTokens": 60212,
+      "qwenGeneratedTokens": 1114,
+      "elapsedMs": {
+        "sum": 2416156.2787,
+        "p50": 99628.58199999994,
+        "p95": 186815.04814500007
+      },
+      "qwenMs": {
+        "sum": 2380962.0323000005,
+        "p50": 98930.2498000001,
+        "p95": 184534.15207500017
+      },
+      "embeddingMs": {
+        "sum": 34974.67709999943,
+        "p50": 1056.0678499999922,
+        "p95": 3941.249999999946
+      },
+      "qwenResources": {
+        "peakRssBytes": 5608656896,
+        "samples": 24060,
+        "startupMs": 4556.345299999999,
+        "device": "CPU",
+        "platform": "WSL Ubuntu",
+        "threads": 4
+      },
+      "minonResources": {
+        "peakRssBytes": 1324617728,
+        "samples": 24096,
+        "startupMs": 3403.6218,
+        "device": "CPU",
+        "platform": "WSL Ubuntu",
+        "threads": 4
+      },
+      "predictionHash": "779a74d2ef4880f95644b60c7d263387df65784bd209b6eaf28964e378226e7f",
+      "grades": {
+        "C": 0,
+        "P": 0,
+        "U": 1,
+        "A": 23,
+        "I": 0
+      },
+      "fullMatchRate": 0,
+      "usefulMatchRate": 0,
+      "judgedAbstentionRate": 0.9583333333333334,
+      "systemHoldRate": 0.9583333333333334
+    },
+    {
+      "name": "after",
+      "total": 24,
+      "holds": 24,
+      "modelCalls": 73,
+      "embeddingInputs": 69,
+      "issues": 69,
+      "issuesWithExcerpts": 0,
+      "invalidChecks": 0,
+      "splitFallbacks": 0,
+      "qwenPromptTokens": 74145,
+      "qwenGeneratedTokens": 2105,
+      "elapsedMs": {
+        "sum": 2436621.9847000004,
+        "p50": 58680.27859999996,
+        "p95": 284096.7475649998
+      },
+      "qwenMs": {
+        "sum": 2408148.966,
+        "p50": 57937.410999999964,
+        "p95": 281854.2104649998
+      },
+      "embeddingMs": {
+        "sum": 28087.4411999993,
+        "p50": 821.7232999999233,
+        "p95": 2855.258634999982
+      },
+      "qwenResources": {
+        "peakRssBytes": 6176579584,
+        "samples": 24297,
+        "startupMs": 6593.145700000001,
+        "device": "CPU",
+        "platform": "WSL Ubuntu",
+        "threads": 4
+      },
+      "minonResources": {
+        "peakRssBytes": 1323380736,
+        "samples": 24322,
+        "startupMs": 2569.4013000000004,
+        "device": "CPU",
+        "platform": "WSL Ubuntu",
+        "threads": 4
+      },
+      "predictionHash": "10c181565fed3d74433a9b514c299fdda6b93bc689ba6653ce99145514bcb865",
+      "grades": {
+        "C": 0,
+        "P": 0,
+        "U": 0,
+        "A": 24,
+        "I": 0
+      },
+      "fullMatchRate": 0,
+      "usefulMatchRate": 0,
+      "judgedAbstentionRate": 1,
+      "systemHoldRate": 1
+    }
+  ],
+  "gradingMethod": "Rubric-based qualitative review after sealing predictions"
+}
